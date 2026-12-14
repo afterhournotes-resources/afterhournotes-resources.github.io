@@ -1,0 +1,443 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+}
+
+const { slug, title } = Astro.props;
+const apiUrl =
+  import.meta.env.PUBLIC_COMMENTS_API_URL || 'https://sparkling-limit-27d8.afterhournotes0.workers.dev';
+---
+
+<section class="comments-section" id="comments" data-slug={slug} data-title={title} data-api={apiUrl}>
+  <div class="comments-header">
+    <div class="comments-title-row">
+      <h2>Comments</h2>
+      <span class="count-badge" id="comments-count">0</span>
+    </div>
+    <button type="button" class="refresh-btn" id="refresh-comments" title="Refresh comments">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <form class="comment-composer" id="comment-form">
+    <div class="composer-avatar" aria-hidden="true">?</div>
+    <div class="composer-fields">
+      <input
+        type="text"
+        name="author"
+        maxlength="50"
+        required
+        placeholder="Your name or @ig_handle"
+        aria-label="Your name or Instagram handle"
+      />
+      <textarea
+        name="body"
+        rows="2"
+        maxlength="600"
+        required
+        placeholder="Add a comment or ask a doubt..."
+        aria-label="Your comment"
+      ></textarea>
+      <div class="composer-footer">
+        <span class="form-hint" id="comment-status"></span>
+        <button type="submit" class="btn btn-primary btn-sm" id="comment-submit">
+          Post Comment
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="comments-thread" id="comments-list">
+    <p class="comments-empty">Loading comments…</p>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('comments') as HTMLElement | null;
+  const form = document.getElementById('comment-form') as HTMLFormElement | null;
+  const listEl = document.getElementById('comments-list');
+  const countEl = document.getElementById('comments-count');
+  const statusEl = document.getElementById('comment-status');
+  const submitBtn = document.getElementById('comment-submit') as HTMLButtonElement | null;
+  const authorInput = form?.querySelector('input[name="author"]') as HTMLInputElement | null;
+  const composerAvatar = form?.querySelector('.composer-avatar') as HTMLElement | null;
+
+  const slug = section?.dataset.slug ?? '';
+  const guideTitle = section?.dataset.title ?? '';
+  const apiBase = (section?.dataset.api ?? '').replace(/\/+$/, '');
+
+  interface CommentItem {
+    id?: string;
+    author: string;
+    body: string;
+    createdAt: string;
+    source?: string;
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getInitial(author: string): string {
+    const clean = author.replace(/^@+/, '').trim();
+    return clean ? clean[0].toUpperCase() : '?';
+  }
+
+  function formatRelativeTime(iso: string): string {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 60) return 'just now';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}h ago`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 7) return `${diffDay}d ago`;
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  authorInput?.addEventListener('input', () => {
+    if (composerAvatar) {
+      composerAvatar.textContent = getInitial(authorInput.value);
+    }
+  });
+
+  function renderComments(items: CommentItem[]) {
+    if (countEl) {
+      countEl.textContent = String(items.length);
+    }
+    if (!listEl) return;
+    if (!items.length) {
+      listEl.innerHTML =
+        '<p class="comments-empty">No comments yet. Be the first to ask a doubt or share feedback.</p>';
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map((c) => {
+        const isCreator =
+          c.source === 'telegram' || c.author.toLowerCase().includes('after_hour.notes');
+        const avatarHtml = isCreator
+          ? '<img src="/assets/brand-icon.jpg" alt="" class="comment-avatar-img" />'
+          : `<span>${escapeHtml(getInitial(c.author))}</span>`;
+        const badgeHtml = isCreator ? '<span class="creator-badge">Author</span>' : '';
+
+        return `
+      <article class="comment-item">
+        <div class="comment-avatar ${isCreator ? 'is-creator' : ''}" aria-hidden="true">
+          ${avatarHtml}
+        </div>
+        <div class="comment-content">
+          <div class="comment-meta">
+            <span class="comment-author">${escapeHtml(c.author)}</span>
+            ${badgeHtml}
+            <span class="comment-dot" aria-hidden="true">·</span>
+            <span class="comment-time">${escapeHtml(formatRelativeTime(c.createdAt))}</span>
+          </div>
+          <p class="comment-body">${escapeHtml(c.body)}</p>
+        </div>
+      </article>
+    `;
+      })
+      .join('');
+  }
+
+  async function loadComments() {
+    if (!apiBase || !listEl) return;
+    try {
+      const res = await fetch(`${apiBase}/comments?slug=${encodeURIComponent(slug)}&t=${Date.now()}`, {
+        cache: 'no-store',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      renderComments(Array.isArray(data.comments) ? data.comments : []);
+    } catch {
+      listEl.innerHTML =
+        '<p class="comments-empty">Could not load comments right now. Try refreshing.</p>';
+    }
+  }
+
+  document.getElementById('refresh-comments')?.addEventListener('click', () => {
+    loadComments();
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!statusEl || !submitBtn) return;
+
+    const formData = new FormData(form);
+    const author = String(formData.get('author') ?? '').trim();
+    const body = String(formData.get('body') ?? '').trim();
+
+    if (!author || !body) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Posting…';
+    statusEl.textContent = '';
+
+    try {
+      const res = await fetch(`${apiBase}/comments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, title: guideTitle, author, body }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload.error || `HTTP ${res.status}`);
+      }
+
+      form.reset();
+      if (composerAvatar) composerAvatar.textContent = '?';
+      statusEl.textContent =
+        payload.status === 'published'
+          ? 'Comment posted!'
+          : 'Submitted! Your comment will appear once reviewed.';
+      if (payload.status === 'published') {
+        await loadComments();
+      }
+    } catch (err) {
+      statusEl.textContent =
+        err instanceof Error ? `Could not post: ${err.message}` : 'Could not post comment.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Post Comment';
+    }
+  });
+
+  if (apiBase) {
+    loadComments();
+  }
+</script>
+
+<style>
+  .comments-section {
+    margin-top: 2.8rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .comments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .comments-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .comments-title-row h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .count-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+
+  .refresh-btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .refresh-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  /* Composer */
+  .comment-composer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .composer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .composer-fields {
+    flex: 1;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .composer-fields input,
+  .composer-fields textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 0.48rem 0.15rem;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    resize: vertical;
+    transition: border-color 0.15s ease;
+  }
+
+  .composer-fields input:focus,
+  .composer-fields textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent-lime);
+  }
+
+  .composer-fields input::placeholder,
+  .composer-fields textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  .composer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+
+  .form-hint {
+    font-size: 0.82rem;
+    color: var(--accent-lime);
+  }
+
+  .btn-sm {
+    padding: 0.48rem 1rem;
+    font-size: 0.84rem;
+  }
+
+  /* Thread List */
+  .comments-thread {
+    display: grid;
+  }
+
+  .comments-empty {
+    margin: 0;
+    padding: 1.25rem 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  :global(.comment-item) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  :global(.comment-avatar) {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-lime);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    margin-top: 0.1rem;
+  }
+
+  :global(.comment-avatar.is-creator) {
+    border-color: var(--accent-lime);
+    background: #09090b;
+  }
+
+  :global(.comment-avatar-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.14);
+  }
+
+  :global(.comment-content) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  :global(.comment-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    margin-bottom: 0.28rem;
+  }
+
+  :global(.comment-author) {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  :global(.creator-badge) {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--accent-lime);
+    color: #09090b;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+  }
+
+  :global(.comment-dot),
+  :global(.comment-time) {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  :global(.comment-body) {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>

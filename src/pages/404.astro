@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Wrong Branch | @after_hour.notes">
+  <section class="container not-found">
+    <span class="pill pill-red">Error 404</span>
+    <h1>Wrong branch, bhai.</h1>
+    <p>This note doesn't exist (or moved). Head back to the main hub to grab what you need.</p>
+    <a href="/" class="btn btn-primary">Back to @after_hour.notes Hub →</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 5rem 1.25rem;
+    text-align: center;
+  }
+
+  .not-found h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 1rem 0 0.65rem;
+  }
+
+  .not-found p {
+    color: var(--text-secondary);
+    margin: 0 auto 1.6rem;
+    max-width: 44ch;
+  }
+</style>

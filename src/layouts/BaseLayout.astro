@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = '@after_hour.notes — Engineering-Grade Prompting & CS Notes',
+  description = 'No DM gates. No influencer hype. Practical Engineering-Grade Prompting guide and systems-thinking notes from @after_hour.notes.',
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+const ogImageUrl = new URL('/assets/brand-icon.jpg', Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/jpeg" href="/assets/brand-icon.jpg" />
+
+    <!-- OpenGraph / WhatsApp / Discord Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#09090b" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-mark">
+          <span class="brand-avatar">
+            <img src="/assets/brand-icon.jpg" alt="@after_hour.notes logo" />
+          </span>
+          <span>@after_hour.notes</span>
+          <span class="brand-tag">student-hub</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="/guides/engineering-grade-prompting" class="nav-link">Prompting Guide</a>
+          <a href="/#guides" class="nav-link">Other Reel Resources</a>
+          <a
+            href="https://www.instagram.com/after_hour.notes/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-cta"
+          >
+            <span>Follow IG</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong style="color: var(--text-primary);">@after_hour.notes</strong>
+          <p style="margin: 0.45rem 0 0; max-width: 48ch;">
+            Built by Pawan for Indian B.Tech &amp; CS students. Zero DM-spam walls—just raw notes that actually help you clear OAs, interviews, and real builds.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.instagram.com/after_hour.notes/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="/#guides">Explore Other Reel Resources</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        if (pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code.trim());
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy'), 1500);
+          } catch {
+            btn.textContent = 'Failed';
+          }
+        });
+        pre.appendChild(btn);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+  }
+
+  .footer-links a {
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-lime);
+  }
+</style>

@@ -1,0 +1,19 @@
+{
+  "name": "afterhournotes-resources.github.io",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.17.1"
+  }
+}

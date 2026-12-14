@@ -1,0 +1,526 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <!-- HERO: TRUST-FIRST @AFTER_HOUR.NOTES POSITIONING + LATEST REEL CTA -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <span class="pill pill-lime">
+            <span class="pill-icon">✓</span>
+            Zero DM Gates
+          </span>
+          <span class="pill pill-red">
+            <span class="pill-icon">✕</span>
+            Zero Influencer Fluff
+          </span>
+        </div>
+
+        <h1>
+          <span class="hero-kicker">@AFTER_HOUR.NOTES — KAAM KI BAAT:</span>
+          Real CS &amp; Systems notes for students who actually build.
+        </h1>
+
+        <p class="hero-sub">
+          Most tech pages sell hype or lock PDFs behind <em>"Comment LINK"</em> bots. This hub exists for one reason: giving Indian B.Tech &amp; CS students direct, senior-mentor playbooks for OAs, interviews, and real engineering.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/guides/engineering-grade-prompting" class="btn btn-primary">
+            Latest Reel Resource: Prompting Playbook →
+          </a>
+          <a href="#guides" class="btn btn-secondary">
+            Explore other reel resources
+          </a>
+        </div>
+
+        <div class="mentor-strip">
+          <div class="dashed-ring" aria-hidden="true">
+            <img src="/assets/brand-icon.jpg" alt="" class="mentor-icon" />
+          </div>
+          <p>
+            <strong>The @after_hour.notes promise:</strong> No clickbait roadmaps, no paid upsell funnels. Every note breaks down <em>why</em> things fail under the hood—and how real engineers fix them.
+          </p>
+        </div>
+      </div>
+
+      <!-- Crisp Light-Paper Card (#EFEFF2) building trust in @after_hour.notes -->
+      <aside class="paper-card storyboard-card" aria-label="Why students trust @after_hour.notes">
+        <div class="storyboard-top">
+          <span class="eyebrow-label" style="color: var(--paper-muted);">WHY @AFTER_HOUR.NOTES</span>
+          <span class="mono-pill">OPEN ACCESS</span>
+        </div>
+
+        <div class="vs-flow">
+          <div class="pill pill-red">
+            <span class="pill-icon">✕</span>
+            "Comment PDF for DM" bot spam
+          </div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="pill pill-dark">
+            Replaced with permanent open notes
+          </div>
+          <span class="flow-arrow" aria-hidden="true">↓</span>
+          <div class="pill pill-lime">
+            <span class="pill-icon">✓</span>
+            High-trust CS &amp; Systems playbooks
+          </div>
+        </div>
+
+        <div class="trust-stats">
+          <div class="trust-stat">
+            <span class="stat-num">0</span>
+            <span class="stat-label">DM gates or email walls</span>
+          </div>
+          <div class="trust-stat">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Free, copy-ready &amp; practical</span>
+          </div>
+        </div>
+
+        <ul class="paper-checklist">
+          <li><strong>01</strong> Blunt senior-mentor breakdowns, zero generic fluff</li>
+          <li><strong>02</strong> Built around real OA traps, systems &amp; production bugs</li>
+          <li><strong>03</strong> Daily student examples + real code + interview answers</li>
+          <li><strong>04</strong> Direct doubts section reviewed by Pawan</li>
+        </ul>
+
+        <a href="/guides/engineering-grade-prompting" class="paper-cta">
+          Open Latest Reel: 5-Habit Prompting Playbook →
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- HOW WE BUILD TRUST / CONTENT PILLARS -->
+  <section class="section">
+    <div class="container">
+      <div class="pillars-bar">
+        <div class="pillar-item">
+          <span class="pillar-num">01</span>
+          <div>
+            <h3>No Bot-Gated Comments</h3>
+            <p>Instagram comments stay clean for real student debates instead of 500 identical bot triggers.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">02</span>
+          <div>
+            <h3>Systems &gt; Memorization</h3>
+            <p>From cell-tower routing and OA complexity traps to LLM output contracts—understand the <em>why</em>.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">03</span>
+          <div>
+            <h3>Interview-Ready Proof</h3>
+            <p>Every playbook pairs beginner mistakes with the exact code, metrics, and interview framing recruiters respect.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABLE RESOURCE -->
+  <section id="guides" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-label">REEL RESOURCE LIBRARY</span>
+          <h2>Published Resources</h2>
+        </div>
+      </div>
+
+      <div class="guides-grid">
+        {
+          guides.map((guide) => (
+            <a href={`/guides/${guide.id}`} class="guide-card">
+              <div class="card-top">
+                <span class="pill pill-lime">
+                  <span class="pill-icon">✓</span>
+                  {guide.data.pillarLabel}
+                </span>
+                <span class="mono-meta">{guide.data.readingTime}</span>
+              </div>
+
+              <h3>{guide.data.title}</h3>
+              <p>{guide.data.subtitle}</p>
+
+              <div class="card-footer">
+                <span class="status-tag">Latest Reel Guide · Updated {guide.data.updatedAt}</span>
+                <span class="read-arrow">Open Playbook →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 3.2rem 0 2.6rem;
+    border-bottom: 1px dashed var(--border-subtle);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 2.1rem;
+    align-items: center;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.15rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    line-height: 1.09;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.1rem;
+  }
+
+  .hero-kicker {
+    display: block;
+    color: var(--accent-lime);
+    font-size: 0.56em;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+
+  .hero-sub {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 54ch;
+    margin: 0 0 1.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mentor-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.8rem 1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    max-width: 54ch;
+  }
+
+  .mentor-strip p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .mentor-strip strong {
+    color: var(--text-primary);
+  }
+
+  .dashed-ring {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .mentor-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: scale(1.12);
+  }
+
+  /* Storyboard Trust Contrast Card */
+  .storyboard-card {
+    padding: 1.45rem;
+    min-width: 0;
+  }
+
+  .storyboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .mono-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #e1e1e8;
+    color: var(--paper-ink);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .vs-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .flow-arrow {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--paper-muted);
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  .trust-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .trust-stat {
+    background: #ffffff;
+    border: 1px solid #d5d5de;
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.75rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #09090b;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--paper-muted);
+    margin-top: 0.2rem;
+  }
+
+  .paper-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.1rem;
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .paper-checklist li {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.46rem 0.7rem;
+    background: #ffffff;
+    border: 1px solid #d5d5de;
+    border-radius: var(--radius-sm);
+    color: var(--paper-ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .paper-checklist strong {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--accent-lime);
+    padding: 0.1rem 0.34rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 0.08rem;
+  }
+
+  .paper-cta {
+    display: block;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.72rem 1rem;
+    border-radius: 999px;
+    background: #09090b;
+    color: var(--accent-lime);
+    transition: transform 0.15s ease;
+  }
+
+  .paper-cta:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Trust Pillars Band */
+  .section {
+    padding: 2.5rem 0 0.5rem;
+  }
+
+  .pillars-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pillar-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: var(--accent-lime-dim);
+    color: var(--accent-lime);
+    border: 1px solid rgba(200, 249, 0, 0.35);
+    padding: 0.18rem 0.45rem;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .pillar-item h3 {
+    margin: 0 0 0.3rem;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .pillar-item p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .section-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .section-head h2 {
+    margin: 0.45rem 0 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 680px);
+    gap: 1.1rem;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .mono-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .guide-card h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .guide-card p {
+    margin: 0 0 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .status-tag {
+    color: var(--text-muted);
+  }
+
+  .read-arrow {
+    color: var(--accent-lime);
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .pillars-bar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding: 2rem 0 2rem;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .storyboard-card {
+      padding: 1.1rem;
+    }
+  }
+</style>

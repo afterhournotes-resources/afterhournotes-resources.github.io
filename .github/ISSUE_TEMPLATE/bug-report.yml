@@ -1,0 +1,18 @@
+name: Report Error / Broken Link
+description: Spot a wrong complexity bound, typo, or broken PDF link? Let us know.
+title: "[Fix]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Guide or PDF name
+      placeholder: "e.g., /guides/engineering-grade-prompting or os-revision.pdf"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs fixing?
+    validations:
+      required: true

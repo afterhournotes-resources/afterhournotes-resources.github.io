@@ -1,0 +1,425 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TelegramComments from '../../components/TelegramComments.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content, headings } = await render(guide);
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
+
+const hasPdf = guide.data.pdfPath
+  ? fs.existsSync(path.resolve(process.cwd(), 'public', guide.data.pdfPath.replace(/^\//, '')))
+  : false;
+---
+
+<BaseLayout
+  title={`${guide.data.title} — @after_hour.notes`}
+  description={guide.data.subtitle}
+  canonicalPath={`/guides/${guide.id}`}
+>
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="read-progress"></div>
+  </div>
+
+  <article class="article-shell">
+    <div class="container article-layout">
+      <div class="article-main">
+        <div class="breadcrumb">
+          <a href="/">← Back to Hub</a>
+          <span>/</span>
+          <span>{guide.data.pillarLabel}</span>
+        </div>
+
+        <header class="article-header">
+          <div class="article-badges">
+            <span class="pill pill-lime">
+              <span class="pill-icon">✓</span>
+              {guide.data.pillarLabel}
+            </span>
+            <span class="pill pill-dark">{guide.data.readingTime}</span>
+            <span class="mono-meta">Updated {guide.data.updatedAt}</span>
+          </div>
+
+          <h1>{guide.data.title}</h1>
+          <p class="article-sub">{guide.data.subtitle}</p>
+
+          <div class="article-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="share-guide-btn">
+              Copy Guide Link
+            </button>
+
+            {hasPdf && guide.data.pdfPath && (
+              <a href={guide.data.pdfPath} download class="btn btn-primary btn-sm">
+                Download Watermarked PDF ↓
+              </a>
+            )}
+          </div>
+        </header>
+
+        {tocHeadings.length > 0 && (
+          <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {tocHeadings.map((h) => (
+              <a href={`#${h.slug}`} class="jump-pill" data-target={h.slug}>
+                {h.text}
+              </a>
+            ))}
+          </nav>
+        )}
+
+        <div class="prose" id="guide-prose">
+          <Content />
+        </div>
+
+        <TelegramComments slug={guide.id} title={guide.data.title} />
+
+        <div class="article-endcap">
+          <div>
+            <strong>Found this useful?</strong>
+            <p>Drop a doubt above or explore more Reel guides in the hub.</p>
+          </div>
+          <div class="endcap-actions">
+            <a href="/#guides" class="btn btn-primary btn-sm">
+              Explore other reel resources →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {tocHeadings.length > 0 && (
+        <aside class="article-toc" aria-label="On this page">
+          <div class="toc-box">
+            <div class="toc-top-row">
+              <span class="toc-title">Playbook Progress</span>
+              <span class="toc-pct" id="toc-pct">0%</span>
+            </div>
+            <ul>
+              {tocHeadings.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class="toc-link" data-target={h.slug}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="#comments" class="toc-comments-link">
+              ↓ Jump to Comments
+            </a>
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const shareBtn = document.getElementById('share-guide-btn');
+  shareBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      shareBtn.textContent = 'Link Copied!';
+      setTimeout(() => (shareBtn.textContent = 'Copy Guide Link'), 1500);
+    } catch {
+      shareBtn.textContent = 'Copy Failed';
+    }
+  });
+
+  // Reading progress bar + % indicator
+  const progressBar = document.getElementById('read-progress');
+  const tocPct = document.getElementById('toc-pct');
+
+  function updateProgress() {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100))) : 0;
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    if (tocPct) tocPct.textContent = `${pct}%`;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active section tracking for jump-pills & sidebar TOC
+  const headings = Array.from(document.querySelectorAll('#guide-prose h2[id]'));
+  const navItems = Array.from(document.querySelectorAll('.jump-pill, .toc-link'));
+
+  if (headings.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navItems.forEach((el) => {
+              el.classList.toggle('is-active', el.getAttribute('data-target') === id);
+            });
+          }
+        }
+      },
+      { rootMargin: '-90px 0px -65% 0px', threshold: 0 }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+</script>
+
+<style>
+  .progress-track {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    z-index: 39;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-lime);
+    box-shadow: 0 0 10px rgba(200, 249, 0, 0.5);
+    transition: width 0.08s linear;
+  }
+
+  .article-shell {
+    padding: 2.2rem 0 1rem;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .article-main {
+    min-width: 0;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.35rem;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent-lime);
+  }
+
+  .article-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--border-strong);
+  }
+
+  .article-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .mono-meta {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .article-header h1 {
+    font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.85rem;
+  }
+
+  .article-sub {
+    font-size: 1.06rem;
+    color: var(--text-secondary);
+    margin: 0 0 1.2rem;
+  }
+
+  .article-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .btn-sm {
+    padding: 0.52rem 0.95rem;
+    font-size: 0.85rem;
+  }
+
+  /* Quick Habit Jump Pills (Mobile + Desktop) */
+  .habit-jumpbar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding: 0.55rem 0 1rem;
+    margin-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .habit-jumpbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jump-pill {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.36rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+  }
+
+  .jump-pill:hover,
+  .jump-pill.is-active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #09090b;
+  }
+
+  /* Sidebar TOC */
+  .article-toc {
+    position: sticky;
+    top: 86px;
+  }
+
+  .toc-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+  }
+
+  .toc-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .toc-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .toc-pct {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+  }
+
+  .toc-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .toc-link {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+    display: block;
+    padding-left: 0.55rem;
+    border-left: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .toc-link:hover,
+  .toc-link.is-active {
+    color: var(--accent-lime);
+    border-left-color: var(--accent-lime);
+  }
+
+  .toc-comments-link {
+    display: block;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .toc-comments-link:hover {
+    color: var(--accent-lime);
+  }
+
+  .article-endcap {
+    margin-top: 2.5rem;
+    padding: 1.35rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .article-endcap p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .endcap-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 920px) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .article-toc {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .article-shell {
+      padding: 1.4rem 0 1rem;
+    }
+
+    .article-endcap {
+      padding: 1.1rem;
+    }
+
+    .endcap-actions,
+    .endcap-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
