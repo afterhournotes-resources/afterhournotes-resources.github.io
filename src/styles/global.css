@@ -134,6 +134,10 @@ svg {
   gap: 0.7rem;
 }
 
+.mobile-quickbar {
+  display: none;
+}
+
 .nav-link {
   font-size: 0.88rem;
   color: var(--text-secondary);
@@ -572,6 +576,42 @@ svg {
   color: #09090b;
 }
 
+.prose .cheat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.prose .cheat-list li {
+  background: #ffffff;
+  border: 1px solid #d5d5de;
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.85rem;
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #09090b;
+}
+
+.prose .cheat-list strong {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: var(--accent-lime);
+  color: #09090b;
+  padding: 0.1rem 0.36rem;
+  border-radius: 4px;
+  margin-right: 0.45rem;
+}
+
+.prose .cheat-list code {
+  background: #efeff2;
+  border-color: #d5d5de;
+  color: #09090b;
+}
+
 /* Native Mentor Tool Picks (Non-Ad Contextual Recommendations) */
 .prose .desk-pick {
   display: flex;
@@ -777,6 +817,43 @@ svg {
 
   .header-nav .nav-link {
     display: none;
+  }
+
+  .header-inner {
+    height: 56px;
+  }
+
+  .mobile-quickbar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1rem 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mobile-quickbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mq-pill {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .mq-pill-lime {
+    background: var(--accent-lime-dim);
+    border-color: rgba(200, 249, 0, 0.45);
+    color: var(--accent-lime);
   }
 }
 

@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = '@after_hour.notes — Engineering-Grade Prompting & CS Notes',
-  description = 'No DM gates. No influencer hype. Practical Engineering-Grade Prompting guide and systems-thinking notes from @after_hour.notes.',
+  title = '@after_hour.notes — Coding Interviews, Prompting & CS Notes',
+  description = 'No DM gates. No influencer hype. Practical coding interview playbooks, Engineering-Grade Prompting, and CS systems notes from @after_hour.notes.',
   canonicalPath = '/',
 } = Astro.props;
 
@@ -56,8 +56,9 @@ const ogImageUrl = new URL('/assets/brand-icon.jpg', Astro.site).toString();
         </a>
 
         <nav class="header-nav" aria-label="Primary">
-          <a href="/guides/engineering-grade-prompting" class="nav-link">Prompting Guide</a>
-          <a href="/#guides" class="nav-link">Other Reel Resources</a>
+          <a href="/guides/5-minute-coding-interview-playbook" class="nav-link">Latest Reel</a>
+          <a href="/#guides" class="nav-link">All Resources</a>
+          <a href="/guides/engineering-grade-prompting" class="nav-link">Prompting</a>
           <a
             href="https://www.instagram.com/after_hour.notes/"
             target="_blank"
@@ -68,6 +69,12 @@ const ogImageUrl = new URL('/assets/brand-icon.jpg', Astro.site).toString();
           </a>
         </nav>
       </div>
+
+      <nav class="mobile-quickbar" aria-label="Mobile quick links">
+        <a href="/guides/5-minute-coding-interview-playbook" class="mq-pill mq-pill-lime">New: 5-Min Interview</a>
+        <a href="/#guides" class="mq-pill">All Resources</a>
+        <a href="/guides/engineering-grade-prompting" class="mq-pill">Prompting Playbook</a>
+      </nav>
     </header>
 
     <main>

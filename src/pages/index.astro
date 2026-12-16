@@ -3,6 +3,15 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const latestGuide = guides[0];
+
+const pillarCounts = guides.reduce<Record<string, { label: string; count: number }>>((acc, g) => {
+  if (!acc[g.data.pillar]) {
+    acc[g.data.pillar] = { label: g.data.pillarLabel, count: 0 };
+  }
+  acc[g.data.pillar].count += 1;
+  return acc;
+}, {});
 ---
 
 <BaseLayout>
@@ -27,15 +36,17 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
         </h1>
 
         <p class="hero-sub">
-          Most tech pages sell hype or lock PDFs behind <em>"Comment LINK"</em> bots. This hub exists for one reason: giving Indian B.Tech &amp; CS students direct, senior-mentor playbooks for OAs, interviews, and real engineering.
+          Most tech pages sell hype or lock PDFs behind <em>"Comment LINK"</em> bots. This hub gives Indian B.Tech &amp; CS students direct, senior-mentor playbooks for live coding interviews, OAs, and real engineering.
         </p>
 
         <div class="hero-actions">
-          <a href="/guides/engineering-grade-prompting" class="btn btn-primary">
-            Latest Reel Resource: Prompting Playbook →
-          </a>
+          {latestGuide && (
+            <a href={`/guides/${latestGuide.id}`} class="btn btn-primary">
+              Latest Reel: 5-Min Coding Interview →
+            </a>
+          )}
           <a href="#guides" class="btn btn-secondary">
-            Explore other reel resources
+            Find All Reel Resources ↓
           </a>
         </div>
 
@@ -44,7 +55,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
             <img src="/assets/brand-icon.jpg" alt="" class="mentor-icon" />
           </div>
           <p>
-            <strong>The @after_hour.notes promise:</strong> No clickbait roadmaps, no paid upsell funnels. Every note breaks down <em>why</em> things fail under the hood—and how real engineers fix them.
+            <strong>The @after_hour.notes promise:</strong> No clickbait roadmaps, no paid upsell funnels. Every note breaks down <em>why</em> things fail—and the exact scripts &amp; code real engineers use.
           </p>
         </div>
       </div>
@@ -85,15 +96,95 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
 
         <ul class="paper-checklist">
           <li><strong>01</strong> Blunt senior-mentor breakdowns, zero generic fluff</li>
-          <li><strong>02</strong> Built around real OA traps, systems &amp; production bugs</li>
-          <li><strong>03</strong> Daily student examples + real code + interview answers</li>
+          <li><strong>02</strong> Built around real interviews, OA traps &amp; production bugs</li>
+          <li><strong>03</strong> Daily student examples + clean code + exact scripts</li>
           <li><strong>04</strong> Direct doubts section reviewed by Pawan</li>
         </ul>
 
-        <a href="/guides/engineering-grade-prompting" class="paper-cta">
-          Open Latest Reel: 5-Habit Prompting Playbook →
-        </a>
+        {latestGuide && (
+          <a href={`/guides/${latestGuide.id}`} class="paper-cta">
+            Open Latest Reel: 5-Min Coding Interview →
+          </a>
+        )}
       </aside>
+    </div>
+  </section>
+
+  <!-- RESOURCE FINDER (RIGHT BELOW HERO FOR FAST MOBILE DISCOVERY) -->
+  <section id="guides" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow-label">REEL RESOURCE LIBRARY</span>
+          <h2>Find Any Reel Resource</h2>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            id="guide-search"
+            type="search"
+            placeholder="Search (Two Sum, C++, Prompting, JSON)..."
+            aria-label="Search Reel resources"
+          />
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter resources by topic">
+        <button class="filter-btn active" data-pillar="all" type="button">
+          All ({guides.length})
+        </button>
+        {
+          Object.entries(pillarCounts).map(([pillar, info]) => (
+            <button class="filter-btn" data-pillar={pillar} type="button">
+              {info.label} ({info.count})
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="guides-grid" id="guides-grid">
+        {
+          guides.map((guide) => (
+            <a
+              href={`/guides/${guide.id}`}
+              class={`guide-card ${guide.data.order === 1 ? 'is-latest' : ''}`}
+              data-pillar={guide.data.pillar}
+              data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')}`.toLowerCase()}
+            >
+              <div class="card-top">
+                <div class="card-badges">
+                  {guide.data.order === 1 && (
+                    <span class="pill pill-lime">
+                      <span class="pill-icon">★</span>
+                      New Reel
+                    </span>
+                  )}
+                  <span class="pill pill-dark">{guide.data.pillarLabel}</span>
+                </div>
+                <span class="mono-meta">{guide.data.readingTime}</span>
+              </div>
+
+              <h3>{guide.data.title}</h3>
+              <p>{guide.data.subtitle}</p>
+
+              <div class="tag-strip">
+                {guide.data.tags.slice(0, 3).map((tag) => (
+                  <span class="tag-chip">#{tag}</span>
+                ))}
+              </div>
+
+              <div class="card-footer">
+                <span class="status-tag">Updated {guide.data.updatedAt}</span>
+                <span class="read-arrow">Open Playbook →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <p id="no-results" class="empty-state" hidden>
+        No matching Reel resources found. Try another keyword or tap "All".
+      </p>
     </div>
   </section>
 
@@ -112,60 +203,64 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
           <span class="pillar-num">02</span>
           <div>
             <h3>Systems &gt; Memorization</h3>
-            <p>From cell-tower routing and OA complexity traps to LLM output contracts—understand the <em>why</em>.</p>
+            <p>From live coding interview communication to LLM output contracts—understand the <em>why</em>.</p>
           </div>
         </div>
         <div class="pillar-item">
           <span class="pillar-num">03</span>
           <div>
             <h3>Interview-Ready Proof</h3>
-            <p>Every playbook pairs beginner mistakes with the exact code, metrics, and interview framing recruiters respect.</p>
+            <p>Every playbook pairs common student mistakes with the exact code, scripts, and framing recruiters respect.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- AVAILABLE RESOURCE -->
-  <section id="guides" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow-label">REEL RESOURCE LIBRARY</span>
-          <h2>Published Resources</h2>
-        </div>
-      </div>
-
-      <div class="guides-grid">
-        {
-          guides.map((guide) => (
-            <a href={`/guides/${guide.id}`} class="guide-card">
-              <div class="card-top">
-                <span class="pill pill-lime">
-                  <span class="pill-icon">✓</span>
-                  {guide.data.pillarLabel}
-                </span>
-                <span class="mono-meta">{guide.data.readingTime}</span>
-              </div>
-
-              <h3>{guide.data.title}</h3>
-              <p>{guide.data.subtitle}</p>
-
-              <div class="card-footer">
-                <span class="status-tag">Latest Reel Guide · Updated {guide.data.updatedAt}</span>
-                <span class="read-arrow">Open Playbook →</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 </BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.guide-card');
+  const searchInput = document.getElementById('guide-search') as HTMLInputElement | null;
+  const noResults = document.getElementById('no-results');
+
+  let activePillar = 'all';
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const pillar = card.dataset.pillar ?? '';
+      const haystack = card.dataset.search ?? '';
+      const matchesPillar = activePillar === 'all' || pillar === activePillar;
+      const matchesQuery = !query || haystack.includes(query);
+
+      const show = matchesPillar && matchesQuery;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (noResults) {
+      noResults.hidden = visibleCount > 0;
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activePillar = btn.dataset.pillar ?? 'all';
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+</script>
 
 <style>
   .hero {
-    padding: 3.2rem 0 2.6rem;
+    padding: 3rem 0 2.4rem;
     border-bottom: 1px dashed var(--border-subtle);
   }
 
@@ -184,14 +279,14 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.1rem;
   }
 
   h1 {
-    font-size: clamp(2rem, 4.1vw, 3.05rem);
+    font-size: clamp(1.95rem, 4vw, 3rem);
     line-height: 1.09;
     letter-spacing: -0.03em;
-    margin: 0 0 1.1rem;
+    margin: 0 0 1rem;
   }
 
   .hero-kicker {
@@ -204,16 +299,16 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
 
   .hero-sub {
     color: var(--text-secondary);
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     max-width: 54ch;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.4rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
   }
 
   .mentor-strip {
@@ -259,7 +354,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
 
   /* Storyboard Trust Contrast Card */
   .storyboard-card {
-    padding: 1.45rem;
+    padding: 1.4rem;
     min-width: 0;
   }
 
@@ -268,7 +363,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-bottom: 1.05rem;
+    margin-bottom: 1rem;
   }
 
   .mono-pill {
@@ -377,11 +472,194 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
     transform: translateY(-1px);
   }
 
-  /* Trust Pillars Band */
+  /* Resource Finder Section */
   .section {
     padding: 2.5rem 0 0.5rem;
   }
 
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .section-head h2 {
+    margin: 0.4rem 0 0;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+  }
+
+  .search-wrap {
+    width: min(360px, 100%);
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    padding: 0.68rem 0.95rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+  }
+
+  .search-wrap input:focus {
+    outline: none;
+    border-color: var(--accent-lime);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding-bottom: 0.35rem;
+    margin-bottom: 1.2rem;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .filter-btn.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #09090b;
+    font-weight: 700;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 1.1rem;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .guide-card.is-latest {
+    border-color: rgba(200, 249, 0, 0.38);
+  }
+
+  .guide-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .mono-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .guide-card h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.22rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .guide-card p {
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    flex: 1;
+  }
+
+  .tag-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .tag-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    padding: 0.14rem 0.48rem;
+    border-radius: 6px;
+  }
+
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .status-tag {
+    color: var(--text-muted);
+  }
+
+  .read-arrow {
+    color: var(--accent-lime);
+    font-weight: 700;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 2rem;
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  /* Trust Pillars Band */
   .pillars-bar {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -423,96 +701,20 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
     line-height: 1.5;
   }
 
-  .section-head {
-    margin-bottom: 1.35rem;
-  }
-
-  .section-head h2 {
-    margin: 0.45rem 0 0;
-    font-size: 1.75rem;
-    letter-spacing: -0.02em;
-  }
-
-  .guides-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 680px);
-    gap: 1.1rem;
-  }
-
-  .guide-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1.35rem;
-    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .guide-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
-    background: var(--bg-card-hover);
-  }
-
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .mono-meta {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-
-  .guide-card h3 {
-    margin: 0 0 0.55rem;
-    font-size: 1.25rem;
-    line-height: 1.3;
-    color: var(--text-primary);
-  }
-
-  .guide-card p {
-    margin: 0 0 1.2rem;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-  }
-
-  .card-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-top: 0.85rem;
-    border-top: 1px dashed var(--border-subtle);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-  }
-
-  .status-tag {
-    color: var(--text-muted);
-  }
-
-  .read-arrow {
-    color: var(--accent-lime);
-    font-weight: 600;
-  }
-
   @media (max-width: 860px) {
     .hero-grid,
     .pillars-bar {
       grid-template-columns: minmax(0, 1fr);
     }
+
+    .search-wrap {
+      width: 100%;
+    }
   }
 
   @media (max-width: 560px) {
     .hero {
-      padding: 2rem 0 2rem;
+      padding: 1.65rem 0 1.75rem;
     }
 
     .hero-actions .btn {
@@ -520,6 +722,14 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
     }
 
     .storyboard-card {
+      padding: 1.05rem;
+    }
+
+    .section {
+      padding: 1.9rem 0 0.4rem;
+    }
+
+    .guide-card {
       padding: 1.1rem;
     }
   }

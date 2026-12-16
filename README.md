@@ -7,11 +7,12 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 ---
 
-## Live Resource
+## Live Resources
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
-| **Engineering-Grade Prompting** | 5-point mental model, JSON schema contracts, refusal rules, mini-evals & copy-paste templates | [`/prompting`](https://afterhournotes-resources.github.io/prompting) |
+| **5-Minute Coding Interview Playbook** | Minute-by-minute live coding script (Two Sum), clean C++ refactor & 20-second cheat sheet | [`/interview`](https://afterhournotes-resources.github.io/interview) |
+| **Engineering-Grade Prompting** | 5-habit playbook, JSON schema contracts, refusal rules, mini-evals & copy-paste templates | [`/prompting`](https://afterhournotes-resources.github.io/prompting) |
 
 ---
 
