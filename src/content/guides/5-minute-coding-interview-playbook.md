@@ -154,9 +154,17 @@ Stop typing and stare at the interviewer waiting for approval.
   </ol>
 </div>
 
-<div class="callout callout-rule">
-  <span class="callout-tag">WANT TO MASTER THIS DEEPLY?</span>
-  <p>Read <strong>Chapters 6 &amp; 7 of <em>Cracking the Coding Interview</em></strong> (tagged directly on the Reel)—it breaks down exact communication frameworks, optimization walkthroughs (BUD method), and real interview scorecards.</p>
+<div class="book-spotlight">
+  <div class="book-spotlight-inner">
+    <img src="/assets/products/ctci-book.jpg" alt="Cracking the Coding Interview Fourth Edition" class="book-spotlight-thumb" loading="lazy" />
+    <div class="book-spotlight-body">
+      <span class="pill pill-lime"><span class="pill-icon">★</span> WANT THE UNFAIR INTERVIEW EDGE?</span>
+      <h3>Cracking the Coding Interview (4th Edition)</h3>
+      <p>Thousands of students grind 300+ LeetCode problems and still get rejected—because nobody taught them how interviewers actually score communication, hints, and optimization walkthroughs. <strong>Chapters 6 &amp; 7</strong> break down the exact BUD optimization framework and real interview scorecards that make you sound like an experienced engineer instead of someone who memorized solutions.</p>
+      <a href="https://dl.flipkart.com/dl/cracking-coding-interview-fourth/p/itmdyg6ufexjdw2v?lid=LSTBOK9781451578270HB89SQ&pid=9781451578270&_refId=&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_appId=CL" target="_blank" rel="noopener noreferrer sponsored" class="book-spotlight-cta">Get the Book on Flipkart →</a>
+      <p class="kit-note">Transparency note: Affiliate link at zero extra cost to you—helps keep @after_hour.notes guides 100% free.</p>
+    </div>
+  </div>
 </div>
 
 Drop a 🔥 in the comments below if you're using this checklist in your next mock or placement interview!
