@@ -984,3 +984,106 @@ svg {
     text-align: center;
   }
 }
+
+/* Interactive Reverse Clock Calculator */
+.prose .clock-calc {
+  margin: 1.5rem 0;
+  padding: 1.2rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.prose .calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.prose .calc-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prose .calc-field span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prose .calc-field input {
+  width: 100%;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.52rem 0.65rem;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.prose .calc-field input:focus {
+  outline: none;
+  border-color: var(--accent-lime);
+}
+
+.prose .calc-output {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.prose .calc-stat {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  text-align: center;
+}
+
+.prose .calc-stat.highlight {
+  background: var(--accent-lime-dim);
+  border-color: rgba(200, 249, 0, 0.45);
+}
+
+.prose .calc-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.prose .calc-stat strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.prose .calc-stat.highlight strong {
+  color: var(--accent-lime);
+}
+
+.prose .calc-verdict {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .prose .calc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prose .calc-output {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

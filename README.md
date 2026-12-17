@@ -11,6 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
+| **Reverse Clock Math for OAs** | 3-step Brute Force vs. Optimal cutoff formula, live calculator & 5 debugging speed hacks | [`/oa`](https://afterhournotes-resources.github.io/oa) |
 | **5-Minute Coding Interview Playbook** | Minute-by-minute live coding script (Two Sum), clean C++ refactor & 20-second cheat sheet | [`/interview`](https://afterhournotes-resources.github.io/interview) |
 | **Engineering-Grade Prompting** | 5-habit playbook, JSON schema contracts, refusal rules, mini-evals & copy-paste templates | [`/prompting`](https://afterhournotes-resources.github.io/prompting) |
 

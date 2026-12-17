@@ -5,10 +5,10 @@ pillar: "interviews"
 pillarLabel: "Coding Interviews"
 status: "live"
 readingTime: "5 min read"
-reelHook: "New Reel Guide"
+reelHook: "Coding Interview Guide"
 tags: ["dsa", "coding-interview", "two-sum", "cpp", "placement-prep", "communication"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-16"
 ---
 

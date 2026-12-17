@@ -4,6 +4,7 @@ import path from 'node:path';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TelegramComments from '../../components/TelegramComments.astro';
+import FocusClockModal from '../../components/FocusClockModal.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -97,6 +98,8 @@ const hasPdf = guide.data.pdfPath
         </div>
       </div>
 
+      {guide.id === 'reverse-clock-oa-strategy' && <FocusClockModal />}
+
       {tocHeadings.length > 0 && (
         <aside class="article-toc" aria-label="On this page">
           <div class="toc-box">
@@ -170,6 +173,47 @@ const hasPdf = guide.data.pdfPath
       { rootMargin: '-90px 0px -65% 0px', threshold: 0 }
     );
     headings.forEach((h) => observer.observe(h));
+  }
+
+  // Interactive Reverse Clock OA Calculator (activates when present in guide)
+  const calcEl = document.getElementById('reverse-clock-calc');
+  if (calcEl) {
+    const totalIn = document.getElementById('calc-total') as HTMLInputElement | null;
+    const linesIn = document.getElementById('calc-lines') as HTMLInputElement | null;
+    const speedIn = document.getElementById('calc-speed') as HTMLInputElement | null;
+    const debugIn = document.getElementById('calc-debug') as HTMLInputElement | null;
+
+    const outCoding = document.getElementById('out-coding');
+    const outDebug = document.getElementById('out-debug');
+    const outLogic = document.getElementById('out-logic');
+    const outVerdict = document.getElementById('out-verdict');
+
+    const updateCalc = () => {
+      const total = Math.max(5, Number(totalIn?.value || 30));
+      const lines = Math.max(5, Number(linesIn?.value || 25));
+      const speed = Math.max(3, Number(speedIn?.value || 20));
+      const debug = Math.max(0, Number(debugIn?.value || 10));
+
+      const codingMin = (lines * speed) / 60;
+      const logicMin = total - codingMin - debug;
+
+      if (outCoding) outCoding.textContent = `${codingMin.toFixed(1)} min`;
+      if (outDebug) outDebug.textContent = `${debug.toFixed(0)} min`;
+      if (outLogic) {
+        outLogic.textContent = logicMin > 0 ? `${logicMin.toFixed(1)} min` : '0.0 min';
+      }
+      if (outVerdict) {
+        if (logicMin <= 2) {
+          outVerdict.innerHTML =
+            '<strong>Go straight to Brute Force.</strong> Not enough window to gamble on optimal—lock partial marks and protect your debug buffer.';
+        } else {
+          outVerdict.innerHTML = `Spend max <strong>${logicMin.toFixed(1)} min</strong> on optimal logic. No verified idea by then? Lock Brute Force immediately.`;
+        }
+      }
+    };
+
+    [totalIn, linesIn, speedIn, debugIn].forEach((el) => el?.addEventListener('input', updateCalc));
+    updateCalc();
   }
 </script>
 
