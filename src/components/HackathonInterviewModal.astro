@@ -1,0 +1,303 @@
+---
+// Scroll-triggered full-screen CTCI spotlight modal
+// Fires ONLY when the reader reaches "4 Rules to Turn Hackathons Into Direct Interview Calls"
+---
+
+<div
+  class="ctci-modal-backdrop"
+  id="ctci-scroll-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ctci-modal-title"
+  hidden
+>
+  <div class="ctci-modal-card">
+    <button
+      type="button"
+      class="ctci-modal-close"
+      id="ctci-modal-x"
+      aria-label="Close interview guide spotlight"
+    >
+      ✕
+    </button>
+
+    <div class="ctci-modal-top">
+      <span class="pill pill-red">
+        <span class="pill-icon">!</span>
+        PPI &amp; DIRECT INTERVIEW REALITY
+      </span>
+    </div>
+
+    <div class="ctci-modal-body">
+      <div class="ctci-showcase">
+        <img
+          src="/assets/products/ctci-book.jpg"
+          alt="Cracking the Coding Interview Fourth Edition"
+          class="ctci-modal-img"
+        />
+        <span class="ctci-tag">4th Edition · Interview Bible</span>
+      </div>
+
+      <div class="ctci-modal-copy">
+        <h2 id="ctci-modal-title">
+          Hackathon से Interview Call तो मिल गई — पर पहले ही Round में बाहर हो गए तो?
+        </h2>
+        <p class="ctci-modal-lead">
+          Hackathon win sirf interview ka darwaza kholta hai. Final PPI offer tabhi milta hai jab tum live interviewer ke saamne code explain aur optimize kar pao.
+        </p>
+        <p class="ctci-modal-sub">
+          <strong>Cracking the Coding Interview</strong> mein exact communication frameworks, BUD optimization steps, aur real interviewer scorecards hain jo hackathon finalists ko final offer dilate hain.
+        </p>
+
+        <div class="ctci-modal-actions">
+          <a
+            href="https://dl.flipkart.com/dl/cracking-coding-interview-fourth/p/itmdyg6ufexjdw2v?lid=LSTBOK9781451578270HB89SQ&pid=9781451578270&_refId=&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_appId=CL"
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            data-product="ctci-hackathon-modal"
+            class="btn btn-primary ctci-buy-btn"
+          >
+            Get Cracking the Coding Interview on Flipkart →
+          </a>
+          <button type="button" class="btn btn-secondary ctci-skip-btn" id="ctci-modal-dismiss">
+            Continue Reading Rules
+          </button>
+        </div>
+
+        <p class="ctci-disclosure">
+          Transparency note: Affiliate link at zero extra cost to you—helps keep @after_hour.notes guides 100% free.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cModal = document.getElementById('ctci-scroll-modal') as HTMLElement | null;
+  const cCloseX = document.getElementById('ctci-modal-x');
+  const cDismiss = document.getElementById('ctci-modal-dismiss');
+  const plannerModal = document.getElementById('planner-focus-modal') as HTMLElement | null;
+
+  let ctciShown = false;
+
+  function openCtciModal() {
+    if (!cModal || ctciShown) return;
+    // Do not stack over the 5-second Planner modal if it is currently open
+    if (plannerModal && !plannerModal.hidden) return;
+    ctciShown = true;
+    cModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCtciModal() {
+    if (!cModal) return;
+    cModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  cCloseX?.addEventListener('click', closeCtciModal);
+  cDismiss?.addEventListener('click', closeCtciModal);
+
+  cModal?.addEventListener('click', (e) => {
+    if (e.target === cModal) closeCtciModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cModal && !cModal.hidden) {
+      closeCtciModal();
+    }
+  });
+
+  // Trigger ONLY when the reader reaches "4 Rules to Turn Hackathons Into Direct Interview Calls"
+  const headings = Array.from(document.querySelectorAll('#guide-prose h2'));
+  const targetSection = headings.find((h) =>
+    (h.textContent || '').includes('4 Rules to Turn Hackathons')
+  );
+
+  if (targetSection && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !ctciShown) {
+            openCtciModal();
+            if (ctciShown) {
+              sectionObserver.disconnect();
+            }
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+    sectionObserver.observe(targetSection);
+  }
+</script>
+
+<style>
+  .ctci-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    background: rgba(6, 6, 8, 0.93);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+
+  .ctci-modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .ctci-modal-card {
+    position: relative;
+    width: min(780px, 100%);
+    background: linear-gradient(145deg, #141218, #09090b);
+    border: 1.5px solid rgba(229, 37, 42, 0.6);
+    border-radius: 22px;
+    padding: 1.65rem;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82), 0 0 42px rgba(229, 37, 42, 0.12);
+    animation: ctciPop 0.25s ease-out;
+  }
+
+  @keyframes ctciPop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .ctci-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ctci-modal-close:hover {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+  }
+
+  .ctci-modal-top {
+    margin-bottom: 1.05rem;
+  }
+
+  .ctci-modal-body {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .ctci-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ctci-modal-img {
+    width: 190px;
+    height: 245px;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 8px;
+    object-fit: contain;
+    border: 2px solid var(--accent-lime);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .ctci-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .ctci-modal-copy h2 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    line-height: 1.28;
+    color: var(--text-primary);
+  }
+
+  .ctci-modal-lead {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+
+  .ctci-modal-sub {
+    margin: 0 0 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .ctci-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .ctci-buy-btn {
+    flex: 1 1 auto;
+    font-size: 0.85rem;
+  }
+
+  .ctci-skip-btn {
+    font-size: 0.84rem;
+  }
+
+  .ctci-disclosure {
+    margin: 0.8rem 0 0;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 680px) {
+    .ctci-modal-card {
+      padding: 1.2rem;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .ctci-modal-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .ctci-modal-img {
+      width: 135px;
+      height: 175px;
+    }
+
+    .ctci-modal-actions,
+    .ctci-buy-btn,
+    .ctci-skip-btn {
+      width: 100%;
+    }
+  }
+</style>
