@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TelegramComments from '../../components/TelegramComments.astro';
 import FocusClockModal from '../../components/FocusClockModal.astro';
 import HackathonCalendar from '../../components/HackathonCalendar.astro';
+import HackathonPlannerModal from '../../components/HackathonPlannerModal.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -107,6 +108,7 @@ const hasPdf = guide.data.pdfPath
       </div>
 
       {guide.id === 'reverse-clock-oa-strategy' && <FocusClockModal />}
+      {guide.id === 'india-hiring-hackathon-calendar' && <HackathonPlannerModal />}
 
       {tocHeadings.length > 0 && (
         <aside class="article-toc" aria-label="On this page">

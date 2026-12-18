@@ -55,6 +55,19 @@ Don't wait for campus placements to test your OA speed. Bookmark these fixed IST
 3. **Always Include a 90-Second Working Demo Video:** Jury rounds (Walmart Sparkathon, GRiD, GenSolve) reject 20-slide PPT decks with zero working code. Ship an ugly working MVP + crisp Loom video.
 4. **Track Women-in-Tech & Open-Source Backdoors:** Programs like **CodeHers, HackerRamp, AmEx Makeathon** and **GSoC / GSSoC** have dramatically higher interview-call ratios per applicant than standard off-campus job portals.
 
+<div class="book-spotlight">
+  <div class="book-spotlight-inner">
+    <img src="/assets/products/habit-planner.jpg" alt="Daily, Weekly & Monthly Habit Tracker Desk Planner" class="book-spotlight-thumb" loading="lazy" />
+    <div class="book-spotlight-body">
+      <span class="pill pill-lime"><span class="pill-icon">★</span> HACKATHON को जीतने की तैयारी</span>
+      <h3>Desk Habit Tracker + Monthly Hackathon Planner</h3>
+      <p><strong>1. Monthly View:</strong> Flipkart GRiD, HackOn, JPMC CFG aur GS ki registration dates desk par mark rakho—zero missed deadlines.<br /><strong>2. Weekly View:</strong> Har week ke 4 hrs project + weekend coding contest slots lock karo.<br /><strong>3. Daily Tracker:</strong> Roz 2 hrs DSA streak bina phone khole tick karo.</p>
+      <a href="https://dl.flipkart.com/s/bngS8ZNNNN" target="_blank" rel="noopener noreferrer sponsored" data-product="habit-planner-card" class="book-spotlight-cta">Get This Desk Planner on Flipkart →</a>
+      <p class="kit-note">Transparency note: Affiliate link at zero extra cost to you—helps keep @after_hour.notes guides 100% free.</p>
+    </div>
+  </div>
+</div>
+
 ---
 
 Share this calendar with that *"chalaak 8 CGPA dost"*—and drop a 🔥 in the comments below with which hackathon you're targeting next!
