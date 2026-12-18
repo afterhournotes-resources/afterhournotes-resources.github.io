@@ -54,6 +54,17 @@ Jump straight to the `O(N)` HashMap trick. Interviewer thinks: *"Ratta mara hai 
 
 **Why this works:** You literally walked the interviewer from **Problem → Bottleneck → Optimal Fix**. Zero suspicion of cheating.
 
+<div class="desk-pick">
+  <div class="desk-pick-left">
+    <img src="/assets/products/dsa-made-easy.jpg" alt="Data Structures and Algorithms Made Easy by Narasimha Karumanchi" class="desk-pick-thumb" loading="lazy" />
+    <div class="desk-pick-copy">
+      <span class="desk-pick-kicker">BRUTE FORCE TO OPTIMAL · STEP-BY-STEP</span>
+      <p>Har problem ke 4–5 progressive approaches (<code>O(N²)</code> → <code>O(N log N)</code> → <code>O(N)</code>) seekhne ke liye <strong>Narasimha Karumanchi ki DSA Made Easy</strong> best reference hai—taaki interviewer ko bottleneck explain karte time kabhi atko nahi.</p>
+    </div>
+  </div>
+  <a href="https://dl.flipkart.com/dl/data-structures-algorithms-made-easy/p/itmezunqtqmhwwcf?pid=9780615459813&lid=LSTBOK9780615459813J3IWWS&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_refId=&_appId=CL" target="_blank" rel="noopener noreferrer sponsored" data-product="dsa-made-easy-interview" class="desk-pick-link">Check Book →</a>
+</div>
+
 ---
 
 ## Minute 2–3: Handle Stuck Moments & Hints

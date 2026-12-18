@@ -104,6 +104,10 @@ Those last **10 minutes** are non-negotiable. They are strictly reserved for cat
   <p class="calc-verdict" id="out-verdict">
     Spend max <strong>11.7 min</strong> on optimal logic. No verified idea by then? Lock Brute Force immediately.
   </p>
+  <div class="calc-clock-nudge" id="calc-clock-nudge" hidden>
+    <span>Is cutoff ko phone pe check karoge toh Reels khul jaayengi →</span>
+    <a href="https://dl.flipkart.com/s/DmRwDtuuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="analog-clock-calc">Keep a Luminous Desk Clock beside your laptop →</a>
+  </div>
 </div>
 
 ---

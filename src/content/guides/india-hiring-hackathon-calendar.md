@@ -30,6 +30,17 @@ Don't wait for campus placements to test your OA speed. Bookmark these fixed IST
 | **AtCoder** | **Beginner Contest (ABC)** | **Saturdays · 5:30 PM IST** *(occ. Sun)* | `1 hr 40 min` | Cleanest math, DP & implementation problems on the internet |
 | **Codeforces** | **Div. 2 / Div. 3 / Div. 4** | **1–2× per week · ~8:05 PM IST** *(weekends vary)* | `2 hrs` | Builds raw speed under anti-hash & tight-constraint stress |
 
+<div class="desk-pick">
+  <div class="desk-pick-left">
+    <img src="/assets/products/analog-clock.jpg" alt="AERYS Luminous Black Analog Desk Clock" class="desk-pick-thumb" loading="lazy" />
+    <div class="desk-pick-copy">
+      <span class="desk-pick-kicker">WEEKEND CONTEST FOCUS · ZERO PHONE CHECKS</span>
+      <p>90-minute LeetCode ya 2-hour Codeforces contest mein phone par timer dekhne gaye toh Reels khul jaayengi. Desk par silent <strong>Luminous Black Analog Clock</strong> rakho aur phone doosre room mein chhod do.</p>
+    </div>
+  </div>
+  <a href="https://dl.flipkart.com/s/DmRwDtuuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="analog-clock-contest" class="desk-pick-link">Check Clock →</a>
+</div>
+
 ---
 
 ## How the "Smart 8 CGPA" Routine Works Every Week

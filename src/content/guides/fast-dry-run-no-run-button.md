@@ -118,17 +118,35 @@ Interview mein code complete karte hi chup mat ho jaana. Ye **4-step sequence** 
   </ol>
 </div>
 
-<div class="book-spotlight">
-  <div class="book-spotlight-inner">
-    <img src="/assets/products/ctci-book.jpg" alt="Cracking the Coding Interview Fourth Edition" class="book-spotlight-thumb" loading="lazy" />
-    <div class="book-spotlight-body">
-      <span class="pill pill-lime"><span class="pill-icon">★</span> MASTER NO-RUN-BUTTON INTERVIEWS</span>
-      <h3>Cracking the Coding Interview (4th Edition)</h3>
-      <p>No-Run-Button interviews mein sirf code sahi hona kaafi nahi—tumhe interviewer ke saamne live dry-run, edge-case testing, aur optimization tradeoffs walk-through karne hote hain. <strong>Chapters 6 &amp; 7</strong> mein exact whiteboard testing aur bug-catching frameworks hain jo top coders use karte hain.</p>
-      <a href="https://dl.flipkart.com/dl/cracking-coding-interview-fourth/p/itmdyg6ufexjdw2v?lid=LSTBOK9781451578270HB89SQ&pid=9781451578270&_refId=&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_appId=CL" target="_blank" rel="noopener noreferrer sponsored" data-product="ctci-dryrun" class="book-spotlight-cta">Get the Book on Flipkart →</a>
-      <p class="kit-note">Transparency note: Affiliate link at zero extra cost to you—helps keep @after_hour.notes guides 100% free.</p>
-    </div>
+<div class="study-kit">
+  <div class="study-kit-head">
+    <span class="eyebrow-label">NO-RUN-BUTTON INTERVIEW STACK</span>
+    <h3>2 Books That Build Real Interview + Algorithm Mastery</h3>
+    <p>Dry-run tabhi fast hota hai jab communication framework aur multiple complexity approaches dono clear hon.</p>
   </div>
+  <div class="study-kit-grid">
+    <a href="https://dl.flipkart.com/dl/cracking-coding-interview-fourth/p/itmdyg6ufexjdw2v?lid=LSTBOK9781451578270HB89SQ&pid=9781451578270&_refId=&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_appId=CL" target="_blank" rel="noopener noreferrer sponsored" data-product="ctci-dryrun" class="kit-card">
+      <div class="kit-card-top">
+        <img src="/assets/products/ctci-book.jpg" alt="Cracking the Coding Interview Fourth Edition" class="kit-thumb" loading="lazy" />
+        <div>
+          <h4>Cracking the Coding Interview (4th Edition)</h4>
+          <p>Chapters 6 &amp; 7 mein live whiteboard dry-run, edge-case testing, aur BUD optimization steps hain jo interviewers expect karte hain.</p>
+        </div>
+      </div>
+      <span class="kit-cta">Get CTCI on Flipkart →</span>
+    </a>
+    <a href="https://dl.flipkart.com/dl/data-structures-algorithms-made-easy/p/itmezunqtqmhwwcf?pid=9780615459813&lid=LSTBOK9780615459813J3IWWS&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_refId=&_appId=CL" target="_blank" rel="noopener noreferrer sponsored" data-product="dsa-made-easy-dryrun" class="kit-card">
+      <div class="kit-card-top">
+        <img src="/assets/products/dsa-made-easy.jpg" alt="Data Structures and Algorithms Made Easy by Narasimha Karumanchi" class="kit-thumb" loading="lazy" />
+        <div>
+          <h4>DSA Made Easy (Narasimha Karumanchi)</h4>
+          <p>Trees, Recursion, aur Graphs ke dry-run traces aur brute-to-optimal complexity transitions ek hi jagah clear karne ke liye classic guide.</p>
+        </div>
+      </div>
+      <span class="kit-cta">Get DSA Made Easy on Flipkart →</span>
+    </a>
+  </div>
+  <p class="kit-note">Transparency note: Affiliate links at zero extra cost to you—helps keep @after_hour.notes guides 100% free.</p>
 </div>
 
 ---
