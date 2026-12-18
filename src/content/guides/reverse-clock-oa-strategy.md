@@ -5,10 +5,10 @@ pillar: "oa-traps"
 pillarLabel: "OA Strategy"
 status: "live"
 readingTime: "6 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "OA Strategy Guide"
 tags: ["oa-strategy", "brute-force", "time-management", "debugging", "placement-prep"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-17"
 ---
 

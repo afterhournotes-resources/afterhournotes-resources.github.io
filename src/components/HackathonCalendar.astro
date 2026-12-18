@@ -1,0 +1,618 @@
+---
+interface HackathonEvent {
+  name: string;
+  company: string;
+  season: 'winter' | 'summer' | 'placement';
+  seasonLabel: string;
+  regWindow: string;
+  timeline: string;
+  target: string;
+  outcome: string;
+  platform: string;
+  womenOnly?: boolean;
+  openSource?: boolean;
+  urgent?: boolean;
+}
+
+const events: HackathonEvent[] = [
+  {
+    name: 'Goldman Sachs Engineering Campus Hiring',
+    company: 'Goldman Sachs',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Nov – Dec',
+    timeline: 'Dec (Aptitude/OA) → Dec–Jan (Coursework) → Feb–Mar (Interviews)',
+    target: 'Pre-final & final-year B.Tech / M.Tech',
+    outcome: 'Summer Analyst Internships & Full-Time New Analyst Offers',
+    platform: 'GS Careers / Campus Portal',
+    urgent: true,
+  },
+  {
+    name: 'Microsoft Imagine Cup',
+    company: 'Microsoft',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Nov – Feb',
+    timeline: 'Nov–Feb (Rolling Submissions) → Mar–Apr (Finals) → May–Jun (World Cup)',
+    target: 'All college engineering students (team/startup build)',
+    outcome: 'Global mentorship, Azure credits, cash grants & resume spike',
+    platform: 'imaginecup.microsoft.com',
+    urgent: true,
+  },
+  {
+    name: 'Uber HackTag (India)',
+    company: 'Uber',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Jan – Feb',
+    timeline: 'Jan–Feb (Online MCQ + Coding) → Feb–Mar (Prototype & Finale)',
+    target: 'B.Tech / M.Tech students across India',
+    outcome: 'Direct Uber SDE Internship & Full-Time Interviews + Cash',
+    platform: 'Unstop',
+  },
+  {
+    name: 'Morgan Stanley Code to Give',
+    company: 'Morgan Stanley',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Jan – Feb',
+    timeline: 'Jan–Feb (Aptitude/DSA OA) → Mar (8–10 Day Virtual Hackathon)',
+    target: 'Sophomore / Pre-final year engineering students',
+    outcome: 'Technology Internships & Pre-Placement Offers (PPOs)',
+    platform: 'Morgan Stanley Careers / HackerEarth',
+  },
+  {
+    name: 'Infosys HackWithInfy',
+    company: 'Infosys',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Feb – Mar',
+    timeline: 'Mar–Apr (R1 + R2 Coding) → May–Jul (Interviews) → Nov (Grand Finale)',
+    target: 'Final-year / pre-final B.E. / B.Tech / M.Tech',
+    outcome: 'Specialist Programmer (SP) & Digital Specialist Engineer (DSE) PPIs',
+    platform: 'InfyTQ / College Placement Cell',
+  },
+  {
+    name: 'Walmart CodeHers',
+    company: 'Walmart Global Tech',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Feb',
+    timeline: 'Late Feb–Early Mar (MCQ + DSA Coding) → Mar–Apr (Interviews)',
+    target: 'Female B.Tech / M.Tech students (penultimate & final year)',
+    outcome: 'Summer/Winter Internships with high PPO conversion',
+    platform: 'Unstop',
+    womenOnly: true,
+  },
+  {
+    name: 'Google Summer of Code (GSoC)',
+    company: 'Google Open Source',
+    season: 'winter',
+    seasonLabel: 'Dec–Mar',
+    regWindow: 'Mid – Late Mar',
+    timeline: 'Jan–Feb (Orgs) → Mar (Apply) → May–Aug (12-Week Coding)',
+    target: '18+ students & open-source beginners',
+    outcome: 'Paid global stipend + elite engineering credibility',
+    platform: 'summerofcode.withgoogle.com',
+    openSource: true,
+  },
+  {
+    name: 'GirlScript Summer of Code (GSSoC)',
+    company: 'GirlScript',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Mar',
+    timeline: 'Mar (Reg) → Apr (Bonding) → May–Jun (Contributions) → Jul (Results)',
+    target: 'All college batches (beginner-friendly open source)',
+    outcome: 'Open-source PR portfolio, mentorship & top contributor swag',
+    platform: 'gssoc.girlscript.tech',
+    openSource: true,
+  },
+  {
+    name: 'American Express Makeathon',
+    company: 'American Express',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Apr – May',
+    timeline: 'Apr–May (Idea) → May–Jun (Mentored Prototype) → Jun–Jul (Finale)',
+    target: 'Female engineering students in India',
+    outcome: 'AmEx Tech Internships & Full-Time Offers + Cash Awards',
+    platform: 'HackerEarth',
+    womenOnly: true,
+  },
+  {
+    name: 'HackOn With Amazon',
+    company: 'Amazon',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Apr – Late May',
+    timeline: 'May–Jun (Online Coding) → Jun–Jul (Hackathon Finale)',
+    target: 'B.Tech / M.Tech / MCA students across eligible batches',
+    outcome: 'Direct SDE Internship PPIs, mentorship & cash prizes',
+    platform: 'Unstop',
+  },
+  {
+    name: 'Amazon ML Summer School',
+    company: 'Amazon Science',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'May – Mid Jun',
+    timeline: 'Late Jun (Math + Coding Test) → Jul–Aug (Weekend ML Classes)',
+    target: 'B.Tech / Master’s / PhD students in India',
+    outcome: 'Amazon Scientist training + exclusive Applied Scientist / ML Intern pipeline',
+    platform: 'Unstop / Amazon Careers',
+  },
+  {
+    name: 'Flipkart GRiD',
+    company: 'Flipkart',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Jun – Mid Jul',
+    timeline: 'Jul–Aug (OA/Tracks) → Aug–Sep (Build) → Sep–Oct (Bengaluru Finale)',
+    target: 'B.Tech / M.Tech students across India (SDE, AI, Data)',
+    outcome: 'Flipkart SDE Internships & Full-Time PPOs',
+    platform: 'Unstop',
+  },
+  {
+    name: 'Walmart Sparkathon',
+    company: 'Walmart Global Tech',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Jun – Jul',
+    timeline: 'Jun–Jul (Idea + 2-min Demo) → Late Jul (Shortlist) → Aug (Finale)',
+    target: 'Teams of 2–4 engineering students',
+    outcome: 'Direct Walmart Global Tech Internship & FTE interview pipelines',
+    platform: 'Walmart Converge / Unstop',
+  },
+  {
+    name: 'Myntra HackerRamp (WeForShe)',
+    company: 'Myntra',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Jun – Early Jul',
+    timeline: 'Early Jul (OA) → Jul–Aug (Mentorship + Build) → Aug (Bengaluru Finale)',
+    target: 'Female engineering students in India',
+    outcome: 'Myntra PPIs / Internships + Cash Prizes',
+    platform: 'Unstop',
+    womenOnly: true,
+  },
+  {
+    name: 'Juspay Hiring Challenge',
+    company: 'Juspay',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Jun – Jul (Periodic)',
+    timeline: 'Jul–Aug (MCQ + DSA) → Aug–Sep (Hackathon / Functional Prog Round)',
+    target: 'Pre-final & final-year B.Tech / B.E. students',
+    outcome: '6–12 Month Paid Internship + High-Package FTE Conversion',
+    platform: 'Unstop / HackerEarth',
+  },
+  {
+    name: 'JP Morgan Code for Good',
+    company: 'JP Morgan Chase',
+    season: 'summer',
+    seasonLabel: 'Apr–Jul',
+    regWindow: 'Jun – Aug',
+    timeline: 'Jul–Aug (OA) → Aug–Oct (24-hr Social Impact Hackathon)',
+    target: 'Pre-final year engineering students',
+    outcome: 'SWE Summer Internships & Full-Time PPOs',
+    platform: 'JPMC Careers',
+  },
+  {
+    name: 'Adobe GenSolve',
+    company: 'Adobe',
+    season: 'placement',
+    seasonLabel: 'Aug–Nov',
+    regWindow: 'Jul',
+    timeline: 'Jul–Aug (CS/DSA OA + Prototype) → Sep–Oct (Noida Office Finale)',
+    target: 'Full-time engineering students in India',
+    outcome: 'Adobe PPIs / Internships + Prizes',
+    platform: 'GeeksforGeeks',
+  },
+  {
+    name: 'Accenture Innovation Challenge',
+    company: 'Accenture',
+    season: 'placement',
+    seasonLabel: 'Aug–Nov',
+    regWindow: 'Aug',
+    timeline: 'Aug (Round 1 Idea) → Sep–Oct (Mentorship, Prototype & Finale)',
+    target: 'Undergraduate & postgraduate tech students',
+    outcome: 'Fast-track interviews, prizes & corporate showcase',
+    platform: 'Accenture India Portal',
+  },
+  {
+    name: 'Smart India Hackathon (SIH)',
+    company: 'Govt of India (MIC / AICTE)',
+    season: 'placement',
+    seasonLabel: 'Aug–Nov',
+    regWindow: 'Aug – Early Oct',
+    timeline: 'Sep–Oct (College Internal) → Nov (Shortlist) → Dec (36-hr Finale)',
+    target: 'All Indian college students (6-member teams)',
+    outcome: 'National win credential, ministry projects & ₹1L+ problem prizes',
+    platform: 'sih.gov.in (via College SPOC)',
+  },
+  {
+    name: 'TCS CodeVita',
+    company: 'Tata Consultancy Services',
+    season: 'placement',
+    seasonLabel: 'Aug–Nov',
+    regWindow: 'Aug – Nov',
+    timeline: 'Oct–Nov (MockVita) → Dec (Pre-Qualifier) → Jan–Apr (Finale)',
+    target: 'Engineering & science undergrad/postgrad batches',
+    outcome: 'Direct TCS Prime / Digital / Ninja Interview Calls',
+    platform: 'TCS NextStep / CodeVita Portal',
+  },
+  {
+    name: 'Hacktoberfest',
+    company: 'DigitalOcean / GitHub',
+    season: 'placement',
+    seasonLabel: 'Aug–Nov',
+    regWindow: 'Sep – Oct',
+    timeline: 'Sep (Signup) → Oct 1–31 (4+ Merged Open-Source PRs)',
+    target: 'Every developer & student worldwide',
+    outcome: 'Open-source GitHub green squares & real-world PR proof',
+    platform: 'hacktoberfest.com',
+    openSource: true,
+  },
+];
+---
+
+<section class="cal-shell" id="hackathon-calendar">
+  <div class="cal-head">
+    <div>
+      <span class="eyebrow-label">FULL-YEAR INDIA TRACKER · {events.length} VERIFIED PROGRAMS</span>
+      <h2>Interactive Hiring Hackathon Calendar</h2>
+      <p class="cal-sub">
+        Exact months shift by 1–2 weeks every year—check Unstop, HackerEarth &amp; company career pages 2 weeks before each window opens.
+      </p>
+    </div>
+
+    <div class="cal-search-wrap">
+      <input
+        id="cal-search"
+        type="search"
+        placeholder="Search (Flipkart, Amazon, Women, PPO, GSoC)..."
+        aria-label="Search hackathons"
+      />
+    </div>
+  </div>
+
+  <div class="cal-filters" role="tablist" aria-label="Filter hackathons by season or track">
+    <button class="cal-pill active" data-filter="all" type="button">All ({events.length})</button>
+    <button class="cal-pill" data-filter="winter" type="button">Dec–Mar (Next Up)</button>
+    <button class="cal-pill" data-filter="summer" type="button">Apr–Jul (Holidays)</button>
+    <button class="cal-pill" data-filter="placement" type="button">Aug–Nov (Placements)</button>
+    <button class="cal-pill" data-filter="women" type="button">Women in Tech</button>
+    <button class="cal-pill" data-filter="opensource" type="button">Open Source</button>
+  </div>
+
+  <div class="cal-grid" id="cal-grid">
+    {
+      events.map((ev) => (
+        <article
+          class={`cal-card ${ev.urgent ? 'is-urgent' : ''}`}
+          data-season={ev.season}
+          data-women={ev.womenOnly ? 'true' : 'false'}
+          data-os={ev.openSource ? 'true' : 'false'}
+          data-search={`${ev.name} ${ev.company} ${ev.regWindow} ${ev.timeline} ${ev.outcome} ${ev.platform} ${ev.womenOnly ? 'women female' : ''} ${ev.openSource ? 'open source' : ''}`.toLowerCase()}
+        >
+          <div class="cal-card-top">
+            <div class="cal-badges">
+              {ev.urgent && (
+                <span class="pill pill-lime">
+                  <span class="pill-icon">!</span>
+                  Active Window
+                </span>
+              )}
+              <span class="pill pill-dark">{ev.seasonLabel}</span>
+              {ev.womenOnly && <span class="tag-women">Women Only</span>}
+              {ev.openSource && <span class="tag-os">Open Source</span>}
+            </div>
+            <span class="reg-badge">Reg: {ev.regWindow}</span>
+          </div>
+
+          <h3>{ev.name}</h3>
+
+          <dl class="cal-meta">
+            <div>
+              <dt>Flow</dt>
+              <dd>{ev.timeline}</dd>
+            </div>
+            <div>
+              <dt>Who</dt>
+              <dd>{ev.target}</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd class="outcome-text">{ev.outcome}</dd>
+            </div>
+          </dl>
+
+          <div class="cal-footer">
+            <span class="cal-platform">Track on: <strong>{ev.platform}</strong></span>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <p id="cal-empty" class="cal-empty" hidden>
+    No hackathons match that filter. Tap "All" or clear search.
+  </p>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.cal-pill');
+  const calCards = document.querySelectorAll<HTMLElement>('.cal-card');
+  const calSearch = document.getElementById('cal-search') as HTMLInputElement | null;
+  const calEmpty = document.getElementById('cal-empty');
+
+  let activeFilter = 'all';
+
+  function filterCalendar() {
+    const q = (calSearch?.value ?? '').trim().toLowerCase();
+    let count = 0;
+
+    calCards.forEach((card) => {
+      const season = card.dataset.season ?? '';
+      const isWomen = card.dataset.women === 'true';
+      const isOs = card.dataset.os === 'true';
+      const text = card.dataset.search ?? '';
+
+      let matchesFilter = true;
+      if (activeFilter === 'winter' || activeFilter === 'summer' || activeFilter === 'placement') {
+        matchesFilter = season === activeFilter;
+      } else if (activeFilter === 'women') {
+        matchesFilter = isWomen;
+      } else if (activeFilter === 'opensource') {
+        matchesFilter = isOs;
+      }
+
+      const matchesSearch = !q || text.includes(q);
+      const show = matchesFilter && matchesSearch;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) count++;
+    });
+
+    if (calEmpty) calEmpty.hidden = count > 0;
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter ?? 'all';
+      filterCalendar();
+    });
+  });
+
+  calSearch?.addEventListener('input', filterCalendar);
+</script>
+
+<style>
+  .cal-shell {
+    margin: 1.5rem 0 2.5rem;
+    padding: 1.35rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .cal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .cal-head h2 {
+    margin: 0.35rem 0 0.3rem;
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .cal-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    max-width: 58ch;
+  }
+
+  .cal-search-wrap {
+    width: min(320px, 100%);
+  }
+
+  .cal-search-wrap input {
+    width: 100%;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    padding: 0.62rem 0.88rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  .cal-search-wrap input:focus {
+    outline: none;
+    border-color: var(--accent-lime);
+  }
+
+  .cal-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.15rem;
+    scrollbar-width: none;
+  }
+
+  .cal-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cal-pill {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.42rem 0.82rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .cal-pill:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+  }
+
+  .cal-pill.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #09090b;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 0.95rem;
+  }
+
+  .cal-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.05rem;
+    gap: 0.7rem;
+  }
+
+  .cal-card.is-urgent {
+    border-color: rgba(200, 249, 0, 0.45);
+  }
+
+  .cal-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .cal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+  }
+
+  .tag-women,
+  .tag-os {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.18rem 0.48rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .tag-women {
+    background: rgba(255, 92, 168, 0.14);
+    border: 1px solid rgba(255, 92, 168, 0.38);
+    color: #ff8bc2;
+  }
+
+  .tag-os {
+    background: rgba(96, 165, 250, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.38);
+    color: #93c5fd;
+  }
+
+  .reg-badge {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+  }
+
+  .cal-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .cal-meta {
+    margin: 0;
+    display: grid;
+    gap: 0.42rem;
+    flex: 1;
+  }
+
+  .cal-meta > div {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .cal-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    padding-top: 0.1rem;
+  }
+
+  .cal-meta dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .cal-meta dd.outcome-text {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .cal-footer {
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .cal-footer strong {
+    color: var(--text-secondary);
+  }
+
+  .cal-empty {
+    margin: 0.5rem 0 0;
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 680px) {
+    .cal-shell {
+      padding: 1rem;
+    }
+
+    .cal-search-wrap {
+      width: 100%;
+    }
+  }
+</style>

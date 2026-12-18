@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TelegramComments from '../../components/TelegramComments.astro';
 import FocusClockModal from '../../components/FocusClockModal.astro';
+import HackathonCalendar from '../../components/HackathonCalendar.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -71,6 +72,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'india-hiring-hackathon-calendar' && (
+              <a href="#hackathon-calendar" class="jump-pill is-active">
+                21-Event Calendar
+              </a>
+            )}
             {tocHeadings.map((h) => (
               <a href={`#${h.slug}`} class="jump-pill" data-target={h.slug}>
                 {h.text}
@@ -78,6 +84,8 @@ const hasPdf = guide.data.pdfPath
             ))}
           </nav>
         )}
+
+        {guide.id === 'india-hiring-hackathon-calendar' && <HackathonCalendar />}
 
         <div class="prose" id="guide-prose">
           <Content />
