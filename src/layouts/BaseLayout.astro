@@ -15,6 +15,9 @@ const {
 
 const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
 const ogImageUrl = new URL('/assets/brand-icon.jpg', Astro.site).toString();
+const trackApiUrl = (
+  import.meta.env.PUBLIC_COMMENTS_API_URL || 'https://sparkling-limit-27d8.afterhournotes0.workers.dev'
+).replace(/\/+$/, '');
 ---
 
 <!doctype html>
@@ -97,6 +100,92 @@ const ogImageUrl = new URL('/assets/brand-icon.jpg', Astro.site).toString();
         </div>
       </div>
     </footer>
+
+    <script is:inline define:vars={{ trackApiUrl }}>
+      (function () {
+        var host = window.location.hostname;
+        if (host === '127.0.0.1' || host === 'localhost') return;
+
+        var params = new URLSearchParams(window.location.search);
+        var urlSrc = params.get('src') || params.get('ref') || params.get('utm_source');
+        var src = urlSrc || sessionStorage.getItem('ahn_src');
+
+        if (!src) {
+          var ref = document.referrer || '';
+          if (ref.indexOf('instagram.com') !== -1 || ref.indexOf('l.instagram.com') !== -1) {
+            src = 'instagram';
+          } else if (ref.indexOf('github.com') !== -1) {
+            src = 'github';
+          } else {
+            src = 'direct';
+          }
+        }
+        try {
+          sessionStorage.setItem('ahn_src', src);
+        } catch (e) {}
+
+        function sendTrack(payload) {
+          var body = JSON.stringify(payload);
+          var endpoint = trackApiUrl + '/track';
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: 'application/json' });
+            navigator.sendBeacon(endpoint, blob);
+          } else {
+            fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: body,
+              keepalive: true,
+            }).catch(function () {});
+          }
+        }
+
+        sendTrack({
+          type: 'view',
+          page: window.location.pathname,
+          src: src,
+        });
+
+        var urlProductMap = {
+          DmRwDtuuuN: 'analog-clock',
+          'cracking-coding-interview': 'ctci-book',
+          gQ5gv3uuuN: 'study-lamp',
+          gQl3e3uuuN: 'lcd-tablet',
+          g_il7JuuuN: 'dsa-python-combo',
+          t4Y9jpNNNN: 'ai-iot-ml-book',
+        };
+
+        document.addEventListener('click', function (e) {
+          var anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!anchor) return;
+          var href = anchor.getAttribute('href') || '';
+
+          if (href.indexOf('flipkart.com') !== -1) {
+            var prod = anchor.getAttribute('data-product') || '';
+            if (!prod) {
+              for (var key in urlProductMap) {
+                if (href.indexOf(key) !== -1) {
+                  prod = urlProductMap[key];
+                  break;
+                }
+              }
+            }
+            sendTrack({
+              type: 'flipkart_click',
+              page: window.location.pathname,
+              src: src,
+              product: prod || 'flipkart-other',
+            });
+          } else if (href.indexOf('instagram.com/after_hour.notes') !== -1) {
+            sendTrack({
+              type: 'ig_click',
+              page: window.location.pathname,
+              src: src,
+            });
+          }
+        });
+      })();
+    </script>
 
     <script>
       document.querySelectorAll('.prose pre').forEach((pre) => {

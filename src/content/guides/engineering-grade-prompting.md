@@ -200,7 +200,7 @@ Do not add any intro or conclusion paragraphs.
       <p>Studying at 1 AM under a harsh hostel tubelight ruins your sleep and fries your eyes. A <strong>3-level rechargeable desk lamp (with pen &amp; phone stand)</strong> keeps your focus locked on your notes without waking your roommate.</p>
     </div>
   </div>
-  <a href="https://dl.flipkart.com/s/gQ5gv3uuuN" target="_blank" rel="noopener noreferrer sponsored" class="desk-pick-link">Check Lamp →</a>
+  <a href="https://dl.flipkart.com/s/gQ5gv3uuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="study-lamp" class="desk-pick-link">Check Lamp →</a>
 </div>
 
 #### Daily Example 2: Fixing a Bug Without Getting Your Whole File Rewritten
@@ -476,7 +476,7 @@ Strict Rules:
       <p>Stop wasting 3 rough notebooks tracing DP tables and recursion trees. A <strong>16-inch erase-in-one-tap LCD writing tablet</strong> forces you to dry-run logic by hand before touching your keyboard—the exact habit that saves OAs.</p>
     </div>
   </div>
-  <a href="https://dl.flipkart.com/s/gQl3e3uuuN" target="_blank" rel="noopener noreferrer sponsored" class="desk-pick-link">Check 16" Pad →</a>
+  <a href="https://dl.flipkart.com/s/gQl3e3uuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="lcd-tablet" class="desk-pick-link">Check 16" Pad →</a>
 </div>
 
 #### Daily Example 2: Studying Strictly From Your Professor's Exam Slides
@@ -703,7 +703,7 @@ What this gives you—a crisp engineering table in your GitHub README:
     <p>AI prompts are leverage—not a replacement for fundamentals when the interviewer closes your browser.</p>
   </div>
   <div class="study-kit-grid">
-    <a href="https://dl.flipkart.com/s/g_il7JuuuN" target="_blank" rel="noopener noreferrer sponsored" class="kit-card">
+    <a href="https://dl.flipkart.com/s/g_il7JuuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="dsa-python-combo" class="kit-card">
       <div class="kit-card-top">
         <img src="/assets/products/dsa-python-combo.jpg" alt="DSA with Python and Python Simplified Handwritten Notes Combo" class="kit-thumb" loading="lazy" />
         <div>
@@ -713,7 +713,7 @@ What this gives you—a crisp engineering table in your GitHub README:
       </div>
       <span class="kit-cta">View Combo on Flipkart →</span>
     </a>
-    <a href="https://dl.flipkart.com/s/t4Y9jpNNNN" target="_blank" rel="noopener noreferrer sponsored" class="kit-card">
+    <a href="https://dl.flipkart.com/s/t4Y9jpNNNN" target="_blank" rel="noopener noreferrer sponsored" data-product="ai-iot-ml-book" class="kit-card">
       <div class="kit-card-top">
         <img src="/assets/products/ai-iot-ml-book.jpg" alt="Principles of Artificial Intelligence, IoT and Machine Learning" class="kit-thumb" loading="lazy" />
         <div>

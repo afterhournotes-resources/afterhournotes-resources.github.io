@@ -160,7 +160,7 @@ If you start checking your phone every 5 minutes to track your Reverse Clock cut
       <span class="pill pill-lime"><span class="pill-icon">⏱</span> TAGGED IN THE REEL · DESK FOCUS TOOL</span>
       <h3>AERYS Luminous Black Analog Clock</h3>
       <p>Toppers don't check time on their phone—because one unlock turns into 30 minutes of Reels. Keep a silent, distraction-free <strong>luminous black analog clock</strong> right beside your laptop so your Reverse Clock cutoffs stay visible even during 2 AM prep, while your phone stays locked away.</p>
-      <a href="https://dl.flipkart.com/s/DmRwDtuuuN" target="_blank" rel="noopener noreferrer sponsored" class="book-spotlight-cta">Get the Luminous Black Clock on Flipkart →</a>
+      <a href="https://dl.flipkart.com/s/DmRwDtuuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="analog-clock-card" class="book-spotlight-cta">Get the Luminous Black Clock on Flipkart →</a>
       <p class="kit-note">Transparency note: Affiliate link at zero extra cost to you—helps keep @after_hour.notes guides 100% free.</p>
     </div>
   </div>

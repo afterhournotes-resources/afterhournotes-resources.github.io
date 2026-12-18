@@ -9,6 +9,7 @@ This lightweight **Cloudflare Worker** (`telegram-comments-worker.js`) sits safe
   /post engineering-grade-prompting | Quick update: check step 4 before writing your refusal rule!
   ```
 - **Website Fetch:** Each guide page calls `GET /comments?slug=<guide-slug>` so comments load dynamically per resource.
+- **Traffic & Flipkart Conversion Funnel:** Every live page view (`?src=bio`, `?src=dm`, `?src=story`, or referrer) and outbound Flipkart / Follow-IG click is logged to `COMMENTS_KV` via `POST /track`. Message **`/stats`** to your Telegram bot anytime for Today's + All-Time Views, Flipkart Click-Through Rate (`CTR %`), and top clicked products.
 
 ## 5-Minute Setup
 
