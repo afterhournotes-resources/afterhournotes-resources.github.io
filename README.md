@@ -11,6 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
+| **Backbencher Exam Prompt Playbook** | Tough-topic Feynman + Active Recall prompt & last-night 5-year PYQ reverse-engineering prompt | [`/exam`](https://afterhournotes-resources.github.io/exam) |
 | **India Hiring Hackathon & Contest Calendar** | 21 verified hiring hackathons (Jan–Dec), weekend IST contest schedule & Smart 8 CGPA blueprint | [`/hackathons`](https://afterhournotes-resources.github.io/hackathons) |
 | **Reverse Clock Math for OAs** | 3-step Brute Force vs. Optimal cutoff formula, live calculator & 5 debugging speed hacks | [`/oa`](https://afterhournotes-resources.github.io/oa) |
 | **5-Minute Coding Interview Playbook** | Minute-by-minute live coding script (Two Sum), clean C++ refactor & 20-second cheat sheet | [`/interview`](https://afterhournotes-resources.github.io/interview) |

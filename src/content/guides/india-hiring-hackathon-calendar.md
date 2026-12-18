@@ -5,10 +5,10 @@ pillar: "hackathons"
 pillarLabel: "Hackathon Calendar"
 status: "live"
 readingTime: "7 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "Hackathon Calendar"
 tags: ["hackathons", "cgpa", "coding-contests", "ppo", "off-campus", "placement-prep"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-18"
 ---
 
