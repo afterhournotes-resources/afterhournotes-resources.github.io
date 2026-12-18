@@ -11,6 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
+| **The No-Run-Button Fast Dry-Run Playbook** | 60-second Micro Trace Table, Loop Invariants, Dangerous-5 Boundary Test & Recursion Trees | [`/dryrun`](https://afterhournotes-resources.github.io/dryrun) |
 | **Backbencher Exam Prompt Playbook** | Tough-topic Feynman + Active Recall prompt & last-night 5-year PYQ reverse-engineering prompt | [`/exam`](https://afterhournotes-resources.github.io/exam) |
 | **India Hiring Hackathon & Contest Calendar** | 21 verified hiring hackathons (Jan–Dec), weekend IST contest schedule & Smart 8 CGPA blueprint | [`/hackathons`](https://afterhournotes-resources.github.io/hackathons) |
 | **Reverse Clock Math for OAs** | 3-step Brute Force vs. Optimal cutoff formula, live calculator & 5 debugging speed hacks | [`/oa`](https://afterhournotes-resources.github.io/oa) |

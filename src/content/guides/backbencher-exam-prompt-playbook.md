@@ -5,10 +5,10 @@ pillar: "exams"
 pillarLabel: "Exam & PYQ Hacks"
 status: "live"
 readingTime: "6 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "Exam & PYQ Guide"
 tags: ["semester-exams", "pyq", "chatgpt-prompt", "feynman-technique", "active-recall", "btech"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-18"
 ---
 

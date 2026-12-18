@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "OA Strategy Guide"
 tags: ["oa-strategy", "brute-force", "time-management", "debugging", "placement-prep"]
 featured: true
-order: 3
+order: 4
 updatedAt: "2026-12-17"
 ---
 
