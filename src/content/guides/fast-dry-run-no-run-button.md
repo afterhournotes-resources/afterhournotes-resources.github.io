@@ -5,10 +5,10 @@ pillar: "dryrun"
 pillarLabel: "Fast Dry-Run"
 status: "live"
 readingTime: "7 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "Fast Dry-Run Guide"
 tags: ["dry-run", "coding-interview", "debugging", "loop-invariants", "trace-table", "leetcode"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-19"
 ---
 

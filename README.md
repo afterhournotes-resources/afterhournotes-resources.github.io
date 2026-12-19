@@ -11,6 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
+| **Post-Contest Decoding (+300 Rating Blueprint)** | 3-Bucket Failure Diagnosis, 12-Hour Re-Attempt, Single-Hint Peel & Brute-to-Optimal Bridge | [`/upsolve`](https://afterhournotes-resources.github.io/upsolve) |
 | **The No-Run-Button Fast Dry-Run Playbook** | 60-second Micro Trace Table, Loop Invariants, Dangerous-5 Boundary Test & Recursion Trees | [`/dryrun`](https://afterhournotes-resources.github.io/dryrun) |
 | **Backbencher Exam Prompt Playbook** | Tough-topic Feynman + Active Recall prompt & last-night 5-year PYQ reverse-engineering prompt | [`/exam`](https://afterhournotes-resources.github.io/exam) |
 | **India Hiring Hackathon & Contest Calendar** | 21 verified hiring hackathons (Jan–Dec), weekend IST contest schedule & Smart 8 CGPA blueprint | [`/hackathons`](https://afterhournotes-resources.github.io/hackathons) |
