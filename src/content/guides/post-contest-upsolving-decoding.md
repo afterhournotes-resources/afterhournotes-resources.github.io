@@ -5,10 +5,10 @@ pillar: "upsolve"
 pillarLabel: "Contest Decoding"
 status: "live"
 readingTime: "7 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "Contest Decoding"
 tags: ["upsolving", "codeforces", "leetcode", "rating", "competitive-programming", "pattern-matching"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-19"
 ---
 

@@ -11,6 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
+| **The DSA Pattern Revision System (10/10 Score)** | 5-topic interleaved OA Question Generator prompt & 10-point Pattern Recognition Score grader prompt | [`/pattern`](https://afterhournotes-resources.github.io/pattern) |
 | **Post-Contest Decoding (+300 Rating Blueprint)** | 3-Bucket Failure Diagnosis, 12-Hour Re-Attempt, Single-Hint Peel & Brute-to-Optimal Bridge | [`/upsolve`](https://afterhournotes-resources.github.io/upsolve) |
 | **The No-Run-Button Fast Dry-Run Playbook** | 60-second Micro Trace Table, Loop Invariants, Dangerous-5 Boundary Test & Recursion Trees | [`/dryrun`](https://afterhournotes-resources.github.io/dryrun) |
 | **Backbencher Exam Prompt Playbook** | Tough-topic Feynman + Active Recall prompt & last-night 5-year PYQ reverse-engineering prompt | [`/exam`](https://afterhournotes-resources.github.io/exam) |
