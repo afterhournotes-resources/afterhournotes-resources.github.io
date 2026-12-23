@@ -1,0 +1,343 @@
+<section class="audit-calc" id="audit-calculator" aria-label="Sunday 10-Minute Rejection Audit Calculator">
+  <div class="audit-head">
+    <div>
+      <span class="pill pill-lime">
+        <span class="pill-icon">✓</span>
+        SUNDAY 10-MIN AUDIT TOOL
+      </span>
+      <h2>Run Your Weekly 3-Metric Rejection Audit</h2>
+      <p class="audit-sub">
+        Apne last 7–14 days ke OA numbers daalo. Tool 5 seconds mein filter karega ki rejection <strong>Shortlist Variance</strong> tha, <strong>Pattern Gap</strong> tha, ya <strong>9/12 Silent Killer</strong>—taaki agle hafte sahi cheez fix karo.
+      </p>
+    </div>
+  </div>
+
+  <div class="audit-grid">
+    <label class="audit-field">
+      <span>OAs Attempted</span>
+      <input type="number" id="aud-oas" value="6" min="1" max="50" />
+    </label>
+    <label class="audit-field">
+      <span>100% Test Cases Passed</span>
+      <input type="number" id="aud-full" value="3" min="0" max="50" />
+    </label>
+    <label class="audit-field">
+      <span>Interview Shortlists</span>
+      <input type="number" id="aud-int" value="0" min="0" max="50" />
+    </label>
+    <label class="audit-field">
+      <span>Questions Stuck at ~9/12</span>
+      <input type="number" id="aud-partial" value="4" min="0" max="50" />
+    </label>
+    <label class="audit-field">
+      <span>Unseen Questions Faced</span>
+      <input type="number" id="aud-unseen" value="12" min="1" max="100" />
+    </label>
+    <label class="audit-field">
+      <span>Patterns Spotted ≤ 10 min</span>
+      <input type="number" id="aud-spot" value="8" min="0" max="100" />
+    </label>
+  </div>
+
+  <div class="audit-metrics">
+    <div class="audit-stat">
+      <span class="audit-label">Metric 1 · OA → Interview</span>
+      <strong id="out-m1">0%</strong>
+      <small id="tag-m1">Shortlist Conversion</small>
+    </div>
+    <div class="audit-stat">
+      <span class="audit-label">Metric 2 · 10-Min Pattern Spot</span>
+      <strong id="out-m2">67%</strong>
+      <small id="tag-m2">Target: ≥ 70%</small>
+    </div>
+    <div class="audit-stat">
+      <span class="audit-label">Metric 3 · 9/12 Silent Killer</span>
+      <strong id="out-m3">33%</strong>
+      <small id="tag-m3">Partial AC Trap</small>
+    </div>
+  </div>
+
+  <div class="audit-verdict-box" id="audit-verdict-box">
+    <div class="audit-verdict-head">
+      <span class="pill pill-red" id="verdict-pill">PRIMARY LEAK DETECTED</span>
+      <strong id="verdict-title">Calculating Diagnosis…</strong>
+    </div>
+    <p id="verdict-body"></p>
+    <div class="audit-actions">
+      <a href="#fix-matrix" class="btn btn-primary btn-sm" id="verdict-cta">Jump to Exact Fix Matrix ↓</a>
+      <button type="button" class="btn btn-secondary btn-sm" id="copy-audit-summary">
+        Copy Sunday Audit Note
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const oasEl = document.getElementById('aud-oas') as HTMLInputElement | null;
+  const fullEl = document.getElementById('aud-full') as HTMLInputElement | null;
+  const intEl = document.getElementById('aud-int') as HTMLInputElement | null;
+  const partialEl = document.getElementById('aud-partial') as HTMLInputElement | null;
+  const unseenEl = document.getElementById('aud-unseen') as HTMLInputElement | null;
+  const spotEl = document.getElementById('aud-spot') as HTMLInputElement | null;
+
+  const outM1 = document.getElementById('out-m1');
+  const outM2 = document.getElementById('out-m2');
+  const outM3 = document.getElementById('out-m3');
+  const tagM1 = document.getElementById('tag-m1');
+  const tagM2 = document.getElementById('tag-m2');
+  const tagM3 = document.getElementById('tag-m3');
+
+  const vPill = document.getElementById('verdict-pill');
+  const vTitle = document.getElementById('verdict-title');
+  const vBody = document.getElementById('verdict-body');
+  const vCta = document.getElementById('verdict-cta') as HTMLAnchorElement | null;
+  const copySummaryBtn = document.getElementById('copy-audit-summary');
+
+  let latestSummary = '';
+
+  function evaluateAudit() {
+    const oas = Math.max(1, Number(oasEl?.value || 1));
+    const full = Math.max(0, Math.min(oas, Number(fullEl?.value || 0)));
+    const interviews = Math.max(0, Math.min(oas, Number(intEl?.value || 0)));
+    const partial = Math.max(0, Number(partialEl?.value || 0));
+    const unseen = Math.max(1, Number(unseenEl?.value || 1));
+    const spot = Math.max(0, Math.min(unseen, Number(spotEl?.value || 0)));
+
+    const m1 = Math.round((interviews / oas) * 100);
+    const m2 = Math.round((spot / unseen) * 100);
+    const m3 = Math.round((Math.min(partial, unseen) / unseen) * 100);
+
+    if (outM1) outM1.textContent = `${m1}%`;
+    if (outM2) outM2.textContent = `${m2}%`;
+    if (outM3) outM3.textContent = `${m3}%`;
+
+    if (tagM1) {
+      tagM1.textContent = full > interviews && full > 0
+        ? `${full} full-AC OAs → ${interviews} calls`
+        : `${interviews}/${oas} OAs converted`;
+    }
+    if (tagM2) {
+      tagM2.textContent = m2 >= 70 ? 'Healthy (≥ 70%)' : 'Real DSA Gap (< 70%)';
+    }
+    if (tagM3) {
+      tagM3.textContent = m3 >= 25 ? 'High Edge-Case Leak' : 'Low Partial-Pass Loss';
+    }
+
+    let diagnosis = '';
+    let pillText = 'ACTION PLAN';
+    let bodyHtml = '';
+    let ctaText = 'Open Fix Matrix ↓';
+    let ctaHref = '#fix-matrix';
+
+    if (m2 < 60) {
+      pillText = 'FIX #1 · REAL DSA PATTERN GAP';
+      diagnosis = 'Next Week Priority: Fix Pattern Recognition (Not New Sheets)';
+      bodyHtml =
+        'Tumhare <strong>10-min Pattern Spot Rate</strong> 60% se neeche hai—meaning unseen OA sawal par pehle 10 minute mein approach hi click nahi ho rahi. Agle hafte nayi DSA sheet mat uthao: apni purani sheet se <strong>5 random topics shuffled solve</strong> karo + <strong>10/10 Pattern Score loop</strong> chalao.';
+      ctaText = 'Open 5-Topic Pattern Revision System →';
+      ctaHref = '/pattern';
+    } else if (m3 >= 25) {
+      pillText = 'FIX #2 · 9/12 SILENT KILLER LEAK';
+      diagnosis = 'Next Week Priority: Fix Hidden Edge Cases, Overflow & Dry-Run Speed';
+      bodyHtml =
+        'Pattern click ho raha hai, par <strong>9/12 ya 10/12 par atak kar silent reject</strong> ho rahe ho! Agle hafte DSA topics mat badlo: har submit se pehle <strong>60-sec Dangerous-5 Edge-Case Audit</strong> + <strong>Reverse Clock 10-min Debug Buffer</strong> lagao (check <code>long long</code>, <code>N=0/1</code>, and TLE loops).';
+      ctaText = 'Open Fast Dry-Run Hacks →';
+      ctaHref = '/dryrun';
+    } else if (full >= 2 && m1 < 35) {
+      pillText = 'DO NOT TOUCH YOUR DSA SHEET';
+      diagnosis = 'Next Week Priority: Fix Resume ATS, OA Speed & Shortlist Variance';
+      bodyHtml =
+        'Tumne <strong>100% test cases pass</strong> kiye, phir bhi shortlist nahi aayi. Yeh coding gap nahi—yeh <strong>CGPA tie-breaker, submission speed, MCQ sectional score, ya ATS resume variance</strong> hai! Panic karke DSA roadmap mat badlo: <strong>Resume ATS + Speed + Off-Campus Hackathons</strong> par shift karo.';
+      ctaText = 'Run ATS Resume + Speed Audit Below ↓';
+      ctaHref = '#resume-speed-fix';
+    } else if (m1 >= 35 && m2 >= 70 && m3 < 25) {
+      pillText = 'PIPELINE HEALTHY';
+      diagnosis = 'Next Week Priority: Keep Weekly Routine + Shift Time to Interviews';
+      bodyHtml =
+        'Teeno metrics solid hain! Tumhari OA-to-Interview funnel kaam kar rahi hai. Ab over-grinding band karo aur <strong>5-Minute Live Coding Communication</strong> + Core CS / System Design interviews par energy daalo.';
+      ctaText = 'Open Coding Interview Playbook →';
+      ctaHref = '/interview';
+    } else {
+      pillText = 'MIXED SIGNAL';
+      diagnosis = 'Next Week Priority: Lock Debug Buffer & Audit Sectional MCQs';
+      bodyHtml =
+        'Tum borderline par ho: pattern spot decent hai par conversion low hai. Agle 7 din har mock mein <strong>Reverse Clock 10-min Debug Buffer</strong> + <strong>CS/SQL Sectional MCQs</strong> lock karo aur Sunday ko phir audit karo.';
+      ctaText = 'Check Exact Fix Matrix Below ↓';
+      ctaHref = '#fix-matrix';
+    }
+
+    if (vPill) {
+      vPill.textContent = pillText;
+      vPill.className = pillText === 'PIPELINE HEALTHY' ? 'pill pill-lime' : 'pill pill-red';
+    }
+    if (vTitle) vTitle.textContent = diagnosis;
+    if (vBody) vBody.innerHTML = bodyHtml;
+    if (vCta) {
+      vCta.textContent = ctaText;
+      vCta.setAttribute('href', ctaHref);
+    }
+
+    latestSummary = [
+      `Sunday OA Rejection Audit (${new Date().toISOString().slice(0, 10)}):`,
+      `- Metric 1 (OA->Interview): ${m1}% (${interviews}/${oas}; 100%-AC OAs: ${full})`,
+      `- Metric 2 (10-min Pattern Spot): ${m2}% (${spot}/${unseen})`,
+      `- Metric 3 (9/12 Silent Killer): ${m3}% (${partial} partial misses)`,
+      `-> Diagnosis: ${diagnosis}`,
+    ].join('\n');
+  }
+
+  [oasEl, fullEl, intEl, partialEl, unseenEl, spotEl].forEach((el) =>
+    el?.addEventListener('input', evaluateAudit)
+  );
+  evaluateAudit();
+
+  copySummaryBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(latestSummary);
+      copySummaryBtn.textContent = 'Copied Sunday Note!';
+      setTimeout(() => {
+        if (copySummaryBtn) copySummaryBtn.textContent = 'Copy Sunday Audit Note';
+      }, 1600);
+    } catch {
+      if (copySummaryBtn) copySummaryBtn.textContent = 'Copy Failed';
+    }
+  });
+</script>
+
+<style>
+  .audit-calc {
+    margin: 1.4rem 0 2.2rem;
+    padding: 1.35rem;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .audit-head h2 {
+    margin: 0.7rem 0 0.4rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  }
+
+  .audit-sub {
+    margin: 0 0 1.15rem;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    max-width: 66ch;
+  }
+
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .audit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    background: var(--bg-canvas);
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .audit-field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed var(--border-strong);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 0.2rem 0;
+  }
+
+  .audit-field input:focus {
+    outline: none;
+    border-bottom-color: var(--accent-lime);
+  }
+
+  .audit-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .audit-stat {
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .audit-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .audit-stat strong {
+    font-size: 1.45rem;
+    color: var(--accent-lime);
+    font-family: var(--font-mono);
+  }
+
+  .audit-stat small {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .audit-verdict-box {
+    padding: 1rem 1.05rem;
+    background: rgba(200, 249, 0, 0.06);
+    border: 1px solid rgba(200, 249, 0, 0.28);
+    border-radius: var(--radius-md);
+  }
+
+  .audit-verdict-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .audit-verdict-head strong {
+    font-size: 1.02rem;
+    color: var(--text-primary);
+  }
+
+  .audit-verdict-box p {
+    margin: 0 0 0.85rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .audit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 720px) {
+    .audit-grid,
+    .audit-metrics {
+      grid-template-columns: 1fr;
+    }
+
+    .audit-calc {
+      padding: 1rem;
+    }
+  }
+</style>

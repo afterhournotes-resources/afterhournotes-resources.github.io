@@ -8,7 +8,7 @@ readingTime: "7 min read"
 reelHook: "Fast Dry-Run Guide"
 tags: ["dry-run", "coding-interview", "debugging", "loop-invariants", "trace-table", "leetcode"]
 featured: true
-order: 3
+order: 4
 updatedAt: "2026-12-19"
 ---
 

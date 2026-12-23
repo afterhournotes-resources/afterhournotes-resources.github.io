@@ -8,7 +8,7 @@ readingTime: "7 min read"
 reelHook: "Contest Decoding"
 tags: ["upsolving", "codeforces", "leetcode", "rating", "competitive-programming", "pattern-matching"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-19"
 ---
 

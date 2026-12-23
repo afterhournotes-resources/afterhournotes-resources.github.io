@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "Exam & PYQ Guide"
 tags: ["semester-exams", "pyq", "chatgpt-prompt", "feynman-technique", "active-recall", "btech"]
 featured: true
-order: 4
+order: 5
 updatedAt: "2026-12-18"
 ---
 

@@ -5,10 +5,10 @@ pillar: "patterns"
 pillarLabel: "DSA Patterns"
 status: "live"
 readingTime: "7 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "DSA Pattern Guide"
 tags: ["dsa-patterns", "oa-prep", "chatgpt-prompts", "interleaving", "placement-prep", "pattern-recognition"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-23"
 ---
 

@@ -8,7 +8,7 @@ readingTime: "14 min playbook"
 reelHook: "Bio Guide"
 tags: ["prompt-engineering", "rag", "structured-outputs", "evals", "ai-engineering", "interviews"]
 featured: true
-order: 8
+order: 9
 updatedAt: "2026-12-14"
 ---
 

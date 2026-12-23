@@ -11,6 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
+| **Weekly 3-Metric OA Rejection Audit** | Live Sunday 10-min audit tool, 9/12 Silent Killer diagnostic & Exact Next-Week Fix Matrix | [`/audit`](https://afterhournotes-resources.github.io/audit) |
 | **The DSA Pattern Revision System (10/10 Score)** | 5-topic interleaved OA Question Generator prompt & 10-point Pattern Recognition Score grader prompt | [`/pattern`](https://afterhournotes-resources.github.io/pattern) |
 | **Post-Contest Decoding (+300 Rating Blueprint)** | 3-Bucket Failure Diagnosis, 12-Hour Re-Attempt, Single-Hint Peel & Brute-to-Optimal Bridge | [`/upsolve`](https://afterhournotes-resources.github.io/upsolve) |
 | **The No-Run-Button Fast Dry-Run Playbook** | 60-second Micro Trace Table, Loop Invariants, Dangerous-5 Boundary Test & Recursion Trees | [`/dryrun`](https://afterhournotes-resources.github.io/dryrun) |
