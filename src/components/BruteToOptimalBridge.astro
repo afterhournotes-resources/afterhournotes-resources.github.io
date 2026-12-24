@@ -195,9 +195,9 @@ while (lo <= hi) {                   // LOG(MAX) FIX
     margin: 1.4rem 0 2.3rem;
     padding: 1.35rem;
     background: var(--bg-surface);
-    border: 1.5px solid #141413;
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    box-shadow: 0 14px 36px rgba(20, 20, 18, 0.06);
+    box-shadow: 0 10px 28px rgba(20, 20, 18, 0.045);
   }
 
   .bridge-head h2 {
@@ -253,14 +253,14 @@ while (lo <= hi) {                   // LOG(MAX) FIX
   }
 
   .bridge-tab.active {
-    background: var(--accent-lime);
-    border: 1.5px solid #141413;
-    box-shadow: 0 3px 0 #141413;
+    background: #141413;
+    border: 1px solid #141413;
+    color: #ffffff;
   }
 
   .bridge-tab.active small {
-    color: #141413;
-    font-weight: 700;
+    color: var(--accent-lime);
+    font-weight: 600;
   }
 
   .bridge-panel[hidden] {
@@ -282,21 +282,18 @@ while (lo <= hi) {                   // LOG(MAX) FIX
   }
 
   .step-box-hl {
-    background: rgba(252, 232, 98, 0.22);
-    border-color: #141413;
+    background: #fffef4;
+    border-color: rgba(20, 20, 18, 0.3);
   }
 
   .step-num {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.67rem;
-    font-weight: 700;
+    font-size: 0.66rem;
+    font-weight: 600;
     letter-spacing: 0.06em;
-    color: #141413;
-    background: var(--accent-lime);
-    padding: 0.1rem 0.4rem;
-    border-radius: 4px;
-    margin-bottom: 0.35rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
   }
 
   .step-box p {
