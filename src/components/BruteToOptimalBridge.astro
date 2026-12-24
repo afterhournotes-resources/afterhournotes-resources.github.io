@@ -1,0 +1,377 @@
+---
+interface BridgeCase {
+  id: string;
+  symptom: string;
+  bruteTag: string;
+  optimalTag: string;
+  step1SlowLoop: string;
+  step2Audit: string;
+  step3Mechanism: string;
+  step4Fix: string;
+  bruteSnippet: string;
+  optimalSnippet: string;
+}
+
+const bridges: BridgeCase[] = [
+  {
+    id: 'inner-lookup',
+    symptom: 'Inner Loop Scanning for a Target / Match',
+    bruteTag: 'O(N^2)',
+    optimalTag: 'O(N) · HashMap',
+    step1SlowLoop: 'Outer i fixes element nums[i]; inner loop j = i+1..n-1 repeatedly asks "does target - nums[i] exist?"',
+    step2Audit: 'Repeated Unindexed Search: har naye i ke liye poora remaining array linear scan ho raha hai.',
+    step3Mechanism: 'Space -> Time Trade-off: keep past seen elements in an O(1) HashMap so inner scan disappears.',
+    step4Fix: 'Replace j-loop with: if (seen.count(target - nums[i])) return ...; seen[nums[i]] = i;',
+    bruteSnippet: `for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) { // SLOW LOOP
+    if (nums[i] + nums[j] == target) return {i, j};
+  }
+}`,
+    optimalSnippet: `unordered_map<int, int> seen;
+for (int i = 0; i < n; i++) {
+  int need = target - nums[i];       // O(1) FIX
+  if (seen.count(need)) return {seen[need], i};
+  seen[nums[i]] = i;
+}`,
+  },
+  {
+    id: 'subarray-sum',
+    symptom: 'Re-Summing Every Subarray [i..j] From Scratch',
+    bruteTag: 'O(N^2) / O(N^3)',
+    optimalTag: 'O(N) · Prefix / Window',
+    step1SlowLoop: 'For each left i and right j, inner loop k = i..j recomputes sum(nums[i..j]) over mostly identical elements.',
+    step2Audit: 'Redundant Work: nums[i..j] and nums[i..j+1] share 99% of elements—only 1 element entered!',
+    step3Mechanism: 'Store cumulative state (Prefix Sum + HashMap if negatives exist, or Sliding Window shrink if all >= 0).',
+    step4Fix: 'Swap inner sum loop with pref += nums[j] and lookup seen[pref - K] (or expand/shrink window).',
+    bruteSnippet: `for (int i = 0; i < n; i++) {
+  int sum = 0;
+  for (int j = i; j < n; j++) {      // SLOW LOOP
+    sum += nums[j];
+    if (sum == K) ans++;
+  }
+}`,
+    optimalSnippet: `unordered_map<long long, int> freq = {{0, 1}};
+long long pref = 0;
+for (int x : nums) {
+  pref += x;                         // O(1) QUERY
+  ans += freq[pref - K];
+  freq[pref]++;
+}`,
+  },
+  {
+    id: 'next-greater',
+    symptom: 'Scanning Right Until First Larger / Smaller Bar',
+    bruteTag: 'O(N^2)',
+    optimalTag: 'O(N) · Monotonic Stack',
+    step1SlowLoop: 'For each index i, inner while/for loop j > i walks right until temps[j] > temps[i], scanning elements already proven useless.',
+    step2Audit: 'Lost Partial Order: once day 5 (75 deg) beats day 2 (71 deg), nobody before day 5 can ever overtake day 5 first.',
+    step3Mechanism: 'Keep unresolved waiting indices in a Monotonic Decreasing Stack; resolve in one pop pass.',
+    step4Fix: 'Replace right-scan loop with while (!st.empty() && T[i] > T[st.top()]) { ans[st.top()] = i - st.top(); st.pop(); }',
+    bruteSnippet: `for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) { // SLOW LOOP
+    if (T[j] > T[i]) { ans[i] = j - i; break; }
+  }
+}`,
+    optimalSnippet: `stack<int> st;
+for (int i = 0; i < n; i++) {
+  while (!st.empty() && T[i] > T[st.top()]) {
+    ans[st.top()] = i - st.top();    // RESOLVE ONCE
+    st.pop();
+  }
+  st.push(i);
+}`,
+  },
+  {
+    id: 'linear-answer',
+    symptom: 'Trying Every Candidate Answer speed = 1..Max',
+    bruteTag: 'O(N * Max)',
+    optimalTag: 'O(N log Max) · Binary Search',
+    step1SlowLoop: 'Outer loop tests speed = 1, 2, 3... calling O(N) canFinish(speed) linearly across 10^9 options.',
+    step2Audit: 'Ignored Monotonicity: if speed = 15 works, 16..10^9 all work; if speed = 14 fails, 1..13 all fail!',
+    step3Mechanism: 'Order on the Answer Space lets Binary Search cut the candidate loop from Max down to log2(Max).',
+    step4Fix: 'Keep your exact canFinish(mid) helper unchanged—only replace outer for(speed=1..Max) with binary search!',
+    bruteSnippet: `for (int s = 1; s <= maxPile; s++) { // SLOW LOOP
+  if (hoursNeeded(piles, s) <= h) return s;
+}`,
+    optimalSnippet: `int lo = 1, hi = maxPile, ans = maxPile;
+while (lo <= hi) {                   // LOG(MAX) FIX
+  int mid = lo + (hi - lo) / 2;
+  if (hoursNeeded(piles, mid) <= h) { ans = mid; hi = mid - 1; }
+  else lo = mid + 1;
+}`,
+  },
+];
+---
+
+<section class="bridge-shell" id="derive-bridge" aria-label="4-Step Slow-Loop to Optimal Explorer">
+  <div class="bridge-head">
+    <span class="pill pill-lime">
+      <span class="pill-icon">✓</span>
+      INTERACTIVE SLOW-LOOP FIXER
+    </span>
+    <h2>Watch Optimal Code Emerge From Brute Force</h2>
+    <p class="bridge-sub">
+      Har slow brute-force symptom par click karo aur dekho kaise <strong>sirf us ek circled loop</strong> ko fix karke exact optimal solution khud derive hota hai—zero ratta.
+    </p>
+  </div>
+
+  <div class="bridge-tabs" role="tablist" aria-label="Brute-force bottlenecks">
+    {
+      bridges.map((b, idx) => (
+        <button
+          type="button"
+          class={`bridge-tab ${idx === 0 ? 'active' : ''}`}
+          data-bridge-id={b.id}
+        >
+          <span>{b.symptom}</span>
+          <small>{b.bruteTag} → {b.optimalTag}</small>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="bridge-panels">
+    {
+      bridges.map((b, idx) => (
+        <div class="bridge-panel" data-panel-id={b.id} hidden={idx !== 0}>
+          <div class="steps-4-grid">
+            <div class="step-box">
+              <span class="step-num">STEP 01 · CIRCLE SLOW LOOP</span>
+              <p>{b.step1SlowLoop}</p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">STEP 02 · AUDIT WASTED WORK</span>
+              <p>{b.step2Audit}</p>
+            </div>
+            <div class="step-box">
+              <span class="step-num">STEP 03 · PICK THE BRIDGE</span>
+              <p>{b.step3Mechanism}</p>
+            </div>
+            <div class="step-box step-box-hl">
+              <span class="step-num">STEP 04 · SURGICAL REPLACEMENT</span>
+              <p><code>{b.step4Fix}</code></p>
+            </div>
+          </div>
+
+          <div class="code-compare">
+            <div class="code-pane">
+              <div class="pane-label pane-bad">
+                <span>BRUTE FORCE ({b.bruteTag})</span>
+                <span>Circle slow loop</span>
+              </div>
+              <pre><code>{b.bruteSnippet}</code></pre>
+            </div>
+            <div class="code-pane">
+              <div class="pane-label pane-good">
+                <span>DERIVED OPTIMAL ({b.optimalTag})</span>
+                <span>Exact fix applied</span>
+              </div>
+              <pre><code>{b.optimalSnippet}</code></pre>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.bridge-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.bridge-panel'));
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.bridgeId;
+      tabs.forEach((t) => t.classList.toggle('active', t === tab));
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panelId !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .bridge-shell {
+    margin: 1.4rem 0 2.3rem;
+    padding: 1.35rem;
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 14px 36px rgba(20, 20, 18, 0.06);
+  }
+
+  .bridge-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.65rem 0 0.4rem;
+    font-size: clamp(1.55rem, 2.8vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .bridge-sub {
+    margin: 0 0 1.05rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    max-width: 62ch;
+  }
+
+  .bridge-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .bridge-tab {
+    text-align: left;
+    padding: 0.72rem 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: all 0.15s ease;
+  }
+
+  .bridge-tab span {
+    font-weight: 700;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+
+  .bridge-tab small {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .bridge-tab:hover {
+    border-color: #141413;
+  }
+
+  .bridge-tab.active {
+    background: var(--accent-lime);
+    border: 1.5px solid #141413;
+    box-shadow: 0 3px 0 #141413;
+  }
+
+  .bridge-tab.active small {
+    color: #141413;
+    font-weight: 700;
+  }
+
+  .bridge-panel[hidden] {
+    display: none;
+  }
+
+  .steps-4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .step-box {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.78rem 0.9rem;
+  }
+
+  .step-box-hl {
+    background: rgba(252, 232, 98, 0.22);
+    border-color: #141413;
+  }
+
+  .step-num {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #141413;
+    background: var(--accent-lime);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-box p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.48;
+    color: var(--text-primary);
+  }
+
+  .step-box code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    background: var(--bg-surface);
+    padding: 0.12rem 0.32rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    word-break: break-word;
+  }
+
+  .code-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .code-pane {
+    min-width: 0;
+  }
+
+  .pane-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 0.38rem 0.75rem;
+    border-radius: 10px 10px 0 0;
+    border: 1.5px solid #141413;
+    border-bottom: none;
+  }
+
+  .pane-bad {
+    background: #fef2f2;
+    color: #9f1d1d;
+  }
+
+  .pane-good {
+    background: var(--accent-lime);
+    color: #141413;
+  }
+
+  .code-pane pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 0 0 12px 12px;
+    border: 1.5px solid #141413;
+    background: #161614;
+    color: #f3f2ed;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 720px) {
+    .bridge-shell {
+      padding: 1rem;
+    }
+
+    .bridge-tabs,
+    .steps-4-grid,
+    .code-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

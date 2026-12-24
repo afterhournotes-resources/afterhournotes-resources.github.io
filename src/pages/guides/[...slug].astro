@@ -10,6 +10,7 @@ import HackathonPlannerModal from '../../components/HackathonPlannerModal.astro'
 import HackathonInterviewModal from '../../components/HackathonInterviewModal.astro';
 import WeeklyRejectionAuditCalculator from '../../components/WeeklyRejectionAuditCalculator.astro';
 import Patterns18Tracker from '../../components/Patterns18Tracker.astro';
+import BruteToOptimalBridge from '../../components/BruteToOptimalBridge.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -76,6 +77,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'brute-to-optimal-4-steps' && (
+              <a href="#derive-bridge" class="jump-pill is-active">
+                4-Step Loop Fixer
+              </a>
+            )}
             {guide.id === '18-interview-patterns-2-questions' && (
               <a href="#patterns-18-sheet" class="jump-pill is-active">
                 18 Patterns (36 Qs)
@@ -99,6 +105,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === 'brute-to-optimal-4-steps' && <BruteToOptimalBridge />}
         {guide.id === '18-interview-patterns-2-questions' && <Patterns18Tracker />}
         {guide.id === 'weekly-3-metric-rejection-audit' && <WeeklyRejectionAuditCalculator />}
         {guide.id === 'india-hiring-hackathon-calendar' && <HackathonCalendar />}

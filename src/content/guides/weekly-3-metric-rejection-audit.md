@@ -8,7 +8,7 @@ readingTime: "8 min read"
 reelHook: "Rejection Audit"
 tags: ["oa-rejection", "placement-audit", "metrics", "resume-ats", "edge-cases", "burnout-fix"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-24"
 ---
 

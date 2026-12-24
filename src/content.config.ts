@@ -6,7 +6,7 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
-    pillar: z.enum(['audit', 'patterns', 'upsolve', 'dryrun', 'exams', 'hackathons', 'oa-traps', 'interviews', 'prompting', 'core-cs', 'systems']),
+    pillar: z.enum(['derive', 'audit', 'patterns', 'upsolve', 'dryrun', 'exams', 'hackathons', 'oa-traps', 'interviews', 'prompting', 'core-cs', 'systems']),
     pillarLabel: z.string(),
     status: z.enum(['live', 'starter', 'vault']).default('live'),
     readingTime: z.string(),
