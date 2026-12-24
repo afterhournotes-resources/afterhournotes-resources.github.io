@@ -11,6 +11,7 @@ import HackathonInterviewModal from '../../components/HackathonInterviewModal.as
 import WeeklyRejectionAuditCalculator from '../../components/WeeklyRejectionAuditCalculator.astro';
 import Patterns18Tracker from '../../components/Patterns18Tracker.astro';
 import BruteToOptimalBridge from '../../components/BruteToOptimalBridge.astro';
+import Mockaro from '../../components/Mockaro.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -77,6 +78,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'january-placement-mockaro-oa' && (
+              <a href="#mockaro-tool" class="jump-pill is-active">
+                ⚡ Launch Mockaro Tool
+              </a>
+            )}
             {guide.id === 'brute-to-optimal-4-steps' && (
               <a href="#derive-bridge" class="jump-pill is-active">
                 4-Step Loop Fixer
@@ -105,6 +111,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === 'january-placement-mockaro-oa' && <Mockaro />}
         {guide.id === 'brute-to-optimal-4-steps' && <BruteToOptimalBridge />}
         {guide.id === '18-interview-patterns-2-questions' && <Patterns18Tracker />}
         {guide.id === 'weekly-3-metric-rejection-audit' && <WeeklyRejectionAuditCalculator />}

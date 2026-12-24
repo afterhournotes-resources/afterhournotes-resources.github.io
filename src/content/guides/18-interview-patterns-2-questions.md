@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "18 Patterns (36 Qs)"
 tags: ["18-patterns", "dsa-sheet", "cognitive-science", "placement-prep", "interview-patterns", "leetcode"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-24"
 ---
 

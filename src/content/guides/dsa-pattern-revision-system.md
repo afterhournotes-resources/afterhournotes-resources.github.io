@@ -8,7 +8,7 @@ readingTime: "7 min read"
 reelHook: "DSA Pattern Guide"
 tags: ["dsa-patterns", "oa-prep", "chatgpt-prompts", "interleaving", "placement-prep", "pattern-recognition"]
 featured: true
-order: 4
+order: 5
 updatedAt: "2026-12-23"
 ---
 

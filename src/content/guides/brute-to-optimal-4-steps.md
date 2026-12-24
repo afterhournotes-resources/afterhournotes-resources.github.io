@@ -5,10 +5,10 @@ pillar: "derive"
 pillarLabel: "4-Step Derive"
 status: "live"
 readingTime: "6 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "4-Step Derive"
 tags: ["brute-to-optimal", "dsa-derivation", "interview-gap", "algorithms", "placement-prep", "no-solutions-tab"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-24"
 ---
 

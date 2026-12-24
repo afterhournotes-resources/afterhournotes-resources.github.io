@@ -1,0 +1,1461 @@
+<section class="mockaro-shell" id="mockaro-tool" aria-label="Mockaro Free Mock OA Environment">
+  <div class="mockaro-top">
+    <div class="mockaro-brand-row">
+      <span class="pill pill-lime">
+        <span class="pill-icon">⚡</span>
+        MOCKARO · FREE MOCK OA ENGINE
+      </span>
+      <span class="mockaro-badge">BY @AFTER_HOUR.NOTES · ZERO SERVER TRACKING</span>
+    </div>
+    <h2>Mockaro: Simulate a Real Placement OA + Get Instant Concept Audit</h2>
+    <p class="mockaro-sub">
+      Apne DSA / Core CS questions, OA timer aur apni <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">free Gemini API key</a> daalo. Final submit par Mockaro tumhe <strong>score, strong concepts, aur exact weak leaks</strong> nikaal kar dega.
+    </p>
+  </div>
+
+  <!-- STEP 1: SETUP SCREEN -->
+  <div class="mk-stage" id="mk-setup">
+    <div class="mk-preset-bar">
+      <span class="mk-preset-label">Quick start or paste your own:</span>
+      <button type="button" class="mk-chip" id="mk-preset-jan">
+        Load Sample Jan Placement OA (3 Qs)
+      </button>
+      <button type="button" class="mk-chip" id="mk-preset-dsa-cs">
+        Load 2 DSA + 2 Core CS Mix
+      </button>
+    </div>
+
+    <div class="mk-field">
+      <div class="mk-field-head">
+        <label for="mk-questions">1. Paste Your OA Questions (Separate multiple questions with a line containing <code>---</code>)</label>
+        <span class="mk-hint" id="mk-q-count">2 questions detected</span>
+      </div>
+      <textarea
+        id="mk-questions"
+        rows="8"
+        spellcheck="false"
+      >Q1. Subarray Sum Equals K
+Given an integer array nums and an integer k, return the total number of subarrays whose sum equals k.
+Constraints: 1 <= nums.length <= 2 * 10^4, -1000 <= nums[i] <= 1000.
+---
+Q2. Koko Eating Bananas
+Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. Return the minimum integer eating speed k such that she can eat all the bananas within h hours.
+Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
+    </div>
+
+    <div class="mk-config-grid">
+      <div class="mk-field">
+        <label for="mk-minutes">2. OA Timer (Minutes)</label>
+        <div class="mk-time-row">
+          <input type="number" id="mk-minutes" value="45" min="5" max="180" />
+          <div class="mk-time-chips">
+            <button type="button" class="mk-tchip" data-mins="15">15m</button>
+            <button type="button" class="mk-tchip" data-mins="30">30m</button>
+            <button type="button" class="mk-tchip active" data-mins="45">45m</button>
+            <button type="button" class="mk-tchip" data-mins="60">60m</button>
+            <button type="button" class="mk-tchip" data-mins="90">90m</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-field">
+        <div class="mk-field-head">
+          <label for="mk-apikey">3. Your Free Gemini API Key (Stored Only in Browser)</label>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="mk-key-link">
+            Get free key ↗
+          </a>
+        </div>
+        <div class="mk-key-row">
+          <input
+            type="password"
+            id="mk-apikey"
+            placeholder="AIzaSy... (from aistudio.google.com)"
+            autocomplete="off"
+          />
+          <button type="button" class="mk-eye-btn" id="mk-toggle-key">Show</button>
+        </div>
+        <label class="mk-save-key">
+          <input type="checkbox" id="mk-remember-key" checked />
+          <span>Remember API key in this browser (<code>localStorage</code>)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="mk-start-row">
+      <button type="button" class="btn btn-primary" id="mk-start-btn">
+        Start Timed Mock OA Now →
+      </button>
+      <span class="mk-note">Your key talks directly to Google Gemini API (`gemini-2.5-flash`). Nothing leaves your device to any backend.</span>
+    </div>
+  </div>
+
+  <!-- STEP 2: ACTIVE TIMED OA RUNNER -->
+  <div class="mk-stage" id="mk-runner" hidden>
+    <div class="mk-runner-bar">
+      <div class="mk-tabs" id="mk-q-tabs" role="tablist" aria-label="Mock OA Questions"></div>
+      <div class="mk-timer-box">
+        <span class="mk-timer-label">OA CLOCK</span>
+        <strong class="mk-timer-val" id="mk-timer-display">45:00</strong>
+        <button type="button" class="mk-mini-btn" id="mk-pause-btn">Pause</button>
+      </div>
+    </div>
+
+    <div class="mk-runner-grid">
+      <div class="mk-prompt-pane">
+        <div class="mk-pane-head">
+          <span class="mk-pane-kicker" id="mk-active-q-badge">QUESTION 1 OF 2</span>
+          <span class="mk-pane-tip">Solve under clock pressure — Rule #1</span>
+        </div>
+        <div class="mk-q-text" id="mk-active-q-text"></div>
+      </div>
+
+      <div class="mk-editor-pane">
+        <div class="mk-editor-head">
+          <span class="mk-editor-title">Your Approach + Code (C++ / Java / Python / Logic)</span>
+          <select id="mk-lang" aria-label="Language">
+            <option value="C++">C++</option>
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+            <option value="Pseudocode / Core CS">Pseudocode / Core CS</option>
+          </select>
+        </div>
+        <textarea
+          id="mk-code-input"
+          class="mk-code-box"
+          rows="12"
+          spellcheck="false"
+          placeholder="// 1. State Time & Space Complexity + Edge Cases&#10;// 2. Write clean code or exact Core CS answer here..."
+        ></textarea>
+
+        <div class="mk-explain-wrap">
+          <label for="mk-explain-input">
+            Rule #2 Warm-Up (Optional during OA, required after): Explain your logic in plain English (no code):
+          </label>
+          <textarea
+            id="mk-explain-input"
+            rows="3"
+            placeholder="e.g., I maintain a running prefix sum and check how many prior prefixes equal (currSum - k) using a hash map so lookup is O(1)..."
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="mk-runner-footer">
+      <div class="mk-nav-btns">
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-prev-q">← Previous</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-next-q">Next Question →</button>
+      </div>
+      <div class="mk-submit-group">
+        <button type="button" class="mk-abort-btn" id="mk-back-setup">Edit Questions</button>
+        <button type="button" class="btn btn-primary" id="mk-submit-oa-btn">
+          Final Submit OA &amp; Evaluate →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: FINAL EVALUATION + RULE 2 10-MIN ENGLISH DRILL -->
+  <div class="mk-stage" id="mk-results" hidden>
+    <div class="mk-eval-loading" id="mk-eval-loading" hidden>
+      <div class="mk-spinner" aria-hidden="true"></div>
+      <strong>Grading your Mock OA with Gemini…</strong>
+      <span>Auditing logic, time complexity, edge cases &amp; concept gaps</span>
+    </div>
+
+    <div class="mk-error-box" id="mk-error-box" hidden>
+      <strong>Could not reach Gemini API:</strong>
+      <p id="mk-error-msg"></p>
+      <div class="mk-error-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-retry-eval">Retry Gemini Grade</button>
+        <button type="button" class="btn btn-primary btn-sm" id="mk-copy-prompt-fallback">Copy Prompt for ChatGPT / Gemini App</button>
+        <button type="button" class="mk-abort-btn" id="mk-back-from-err">Back to Editor</button>
+      </div>
+    </div>
+
+    <div id="mk-report-content" hidden>
+      <div class="mk-score-banner">
+        <div class="mk-score-main">
+          <span class="mk-pane-kicker">MOCKARO FINAL VERDICT</span>
+          <div class="mk-score-num">
+            <strong id="mk-res-score">--</strong>
+            <span id="mk-res-verdict">Evaluating…</span>
+          </div>
+          <p id="mk-res-summary"></p>
+        </div>
+        <div class="mk-score-meta">
+          <div class="mk-meta-stat">
+            <span>Time Taken</span>
+            <strong id="mk-res-time">00:00</strong>
+          </div>
+          <div class="mk-meta-stat">
+            <span>Answered</span>
+            <strong id="mk-res-answered">0 / 0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="mk-concepts-grid">
+        <div class="mk-concept-card mk-strong-card">
+          <span class="mk-concept-tag tag-strong">✓ STRONG CONCEPTS</span>
+          <ul id="mk-strong-list"></ul>
+        </div>
+        <div class="mk-concept-card mk-weak-card">
+          <span class="mk-concept-tag tag-weak">✕ WEAK CONCEPTS &amp; LEAKS</span>
+          <ul id="mk-weak-list"></ul>
+        </div>
+      </div>
+
+      <div class="mk-q-breakdown" id="mk-q-breakdown"></div>
+
+      <!-- RULE #2: 10-MINUTE BLIND ENGLISH EXPLANATION DRILL -->
+      <div class="mk-rule2-box">
+        <div class="mk-rule2-head">
+          <div>
+            <span class="pill pill-lime">RULE #2 · 10-MIN BLIND ENGLISH EXPLANATION</span>
+            <h3>Explain Your Mistakes Out Loud / In Plain English Without Looking</h3>
+            <p>
+              Jitne sawal galat ya partial hue, unka solution samajh kar notes band karo aur <strong>10 minute</strong> tak simple interview English mein samjhao (kyun naive slow tha, kya invariant fix karta hai, aur edge cases kya hain).
+            </p>
+          </div>
+          <div class="mk-r2-timer">
+            <strong id="mk-r2-display">10:00</strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="mk-r2-start">Start 10m Drill</button>
+          </div>
+        </div>
+        <textarea
+          id="mk-r2-notes"
+          rows="4"
+          placeholder="Type your blind English explanation here as if talking to an interviewer (no peeking at solution code)..."
+        ></textarea>
+      </div>
+
+      <div class="mk-result-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-reopen-runner">Review My Answers</button>
+        <button type="button" class="btn btn-primary btn-sm" id="mk-new-mock">Start Another Mock OA →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const PRESET_JAN = [
+    'Q1. Subarray Sum Equals K\nGiven an array of integers nums and an integer k, return the total number of subarrays whose sum equals to k.\nConstraints: 1 <= nums.length <= 2 * 10^4, -1000 <= nums[i] <= 1000.',
+    'Q2. Koko Eating Bananas\nGiven piles[] and h hours, find minimum integer eating speed k so Koko finishes all bananas within h hours.\nConstraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.',
+    'Q3. Rotting Oranges\nIn an m x n grid (0=empty, 1=fresh, 2=rotten), every minute fresh oranges 4-directionally adjacent to rotten ones rot. Return minimum minutes until no fresh orange remains, or -1.\nConstraints: 1 <= m, n <= 10.',
+  ].join('\n---\n');
+
+  const PRESET_DSA_CS = [
+    'Q1. Daily Temperatures\nGiven integer array temperatures, return answer[i] = days you have to wait after day i for a warmer temperature (0 if none).\nConstraints: 1 <= temperatures.length <= 10^5.',
+    'Q2. Merge Intervals\nGiven intervals[i] = [start, end], merge all overlapping intervals and return non-overlapping intervals covering all inputs.\nConstraints: 1 <= intervals.length <= 10^4.',
+    'Q3. Core CS — Deadlock & Indexing\n(a) Name the 4 Coffman conditions required for Deadlock and how Banker Algorithm handles it.\n(b) Why do databases use B+ Trees instead of Hash Indexes for range queries?',
+    'Q4. Core CS — SQL Query\nWrite an SQL query to find the 2nd highest distinct salary from an Employee(id, name, salary) table without crashing if fewer than 2 rows exist.',
+  ].join('\n---\n');
+
+  interface QuestionSubmission {
+    prompt: string;
+    code: string;
+    explain: string;
+    lang: string;
+    secondsSpent: number;
+  }
+
+  const setupEl = document.getElementById('mk-setup') as HTMLElement | null;
+  const runnerEl = document.getElementById('mk-runner') as HTMLElement | null;
+  const resultsEl = document.getElementById('mk-results') as HTMLElement | null;
+
+  const qInput = document.getElementById('mk-questions') as HTMLTextAreaElement | null;
+  const qCountEl = document.getElementById('mk-q-count');
+  const minsInput = document.getElementById('mk-minutes') as HTMLInputElement | null;
+  const keyInput = document.getElementById('mk-apikey') as HTMLInputElement | null;
+  const rememberCheck = document.getElementById('mk-remember-key') as HTMLInputElement | null;
+  const toggleKeyBtn = document.getElementById('mk-toggle-key');
+
+  const tabsContainer = document.getElementById('mk-q-tabs');
+  const timerDisplay = document.getElementById('mk-timer-display');
+  const pauseBtn = document.getElementById('mk-pause-btn');
+  const activeQBadge = document.getElementById('mk-active-q-badge');
+  const activeQText = document.getElementById('mk-active-q-text');
+  const codeInput = document.getElementById('mk-code-input') as HTMLTextAreaElement | null;
+  const explainInput = document.getElementById('mk-explain-input') as HTMLTextAreaElement | null;
+  const langSelect = document.getElementById('mk-lang') as HTMLSelectElement | null;
+
+  const loadingEl = document.getElementById('mk-eval-loading') as HTMLElement | null;
+  const errEl = document.getElementById('mk-error-box') as HTMLElement | null;
+  const errMsgEl = document.getElementById('mk-error-msg');
+  const reportEl = document.getElementById('mk-report-content') as HTMLElement | null;
+
+  const KEY_STORAGE = 'mockaro_gemini_key';
+
+  try {
+    const savedKey = localStorage.getItem(KEY_STORAGE);
+    if (savedKey && keyInput) keyInput.value = savedKey;
+  } catch {}
+
+  let questionsData: QuestionSubmission[] = [];
+  let activeIdx = 0;
+  let totalBudgetSec = 45 * 60;
+  let remainingSec = 45 * 60;
+  let isPaused = false;
+  let oaInterval: number | undefined;
+
+  let r2RemainingSec = 10 * 60;
+  let r2Interval: number | undefined;
+
+  function parseQuestions(raw: string): string[] {
+    return raw
+      .split(/\n\s*---+\s*\n/g)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  function updateQCount() {
+    const count = parseQuestions(qInput?.value || '').length;
+    if (qCountEl) qCountEl.textContent = `${count} question${count === 1 ? '' : 's'} detected`;
+  }
+
+  qInput?.addEventListener('input', updateQCount);
+  updateQCount();
+
+  document.getElementById('mk-preset-jan')?.addEventListener('click', () => {
+    if (qInput) qInput.value = PRESET_JAN;
+    updateQCount();
+  });
+
+  document.getElementById('mk-preset-dsa-cs')?.addEventListener('click', () => {
+    if (qInput) qInput.value = PRESET_DSA_CS;
+    updateQCount();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.mk-tchip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.mk-tchip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      if (minsInput && chip.dataset.mins) minsInput.value = chip.dataset.mins;
+    });
+  });
+
+  toggleKeyBtn?.addEventListener('click', () => {
+    if (!keyInput || !toggleKeyBtn) return;
+    const isPass = keyInput.type === 'password';
+    keyInput.type = isPass ? 'text' : 'password';
+    toggleKeyBtn.textContent = isPass ? 'Hide' : 'Show';
+  });
+
+  function formatMMSS(sec: number): string {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function saveCurrentQuestionInputs() {
+    if (!questionsData[activeIdx]) return;
+    questionsData[activeIdx].code = codeInput?.value || '';
+    questionsData[activeIdx].explain = explainInput?.value || '';
+    questionsData[activeIdx].lang = langSelect?.value || 'C++';
+  }
+
+  function renderTabs() {
+    if (!tabsContainer) return;
+    tabsContainer.innerHTML = questionsData
+      .map((q, idx) => {
+        const hasAns = q.code.trim().length > 0 || q.explain.trim().length > 0;
+        const activeClass = idx === activeIdx ? 'active' : '';
+        const ansClass = hasAns ? 'answered' : '';
+        return `<button type="button" class="mk-q-tab ${activeClass} ${ansClass}" data-idx="${idx}">Q${idx + 1}</button>`;
+      })
+      .join('');
+
+    tabsContainer.querySelectorAll<HTMLButtonElement>('.mk-q-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        saveCurrentQuestionInputs();
+        activeIdx = Number(btn.dataset.idx || 0);
+        renderActiveQuestion();
+      });
+    });
+  }
+
+  function renderActiveQuestion() {
+    const q = questionsData[activeIdx];
+    if (!q) return;
+    if (activeQBadge) {
+      activeQBadge.textContent = `QUESTION ${activeIdx + 1} OF ${questionsData.length}`;
+    }
+    if (activeQText) {
+      activeQText.textContent = q.prompt;
+    }
+    if (codeInput) codeInput.value = q.code;
+    if (explainInput) explainInput.value = q.explain;
+    if (langSelect) langSelect.value = q.lang;
+    renderTabs();
+  }
+
+  function updateTimerUI() {
+    if (!timerDisplay) return;
+    timerDisplay.textContent = formatMMSS(remainingSec);
+    timerDisplay.classList.toggle('is-urgent', remainingSec <= 300);
+  }
+
+  function startOAClock() {
+    window.clearInterval(oaInterval);
+    oaInterval = window.setInterval(() => {
+      if (isPaused) return;
+      if (remainingSec > 0) {
+        remainingSec--;
+        if (questionsData[activeIdx]) {
+          questionsData[activeIdx].secondsSpent++;
+        }
+        updateTimerUI();
+      } else {
+        window.clearInterval(oaInterval);
+        updateTimerUI();
+      }
+    }, 1000);
+  }
+
+  document.getElementById('mk-start-btn')?.addEventListener('click', () => {
+    const parsed = parseQuestions(qInput?.value || '');
+    if (!parsed.length) {
+      alert('Please paste at least 1 question first.');
+      return;
+    }
+
+    const key = (keyInput?.value || '').trim();
+    try {
+      if (rememberCheck?.checked && key) {
+        localStorage.setItem(KEY_STORAGE, key);
+      } else if (!rememberCheck?.checked) {
+        localStorage.removeItem(KEY_STORAGE);
+      }
+    } catch {}
+
+    questionsData = parsed.map((p) => ({
+      prompt: p,
+      code: '',
+      explain: '',
+      lang: 'C++',
+      secondsSpent: 0,
+    }));
+    activeIdx = 0;
+
+    const mins = Math.max(5, Math.min(180, Number(minsInput?.value || 45)));
+    totalBudgetSec = mins * 60;
+    remainingSec = totalBudgetSec;
+    isPaused = false;
+    if (pauseBtn) pauseBtn.textContent = 'Pause';
+
+    if (setupEl) setupEl.hidden = true;
+    if (resultsEl) resultsEl.hidden = true;
+    if (runnerEl) runnerEl.hidden = false;
+
+    renderActiveQuestion();
+    updateTimerUI();
+    startOAClock();
+  });
+
+  pauseBtn?.addEventListener('click', () => {
+    isPaused = !isPaused;
+    pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
+  });
+
+  codeInput?.addEventListener('input', () => {
+    saveCurrentQuestionInputs();
+    renderTabs();
+  });
+
+  document.getElementById('mk-prev-q')?.addEventListener('click', () => {
+    saveCurrentQuestionInputs();
+    if (activeIdx > 0) {
+      activeIdx--;
+      renderActiveQuestion();
+    }
+  });
+
+  document.getElementById('mk-next-q')?.addEventListener('click', () => {
+    saveCurrentQuestionInputs();
+    if (activeIdx < questionsData.length - 1) {
+      activeIdx++;
+      renderActiveQuestion();
+    }
+  });
+
+  document.getElementById('mk-back-setup')?.addEventListener('click', () => {
+    window.clearInterval(oaInterval);
+    if (runnerEl) runnerEl.hidden = true;
+    if (setupEl) setupEl.hidden = false;
+  });
+
+  function buildEvaluationPrompt(): string {
+    const timeUsedSec = Math.max(0, totalBudgetSec - remainingSec);
+    const items = questionsData
+      .map(
+        (q, i) => `
+--- QUESTION ${i + 1} ---
+PROMPT:
+${q.prompt}
+
+CANDIDATE LANGUAGE: ${q.lang}
+TIME SPENT ON Q${i + 1}: ${formatMMSS(q.secondsSpent)}
+CANDIDATE CODE / ANSWER:
+${q.code.trim() || '[BLANK / NO ANSWER SUBMITTED]'}
+
+CANDIDATE ENGLISH EXPLANATION:
+${q.explain.trim() || '[NO EXPLANATION WRITTEN]'}
+`
+      )
+      .join('\n');
+
+    return `You are a strict Senior Software Engineer grading a campus placement Mock Online Assessment (OA).
+Total OA Budget: ${Math.round(totalBudgetSec / 60)} min | Time Taken: ${formatMMSS(timeUsedSec)}
+
+Evaluate every question rigorously for correctness, time & space complexity optimality vs constraints, edge cases (overflow, empty/duplicates, bounds), and clarity.
+If a candidate left a question blank, mark score 0 and list that question's core pattern under weakConcepts.
+
+RETURN ONLY VALID JSON matching this exact schema:
+{
+  "overallScorePercent": <integer 0-100>,
+  "shortlistVerdict": "<short verdict like 'Strong Shortlist Ready' / 'Borderline 9/12 Risk' / 'Needs Pattern & Edge-Case Fix'>",
+  "summary": "<2 crisp mentor sentences diagnosing their overall OA performance>",
+  "strongConcepts": ["<concept 1 with brief proof>", "<concept 2>"],
+  "weakConcepts": ["<exact weak concept / missing edge case 1>", "<weak concept 2>"],
+  "perQuestion": [
+    {
+      "questionNumber": 1,
+      "title": "<short question title>",
+      "scoreOutOf10": <integer 0-10>,
+      "status": "<PASS / PARTIAL / FAIL / UNATTEMPTED>",
+      "complexityReview": "<your code complexity vs optimal required>",
+      "missingEdgeCases": "<specific edge case or mistake spotted, or 'None'>",
+      "nextAction": "<1 concrete fix for next practice>"
+    }
+  ]
+}
+
+SUBMISSIONS:
+${items}`;
+  }
+
+  function escapeHtml(text: string): string {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function callGeminiGrade(apiKey: string, prompt: string) {
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    let lastError = 'Unknown error';
+
+    for (const model of models) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: 'application/json',
+            },
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          lastError = data?.error?.message || `HTTP ${res.status} on ${model}`;
+          continue;
+        }
+
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        return JSON.parse(cleaned);
+      } catch (err) {
+        lastError = err instanceof Error ? err.message : String(err);
+      }
+    }
+    throw new Error(lastError);
+  }
+
+  function renderReport(report: any) {
+    const scoreEl = document.getElementById('mk-res-score');
+    const verdictEl = document.getElementById('mk-res-verdict');
+    const summaryEl = document.getElementById('mk-res-summary');
+    const timeEl = document.getElementById('mk-res-time');
+    const ansEl = document.getElementById('mk-res-answered');
+    const strongList = document.getElementById('mk-strong-list');
+    const weakList = document.getElementById('mk-weak-list');
+    const breakdownEl = document.getElementById('mk-q-breakdown');
+
+    const timeUsed = Math.max(0, totalBudgetSec - remainingSec);
+    const answered = questionsData.filter((q) => q.code.trim().length > 0).length;
+
+    if (scoreEl) scoreEl.textContent = `${Number(report.overallScorePercent ?? 0)}%`;
+    if (verdictEl) verdictEl.textContent = String(report.shortlistVerdict || 'Evaluated');
+    if (summaryEl) summaryEl.textContent = String(report.summary || '');
+    if (timeEl) timeEl.textContent = formatMMSS(timeUsed);
+    if (ansEl) ansEl.textContent = `${answered} / ${questionsData.length}`;
+
+    if (strongList) {
+      const strong: string[] = Array.isArray(report.strongConcepts) && report.strongConcepts.length
+        ? report.strongConcepts
+        : ['Attempted timed OA structure cleanly'];
+      strongList.innerHTML = strong.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    if (weakList) {
+      const weak: string[] = Array.isArray(report.weakConcepts) && report.weakConcepts.length
+        ? report.weakConcepts
+        : ['Keep testing edge cases & worst-case constraints'];
+      weakList.innerHTML = weak.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    if (breakdownEl && Array.isArray(report.perQuestion)) {
+      breakdownEl.innerHTML = report.perQuestion
+        .map(
+          (q: any) => `
+          <div class="mk-q-res-card">
+            <div class="mk-q-res-head">
+              <strong>Q${escapeHtml(String(q.questionNumber ?? ''))}: ${escapeHtml(String(q.title || 'Question'))}</strong>
+              <div class="mk-q-res-badges">
+                <span class="mk-q-score">${escapeHtml(String(q.scoreOutOf10 ?? 0))}/10</span>
+                <span class="mk-q-status status-${String(q.status || 'PARTIAL').toLowerCase()}">${escapeHtml(String(q.status || 'REVIEW'))}</span>
+              </div>
+            </div>
+            <p><strong>Complexity:</strong> ${escapeHtml(String(q.complexityReview || ''))}</p>
+            <p><strong>Missing Edge Cases:</strong> ${escapeHtml(String(q.missingEdgeCases || 'None'))}</p>
+            <p><strong>Next Action:</strong> ${escapeHtml(String(q.nextAction || ''))}</p>
+          </div>`
+        )
+        .join('');
+    }
+  }
+
+  async function runEvaluation() {
+    saveCurrentQuestionInputs();
+    window.clearInterval(oaInterval);
+
+    if (runnerEl) runnerEl.hidden = true;
+    if (resultsEl) resultsEl.hidden = false;
+    if (reportEl) reportEl.hidden = true;
+    if (errEl) errEl.hidden = true;
+    if (loadingEl) loadingEl.hidden = false;
+
+    const apiKey = (keyInput?.value || '').trim();
+    if (!apiKey) {
+      if (loadingEl) loadingEl.hidden = true;
+      if (errEl) errEl.hidden = false;
+      if (errMsgEl) {
+        errMsgEl.textContent =
+          'No Gemini API key entered. Paste your free key from aistudio.google.com/apikey (Edit Questions -> paste key), or copy your formatted OA evaluation prompt below into Gemini/ChatGPT.';
+      }
+      return;
+    }
+
+    try {
+      const report = await callGeminiGrade(apiKey, buildEvaluationPrompt());
+      if (loadingEl) loadingEl.hidden = true;
+      if (reportEl) reportEl.hidden = false;
+      renderReport(report);
+    } catch (err) {
+      if (loadingEl) loadingEl.hidden = true;
+      if (errEl) errEl.hidden = false;
+      if (errMsgEl) {
+        errMsgEl.textContent =
+          err instanceof Error
+            ? `${err.message} (Verify your Gemini API key at aistudio.google.com or copy the full prompt below.)`
+            : 'API request failed.';
+      }
+    }
+  }
+
+  document.getElementById('mk-submit-oa-btn')?.addEventListener('click', runEvaluation);
+  document.getElementById('mk-retry-eval')?.addEventListener('click', runEvaluation);
+
+  document.getElementById('mk-copy-prompt-fallback')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(buildEvaluationPrompt());
+      btn.textContent = 'Prompt Copied!';
+      setTimeout(() => {
+        btn.textContent = 'Copy Prompt for ChatGPT / Gemini App';
+      }, 1800);
+    } catch {
+      btn.textContent = 'Copy Failed';
+    }
+  });
+
+  document.getElementById('mk-back-from-err')?.addEventListener('click', () => {
+    if (resultsEl) resultsEl.hidden = true;
+    if (runnerEl) runnerEl.hidden = false;
+    startOAClock();
+  });
+
+  document.getElementById('mk-reopen-runner')?.addEventListener('click', () => {
+    if (resultsEl) resultsEl.hidden = true;
+    if (runnerEl) runnerEl.hidden = false;
+  });
+
+  document.getElementById('mk-new-mock')?.addEventListener('click', () => {
+    window.clearInterval(oaInterval);
+    window.clearInterval(r2Interval);
+    if (resultsEl) resultsEl.hidden = true;
+    if (setupEl) setupEl.hidden = false;
+  });
+
+  // Rule #2 10-Minute Blind English Explanation Timer
+  const r2Display = document.getElementById('mk-r2-display');
+  const r2StartBtn = document.getElementById('mk-r2-start');
+
+  r2StartBtn?.addEventListener('click', () => {
+    window.clearInterval(r2Interval);
+    r2RemainingSec = 10 * 60;
+    if (r2Display) r2Display.textContent = formatMMSS(r2RemainingSec);
+    r2StartBtn.textContent = 'Restart 10m Drill';
+    r2Interval = window.setInterval(() => {
+      if (r2RemainingSec > 0) {
+        r2RemainingSec--;
+        if (r2Display) r2Display.textContent = formatMMSS(r2RemainingSec);
+      } else {
+        window.clearInterval(r2Interval);
+      }
+    }, 1000);
+  });
+</script>
+
+<style>
+  .mockaro-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.4rem;
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 40px rgba(20, 20, 18, 0.07);
+  }
+
+  .mockaro-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .mockaro-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .mockaro-top h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.7rem 0 0.4rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    line-height: 1.15;
+  }
+
+  .mockaro-sub {
+    margin: 0 0 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 66ch;
+  }
+
+  .mockaro-sub a {
+    color: #141413;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-lime);
+    text-decoration-thickness: 2px;
+  }
+
+  .mk-stage[hidden],
+  .mk-eval-loading[hidden],
+  .mk-error-box[hidden],
+  #mk-report-content[hidden] {
+    display: none;
+  }
+
+  .mk-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .mk-preset-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .mk-chip {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: #141413;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mk-chip:hover {
+    background: var(--accent-lime);
+    border-color: #141413;
+  }
+
+  .mk-field {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .mk-field label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #141413;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .mk-field-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mk-hint,
+  .mk-key-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .mk-key-link {
+    color: #141413;
+    background: var(--accent-lime);
+    padding: 0.12rem 0.45rem;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+
+  .mk-field textarea,
+  .mk-field input[type='number'],
+  .mk-field input[type='password'],
+  .mk-field input[type='text'] {
+    width: 100%;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+
+  .mk-field textarea:focus,
+  .mk-field input:focus {
+    outline: none;
+    border-color: #141413;
+    background: #ffffff;
+  }
+
+  .mk-config-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 1rem;
+  }
+
+  .mk-time-row {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .mk-time-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .mk-tchip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .mk-tchip.active {
+    background: var(--accent-lime);
+    border-color: #141413;
+    color: #141413;
+  }
+
+  .mk-key-row {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .mk-eye-btn {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: #141413;
+    cursor: pointer;
+  }
+
+  .mk-save-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans) !important;
+    font-size: 0.8rem !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    cursor: pointer;
+  }
+
+  .mk-start-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.35rem;
+  }
+
+  .mk-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* Active Runner */
+  .mk-runner-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--border-strong);
+  }
+
+  .mk-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  :global(.mk-q-tab) {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.38rem 0.78rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  :global(.mk-q-tab.answered) {
+    border-color: #141413;
+    color: #141413;
+  }
+
+  :global(.mk-q-tab.active) {
+    background: var(--accent-lime);
+    border-color: #141413;
+    color: #141413;
+    box-shadow: 0 2px 0 #141413;
+  }
+
+  .mk-timer-box {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-canvas);
+    border: 1.5px solid #141413;
+    border-radius: 999px;
+    padding: 0.32rem 0.45rem 0.32rem 0.85rem;
+  }
+
+  .mk-timer-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .mk-timer-val {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: #141413;
+  }
+
+  .mk-timer-val.is-urgent {
+    color: #9f1d1d;
+  }
+
+  .mk-mini-btn {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: #141413;
+    cursor: pointer;
+  }
+
+  .mk-runner-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .mk-prompt-pane {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .mk-pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mk-pane-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.12rem 0.45rem;
+    border-radius: 5px;
+  }
+
+  .mk-pane-tip {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-muted);
+  }
+
+  .mk-q-text {
+    white-space: pre-wrap;
+    font-size: 0.93rem;
+    line-height: 1.58;
+    color: var(--text-primary);
+  }
+
+  .mk-editor-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .mk-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mk-editor-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .mk-editor-head select {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 0.28rem 0.55rem;
+    color: #141413;
+  }
+
+  .mk-code-box {
+    width: 100%;
+    background: #161614;
+    color: #f3f2ed;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.58;
+    resize: vertical;
+  }
+
+  .mk-code-box:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-lime);
+  }
+
+  .mk-explain-wrap {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .mk-explain-wrap label {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: #141413;
+  }
+
+  .mk-explain-wrap textarea,
+  .mk-rule2-box textarea {
+    width: 100%;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--text-primary);
+  }
+
+  .mk-runner-footer,
+  .mk-result-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .mk-nav-btns,
+  .mk-submit-group,
+  .mk-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mk-abort-btn {
+    background: transparent;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* Results & Rule 2 */
+  .mk-eval-loading {
+    text-align: center;
+    padding: 2.2rem 1rem;
+    display: grid;
+    gap: 0.45rem;
+    justify-items: center;
+  }
+
+  .mk-spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid var(--border-strong);
+    border-top-color: #141413;
+    animation: mkSpin 0.8s linear infinite;
+  }
+
+  @keyframes mkSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .mk-error-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+  }
+
+  .mk-error-box p {
+    margin: 0.45rem 0 0.85rem;
+    font-size: 0.9rem;
+    color: #141413;
+  }
+
+  .mk-score-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem;
+    background: var(--bg-canvas);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+  }
+
+  .mk-score-main {
+    flex: 1 1 320px;
+  }
+
+  .mk-score-num {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin: 0.45rem 0 0.35rem;
+  }
+
+  .mk-score-num strong {
+    font-family: var(--font-mono);
+    font-size: 2.15rem;
+    color: #141413;
+  }
+
+  .mk-score-num span {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--accent-lime);
+    border: 1px solid #141413;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .mk-score-main p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .mk-score-meta {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .mk-meta-stat {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.9rem;
+    text-align: center;
+  }
+
+  .mk-meta-stat span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .mk-meta-stat strong {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: #141413;
+  }
+
+  .mk-concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .mk-concept-card {
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    border: 1px solid var(--border-strong);
+  }
+
+  .mk-strong-card {
+    background: rgba(252, 232, 98, 0.22);
+    border-color: #141413;
+  }
+
+  .mk-weak-card {
+    background: #fef2f2;
+    border-color: #f3c4c4;
+  }
+
+  .mk-concept-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 0.14rem 0.48rem;
+    border-radius: 5px;
+    margin-bottom: 0.55rem;
+  }
+
+  .tag-strong {
+    background: #141413;
+    color: var(--accent-lime);
+  }
+
+  .tag-weak {
+    background: #9f1d1d;
+    color: #ffffff;
+  }
+
+  .mk-concept-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.88rem;
+    color: #141413;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .mk-q-breakdown {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  :global(.mk-q-res-card) {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+  }
+
+  :global(.mk-q-res-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  :global(.mk-q-res-badges) {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  :global(.mk-q-score),
+  :global(.mk-q-status) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.14rem 0.5rem;
+    border-radius: 6px;
+  }
+
+  :global(.mk-q-score) {
+    background: var(--accent-lime);
+    color: #141413;
+    border: 1px solid #141413;
+  }
+
+  :global(.mk-q-status) {
+    background: #141413;
+    color: #ffffff;
+  }
+
+  :global(.mk-q-res-card p) {
+    margin: 0.25rem 0;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  .mk-rule2-box {
+    background: #fffdf2;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1.05rem;
+    margin-bottom: 1rem;
+  }
+
+  .mk-rule2-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mk-rule2-head h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.35rem;
+    margin: 0.45rem 0 0.25rem;
+  }
+
+  .mk-rule2-head p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    max-width: 58ch;
+  }
+
+  .mk-r2-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: 999px;
+    padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+  }
+
+  .mk-r2-timer strong {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: #141413;
+  }
+
+  @media (max-width: 780px) {
+    .mockaro-shell {
+      padding: 1rem;
+    }
+
+    .mk-config-grid,
+    .mk-runner-grid,
+    .mk-concepts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
