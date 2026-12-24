@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MockKaroLogo from '../components/MockKaroLogo.astro';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 const latestGuide = guides[0];
@@ -15,97 +16,118 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 ---
 
 <BaseLayout>
-  <!-- HERO: TRUST-FIRST @AFTER_HOUR.NOTES POSITIONING + LATEST REEL CTA -->
+  <!-- SWISS EDITORIAL BENTO HERO: CALM THESIS + HIGHLIGHTED MOCKKARO SPOTLIGHT -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow-label" style="margin-bottom: 0.75rem;">@AFTER_HOUR.NOTES · STUDENT RESOURCE HUB</span>
-
-        <h1>
-          Real CS &amp; Systems notes for students who <span class="hl">actually build.</span>
-        </h1>
-
-        <p class="hero-sub">
-          No DM-gate bots, no paid upsells. Direct senior-mentor playbooks and free tools for Mock OAs, coding interviews, and semester survival.
-        </p>
-
-        <div class="hero-actions">
-          {latestGuide && (
-            <a href={`/guides/${latestGuide.id}`} class="btn btn-primary">
-              Latest Reel: Mockaro Free Mock OA →
-            </a>
-          )}
-          <a href="#guides" class="btn btn-secondary">
-            Find All Reel Resources ↓
-          </a>
-        </div>
-
-        <div class="mentor-strip">
-          <div class="dashed-ring" aria-hidden="true">
-            <img src="/assets/brand-icon.jpg" alt="" class="mentor-icon" />
+    <div class="container">
+      <div class="hero-bento">
+        <!-- Left Bento Cell: Editorial Thesis (7 cols) -->
+        <div class="bento-thesis">
+          <div class="bento-cell-bar">
+            <span class="eyebrow-label">GRID.01 // @AFTER_HOUR.NOTES</span>
+            <span class="cell-index">ZERO DM GATES</span>
           </div>
-          <p>
-            <strong>The @after_hour.notes promise:</strong> No clickbait roadmaps, no paid upsell funnels. Every note breaks down <em>why</em> things fail—and the exact scripts &amp; code real engineers use.
+
+          <h1>
+            Real CS &amp; Systems notes for students who <span class="hl">actually build.</span>
+          </h1>
+
+          <p class="hero-sub">
+            No influencer fluff, no "Comment LINK" bots. Open senior-mentor playbooks and interactive tools for OAs, coding interviews, and semester exams.
           </p>
+
+          <div class="hero-actions">
+            <a href="#guides" class="btn btn-secondary">
+              Browse All {guides.length} Playbooks ↓
+            </a>
+            <a
+              href="https://www.instagram.com/after_hour.notes/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-text-link"
+            >
+              Follow @after_hour.notes ↗
+            </a>
+          </div>
+
+          <div class="mentor-colophon">
+            <div class="dashed-ring" aria-hidden="true">
+              <img src="/assets/brand-icon.jpg" alt="" class="mentor-icon" />
+            </div>
+            <p>
+              <strong>Curated by Pawan:</strong> Every note breaks down <em>why</em> things fail—with exact scripts, code, and copy-paste templates.
+            </p>
+          </div>
         </div>
+
+        <!-- Right Bento Cell: HIGHLIGHTED MockKaro Flagship Spotlight (5 cols) -->
+        <aside class="bento-mockkaro" aria-label="MockKaro Featured Mock OA Tool">
+          <div class="bento-cell-bar mk-spotlight-bar">
+            <span class="mk-featured-tag">FEATURED TOOL · LATEST REEL</span>
+            <span class="cell-index">FIG. 01</span>
+          </div>
+
+          <div class="mk-spotlight-brand">
+            <MockKaroLogo size="lg" />
+          </div>
+
+          <p class="mk-spotlight-desc">
+            Free <strong>fullscreen, proctored Mock OA simulator</strong>. Paste your questions, set a real timer, and get instant Gemini AI scoring on your <strong>Strong &amp; Weak concepts</strong>.
+          </p>
+
+          <div class="mk-spec-bento" aria-label="Strict OA Specs">
+            <div class="mk-spec-cell">
+              <span>TIMER</span>
+              <strong>No Pause</strong>
+            </div>
+            <div class="mk-spec-cell">
+              <span>PROCTOR</span>
+              <strong>3-Strike</strong>
+            </div>
+            <div class="mk-spec-cell">
+              <span>AUDIT</span>
+              <strong>Gemini AI</strong>
+            </div>
+          </div>
+
+          <a href="/mockkaro" class="btn btn-primary mk-launch-btn">
+            Launch MockKaro Free OA →
+          </a>
+        </aside>
       </div>
 
-      <!-- Crisp Light-Paper Card (#EFEFF2) building trust in @after_hour.notes -->
-      <aside class="paper-card storyboard-card" aria-label="Why students trust @after_hour.notes">
-        <div class="storyboard-top">
-          <span class="eyebrow-label" style="color: var(--paper-muted);">WHY @AFTER_HOUR.NOTES</span>
-          <span class="mono-pill">OPEN ACCESS</span>
-        </div>
-
-        <div class="vs-flow">
-          <div class="pill pill-red">
-            <span class="pill-icon">✕</span>
-            "Comment PDF for DM" bot spam
-          </div>
-          <span class="flow-arrow" aria-hidden="true">↓</span>
-          <div class="pill pill-dark">
-            Replaced with permanent open notes
-          </div>
-          <span class="flow-arrow" aria-hidden="true">↓</span>
-          <div class="pill pill-lime">
-            <span class="pill-icon">✓</span>
-            High-trust CS &amp; Systems playbooks
+      <!-- Swiss Joined 3-Column Trust Bento Strip -->
+      <div class="pillars-bento">
+        <div class="pillar-cell">
+          <span class="pillar-idx">01</span>
+          <div>
+            <h3>No Bot-Gated Comments</h3>
+            <p>Clean student discussions instead of 500 identical DM-bot replies.</p>
           </div>
         </div>
-
-        <div class="trust-stats">
-          <div class="trust-stat">
-            <span class="stat-num">0</span>
-            <span class="stat-label">DM gates or email walls</span>
-          </div>
-          <div class="trust-stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Free, copy-ready &amp; practical</span>
+        <div class="pillar-cell">
+          <span class="pillar-idx">02</span>
+          <div>
+            <h3>Systems &gt; Memorization</h3>
+            <p>Derive optimal fixes from bottlenecks instead of blindly grinding sheets.</p>
           </div>
         </div>
-
-        <ul class="paper-checklist">
-          <li><strong>01</strong> Blunt senior-mentor breakdowns, zero generic fluff</li>
-          <li><strong>02</strong> Built around real interviews, OA traps &amp; production bugs</li>
-          <li><strong>03</strong> Daily student examples + clean code + exact scripts</li>
-          <li><strong>04</strong> Direct doubts section reviewed by Pawan</li>
-        </ul>
-
-        {latestGuide && (
-          <a href={`/guides/${latestGuide.id}`} class="paper-cta">
-            Open Latest Reel: Mockaro Free Mock OA →
-          </a>
-        )}
-      </aside>
+        <div class="pillar-cell">
+          <span class="pillar-idx">03</span>
+          <div>
+            <h3>Tactile &amp; Actionable</h3>
+            <p>Every guide pairs common traps with calculators, checklists, or clean code.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- RESOURCE FINDER (RIGHT BELOW HERO FOR FAST MOBILE DISCOVERY) -->
+  <!-- SWISS EDITORIAL BENTO RESOURCE LIBRARY -->
   <section id="guides" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow-label">REEL RESOURCE LIBRARY</span>
+          <span class="eyebrow-label">INDEX // RESOURCE MATRIX</span>
           <h2>Find Any Reel Resource</h2>
         </div>
 
@@ -113,7 +135,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           <input
             id="guide-search"
             type="search"
-            placeholder="Search (Two Sum, C++, Prompting, JSON)..."
+            placeholder="Search (MockKaro, 18 Patterns, Derive, C++)..."
             aria-label="Search Reel resources"
           />
         </div>
@@ -132,37 +154,44 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         }
       </div>
 
-      <div class="guides-grid" id="guides-grid">
+      <div class="bento-matrix" id="guides-grid">
         {
-          guides.map((guide) => (
-            <a
-              href={`/guides/${guide.id}`}
-              class={`guide-card ${guide.data.order === 1 ? 'is-latest' : ''}`}
-              data-pillar={guide.data.pillar}
-              data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')}`.toLowerCase()}
-            >
-              <div class="card-top">
-                <div class="card-badges">
-                  {guide.data.order === 1 && (
-                    <span class="pill pill-lime">
-                      <span class="pill-icon">★</span>
-                      New Reel
-                    </span>
-                  )}
-                  <span class="pill pill-dark">{guide.data.pillarLabel}</span>
+          guides.map((guide, index) => {
+            const isMockKaro = guide.id === 'january-placement-mockaro-oa';
+            return (
+              <a
+                href={`/guides/${guide.id}`}
+                class={`bento-card ${isMockKaro ? 'is-mockkaro-featured' : ''}`}
+                data-pillar={guide.data.pillar}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+              >
+                <div class="bento-card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="card-pillar">{guide.data.pillarLabel}</span>
+                    {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
+                  </div>
+                  <span class="mono-meta">{guide.data.readingTime}</span>
                 </div>
-                <span class="mono-meta">{guide.data.readingTime}</span>
-              </div>
 
-              <h3>{guide.data.title}</h3>
-              <p>{guide.data.subtitle}</p>
+                {isMockKaro && (
+                  <div class="bento-card-logo">
+                    <MockKaroLogo size="sm" />
+                  </div>
+                )}
 
-              <div class="card-footer">
-                <span class="status-tag">{guide.data.updatedAt}</span>
-                <span class={`read-arrow ${guide.data.order === 1 ? 'is-new' : ''}`}>Open →</span>
-              </div>
-            </a>
-          ))
+                <h3>{guide.data.title}</h3>
+                <p>{guide.data.subtitle}</p>
+
+                <div class="card-footer">
+                  <span class="status-tag">{guide.data.updatedAt}</span>
+                  <span class={`read-arrow ${isMockKaro ? 'is-new' : ''}`}>
+                    {isMockKaro ? 'Open MockKaro →' : 'Read →'}
+                  </span>
+                </div>
+              </a>
+            );
+          })
         }
       </div>
 
@@ -171,40 +200,11 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       </p>
     </div>
   </section>
-
-  <!-- HOW WE BUILD TRUST / CONTENT PILLARS -->
-  <section class="section">
-    <div class="container">
-      <div class="pillars-bar">
-        <div class="pillar-item">
-          <span class="pillar-num">01</span>
-          <div>
-            <h3>No Bot-Gated Comments</h3>
-            <p>Instagram comments stay clean for real student debates instead of 500 identical bot triggers.</p>
-          </div>
-        </div>
-        <div class="pillar-item">
-          <span class="pillar-num">02</span>
-          <div>
-            <h3>Systems &gt; Memorization</h3>
-            <p>From live coding interview communication to LLM output contracts—understand the <em>why</em>.</p>
-          </div>
-        </div>
-        <div class="pillar-item">
-          <span class="pillar-num">03</span>
-          <div>
-            <h3>Interview-Ready Proof</h3>
-            <p>Every playbook pairs common student mistakes with the exact code, scripts, and framing recruiters respect.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
 
 <script>
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.guide-card');
+  const cards = document.querySelectorAll<HTMLElement>('.bento-card');
   const searchInput = document.getElementById('guide-search') as HTMLInputElement | null;
   const noResults = document.getElementById('no-results');
 
@@ -244,71 +244,139 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 
 <style>
   .hero {
-    padding: 3.4rem 0 2.8rem;
+    padding: 2.2rem 0 1.4rem;
+  }
+
+  /* Swiss Editorial 12-Col Bento Grid */
+  .hero-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .bento-thesis {
+    grid-column: span 7;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--tactile-shadow);
+  }
+
+  /* Highlighted MockKaro Focal Bento Card */
+  .bento-mockkaro {
+    grid-column: span 5;
+    background: #fffef2;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    padding: 1.55rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 0 #141413, 0 16px 36px rgba(20, 20, 18, 0.08);
+  }
+
+  .bento-cell-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-    gap: 2.5rem;
-    align-items: center;
+  .mk-spotlight-bar {
+    border-bottom-color: rgba(20, 20, 18, 0.16);
   }
 
-  .hero-copy {
-    min-width: 0;
+  .cell-index {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .mk-featured-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.16rem 0.5rem;
+    border-radius: 5px;
+    border: 1px solid rgba(20, 20, 18, 0.25);
   }
 
   h1 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: clamp(2.25rem, 4.6vw, 3.55rem);
+    font-size: clamp(2.1rem, 4.1vw, 3.25rem);
     line-height: 1.06;
     letter-spacing: -0.02em;
-    margin: 0 0 1rem;
+    margin: 0 0 0.85rem;
   }
 
   .hero-sub {
     color: var(--text-secondary);
-    font-size: 1.04rem;
-    max-width: 54ch;
-    margin: 0 0 1.4rem;
+    font-size: 0.99rem;
+    max-width: 50ch;
+    margin: 0 0 1.3rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-bottom: 1.35rem;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.45rem;
   }
 
-  .mentor-strip {
+  .hero-text-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+  }
+
+  .hero-text-link:hover {
+    color: #141413;
+    text-decoration-color: #141413;
+  }
+
+  .mentor-colophon {
+    margin-top: auto;
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.8rem 1rem;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    max-width: 54ch;
+    gap: 0.8rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-subtle);
   }
 
-  .mentor-strip p {
+  .mentor-colophon p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     color: var(--text-secondary);
+    line-height: 1.45;
   }
 
-  .mentor-strip strong {
+  .mentor-colophon strong {
     color: var(--text-primary);
   }
 
   .dashed-ring {
     flex-shrink: 0;
-    width: 50px;
-    height: 50px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 1.5px dashed rgba(20, 20, 18, 0.32);
+    border: 1px dashed var(--border-strong);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -316,159 +384,120 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
   }
 
   .mentor-icon {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
     transform: scale(1.12);
   }
 
-  /* Storyboard Trust Contrast Card */
-  .storyboard-card {
-    padding: 1.4rem;
-    min-width: 0;
+  /* MockKaro Spotlight Inner */
+  .mk-spotlight-brand {
+    margin: 0.15rem 0 0.85rem;
   }
 
-  .storyboard-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .mono-pill {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    background: #e1e1e8;
-    color: var(--paper-ink);
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-  }
-
-  .vs-flow {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-    margin-bottom: 1rem;
-    padding: 0.75rem 0.9rem;
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-  }
-
-  .vs-flow .pill {
-    background: transparent;
-    border: none;
-    padding: 0;
-    text-transform: none;
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-
-  .vs-flow .pill-icon {
-    display: none;
-  }
-
-  .flow-arrow {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    line-height: 1;
-    padding-left: 0.2rem;
-  }
-
-  .trust-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin-bottom: 0.95rem;
-  }
-
-  .trust-stat {
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 0.65rem 0.75rem;
-    text-align: center;
-  }
-
-  .stat-num {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.1;
-    color: #141413;
-  }
-
-  .stat-label {
-    display: block;
-    font-size: 0.74rem;
-    font-weight: 500;
-    color: var(--paper-muted);
-    margin-top: 0.2rem;
-  }
-
-  .paper-checklist {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.1rem;
-    display: grid;
-    gap: 0.38rem;
-  }
-
-  .paper-checklist li {
-    font-size: 0.84rem;
-    font-weight: 500;
-    padding: 0.42rem 0.65rem;
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
+  .mk-spotlight-desc {
+    margin: 0 0 1.15rem;
+    font-size: 0.94rem;
+    line-height: 1.58;
     color: var(--text-secondary);
+  }
+
+  .mk-spotlight-desc strong {
+    color: #141413;
+  }
+
+  .mk-spec-bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #ffffff;
+    border: 1px solid rgba(20, 20, 18, 0.22);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    margin-top: auto;
+  }
+
+  .mk-spec-cell {
+    padding: 0.65rem 0.55rem;
+    text-align: center;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .mk-spec-cell:last-child {
+    border-right: none;
+  }
+
+  .mk-spec-cell span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .mk-spec-cell strong {
+    display: block;
+    margin-top: 0.16rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #141413;
+  }
+
+  .mk-launch-btn {
+    width: 100%;
+  }
+
+  /* Joined Swiss 3-Col Trust Bento Strip */
+  .pillars-bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--tactile-shadow);
+  }
+
+  .pillar-cell {
+    padding: 1.05rem 1.2rem;
     display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.75rem;
+    border-right: 1px solid var(--border-subtle);
   }
 
-  .paper-checklist strong {
+  .pillar-cell:last-child {
+    border-right: none;
+  }
+
+  .pillar-idx {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+    font-weight: 700;
     color: var(--text-muted);
+    padding-top: 0.14rem;
     flex-shrink: 0;
-    margin-top: 0.08rem;
   }
 
-  .paper-cta {
-    display: block;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.68rem 1rem;
-    border-radius: 999px;
-    background: var(--bg-canvas);
-    color: #141413;
-    border: 1px solid var(--border-strong);
-    transition: background 0.15s ease, border-color 0.15s ease;
+  .pillar-cell h3 {
+    margin: 0 0 0.22rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
-  .paper-cta:hover {
-    background: var(--accent-lime);
-    border-color: #141413;
+  .pillar-cell p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
   }
 
-  .paper-cta:hover {
-    transform: translateY(-1px);
-  }
-
-  /* Resource Finder Section */
+  /* Resource Library Swiss Bento Matrix */
   .section {
-    padding: 2.5rem 0 0.5rem;
+    padding: 2.2rem 0 0.5rem;
   }
 
   .section-head {
@@ -477,13 +506,13 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.1rem;
   }
 
   .section-head h2 {
     font-family: var(--font-serif);
     font-weight: 400;
-    margin: 0.4rem 0 0;
+    margin: 0.35rem 0 0;
     font-size: 2rem;
     letter-spacing: -0.015em;
   }
@@ -497,24 +526,25 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     color: var(--text-primary);
-    padding: 0.68rem 0.95rem;
+    padding: 0.65rem 0.95rem;
     border-radius: var(--radius-sm);
     font-family: var(--font-sans);
-    font-size: 0.94rem;
+    font-size: 0.92rem;
+    box-shadow: inset 0 1px 2px rgba(20, 20, 18, 0.04);
   }
 
   .search-wrap input:focus {
     outline: none;
-    border-color: var(--accent-lime);
+    border-color: #141413;
   }
 
   .filter-bar {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 0.5rem;
+    gap: 0.45rem;
     padding-bottom: 0.35rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.15rem;
     scrollbar-width: none;
   }
 
@@ -525,118 +555,145 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
   .filter-btn {
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    padding: 0.45rem 0.9rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.4rem 0.85rem;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
     background: var(--bg-surface);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.14s ease;
   }
 
   .filter-btn:hover {
-    border-color: var(--border-strong);
-    color: var(--text-primary);
+    border-color: #141413;
+    color: #141413;
   }
 
   .filter-btn.active {
-    background: var(--accent-lime);
+    background: #141413;
     border-color: #141413;
-    color: #141413;
-    font-weight: 700;
+    color: #ffffff;
   }
 
-  .guides-grid {
+  .bento-matrix {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 1.1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
   }
 
-  .guide-card {
+  .bento-card {
     display: flex;
     flex-direction: column;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 1.3rem;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    padding: 1.25rem;
+    box-shadow: var(--tactile-shadow);
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
   }
 
-  .guide-card.is-latest {
-    border-color: #141413;
-    box-shadow: 0 8px 24px rgba(20, 20, 18, 0.06);
-  }
-
-  .guide-card:hover {
+  .bento-card:hover {
     transform: translateY(-2px);
     border-color: var(--border-strong);
-    box-shadow: 0 10px 26px rgba(20, 20, 18, 0.05);
+    box-shadow: 0 3px 0 rgba(20, 20, 18, 0.1), 0 12px 26px rgba(20, 20, 18, 0.06);
   }
 
-  .card-top {
+  .bento-card.is-mockkaro-featured {
+    grid-column: span 2;
+    background: #fffef4;
+    border: 1.5px solid #141413;
+    box-shadow: 0 3px 0 #141413, 0 12px 28px rgba(20, 20, 18, 0.07);
+  }
+
+  .bento-card-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .card-badges {
+  .card-meta-left {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .card-pillar {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #141413;
+  }
+
+  .mk-inline-badge {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.1rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid rgba(20, 20, 18, 0.25);
   }
 
   .mono-meta {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
   }
 
-  .guide-card h3 {
-    margin: 0 0 0.55rem;
-    font-size: 1.22rem;
-    line-height: 1.3;
+  .bento-card-logo {
+    margin-bottom: 0.65rem;
+  }
+
+  .bento-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.12rem;
+    line-height: 1.32;
     color: var(--text-primary);
   }
 
-  .guide-card p {
+  .bento-card.is-mockkaro-featured h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.55rem;
+    line-height: 1.18;
+  }
+
+  .bento-card p {
     margin: 0 0 1rem;
     color: var(--text-secondary);
-    font-size: 0.93rem;
+    font-size: 0.9rem;
+    line-height: 1.52;
     flex: 1;
-  }
-
-  .tag-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-  }
-
-  .tag-chip {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    padding: 0.14rem 0.48rem;
-    border-radius: 6px;
   }
 
   .card-footer {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding-top: 0.85rem;
+    padding-top: 0.75rem;
     border-top: 1px dashed var(--border-subtle);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
   }
 
   .status-tag {
@@ -650,64 +707,47 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 
   .read-arrow.is-new {
     background: var(--accent-lime);
-    padding: 0.12rem 0.48rem;
+    padding: 0.14rem 0.55rem;
     border-radius: 999px;
+    border: 1px solid rgba(20, 20, 18, 0.25);
   }
 
   .empty-state {
     text-align: center;
     color: var(--text-muted);
     padding: 2rem;
-    border: 1px dashed var(--border-subtle);
+    border: 1px dashed var(--border-strong);
     border-radius: var(--radius-md);
   }
 
-  /* Trust Pillars Band */
-  .pillars-bar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+  @media (max-width: 960px) {
+    .bento-matrix {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bento-card.is-mockkaro-featured {
+      grid-column: span 2;
+    }
   }
 
-  .pillar-item {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1.1rem 1.15rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-  }
-
-  .pillar-num {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--bg-canvas);
-    color: var(--text-muted);
-    border: 1px solid var(--border-subtle);
-    padding: 0.16rem 0.45rem;
-    border-radius: 6px;
-    flex-shrink: 0;
-  }
-
-  .pillar-item h3 {
-    margin: 0 0 0.3rem;
-    font-size: 0.98rem;
-    color: var(--text-primary);
-  }
-
-  .pillar-item p {
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  @media (max-width: 860px) {
-    .hero-grid,
-    .pillars-bar {
+  @media (max-width: 820px) {
+    .hero-bento,
+    .pillars-bento {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bento-thesis,
+    .bento-mockkaro {
+      grid-column: span 1;
+    }
+
+    .pillar-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .pillar-cell:last-child {
+      border-bottom: none;
     }
 
     .search-wrap {
@@ -715,25 +755,26 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .hero {
-      padding: 1.65rem 0 1.75rem;
+      padding: 1.35rem 0 1.2rem;
+    }
+
+    .bento-thesis,
+    .bento-mockkaro {
+      padding: 1.15rem;
+    }
+
+    .bento-matrix {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bento-card.is-mockkaro-featured {
+      grid-column: span 1;
     }
 
     .hero-actions .btn {
       width: 100%;
-    }
-
-    .storyboard-card {
-      padding: 1.05rem;
-    }
-
-    .section {
-      padding: 1.9rem 0 0.4rem;
-    }
-
-    .guide-card {
-      padding: 1.1rem;
     }
   }
 </style>

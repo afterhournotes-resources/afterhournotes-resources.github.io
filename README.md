@@ -11,7 +11,7 @@ Instagram: **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**
 
 | Guide | What You Get | Direct Link |
 | :--- | :--- | :--- |
-| **Mockaro: Free Mock OA Engine + Jan Placement Rules** | Timed Gemini-graded Mock OA tool (`Weak`/`Strong` concept report), 10-min English drill & 3 Jan rules | [`/mockaro`](https://afterhournotes-resources.github.io/mockaro) |
+| **MockKaro: Free Strict Mock OA Engine + Jan Placement Rules** | Fullscreen strict-mode Gemini Mock OA (`Weak`/`Strong` report), 10-min English drill & 3 Jan rules | [`/mockkaro`](https://afterhournotes-resources.github.io/mockkaro) |
 | **4 Steps to Derive Optimal Code Yourself** | Slow-loop bottleneck audit, interactive Brute → Optimal bridge & Socratic derivation prompt | [`/derive`](https://afterhournotes-resources.github.io/derive) |
 | **18 Interview Patterns × Exact 2 Questions (36 Total)** | Interactive 36-question tracker, cognitive study breakdown & daily 1–2 pattern system | [`/18patterns`](https://afterhournotes-resources.github.io/18patterns) |
 | **Weekly 3-Metric OA Rejection Audit** | Live Sunday 10-min audit tool, 9/12 Silent Killer diagnostic & Exact Next-Week Fix Matrix | [`/audit`](https://afterhournotes-resources.github.io/audit) |

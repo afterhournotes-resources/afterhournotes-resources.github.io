@@ -50,29 +50,39 @@ const hasPdf = guide.data.pdfPath
           <span>{guide.data.pillarLabel}</span>
         </div>
 
-        <header class="article-header">
-          <div class="article-badges">
-            <span class="pill pill-lime">
-              <span class="pill-icon">✓</span>
-              {guide.data.pillarLabel}
-            </span>
-            <span class="pill pill-dark">{guide.data.readingTime}</span>
-            <span class="mono-meta">Updated {guide.data.updatedAt}</span>
+        <header class="article-header bento-article-head">
+          <div class="bento-head-main">
+            <div class="article-badges">
+              <span class="pill pill-lime">
+                {guide.data.pillarLabel}
+              </span>
+              <span class="mono-meta">GUIDE // {String(guide.data.order).padStart(2, '0')}</span>
+            </div>
+
+            <h1>{guide.data.title}</h1>
+            <p class="article-sub">{guide.data.subtitle}</p>
           </div>
 
-          <h1>{guide.data.title}</h1>
-          <p class="article-sub">{guide.data.subtitle}</p>
+          <div class="bento-head-specs">
+            <div class="spec-row">
+              <span>READ TIME</span>
+              <strong>{guide.data.readingTime}</strong>
+            </div>
+            <div class="spec-row">
+              <span>UPDATED</span>
+              <strong>{guide.data.updatedAt}</strong>
+            </div>
+            <div class="spec-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="share-guide-btn">
+                Copy Guide Link
+              </button>
 
-          <div class="article-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="share-guide-btn">
-              Copy Guide Link
-            </button>
-
-            {hasPdf && guide.data.pdfPath && (
-              <a href={guide.data.pdfPath} download class="btn btn-primary btn-sm">
-                Download Watermarked PDF ↓
-              </a>
-            )}
+              {hasPdf && guide.data.pdfPath && (
+                <a href={guide.data.pdfPath} download class="btn btn-primary btn-sm">
+                  Download PDF ↓
+                </a>
+              )}
+            </div>
           </div>
         </header>
 
@@ -80,7 +90,7 @@ const hasPdf = guide.data.pdfPath
           <nav class="habit-jumpbar" aria-label="Quick section jump">
             {guide.id === 'january-placement-mockaro-oa' && (
               <a href="#mockaro-tool" class="jump-pill is-active">
-                ⚡ Launch Mockaro Tool
+                ⌘ MockKaro Tool
               </a>
             )}
             {guide.id === 'brute-to-optimal-4-steps' && (
@@ -317,10 +327,64 @@ const hasPdf = guide.data.pdfPath
     text-decoration-color: var(--accent-lime);
   }
 
-  .article-header {
-    padding-bottom: 1.5rem;
+  .article-header.bento-article-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 1.25rem;
+    padding: 1.35rem 1.45rem;
     margin-bottom: 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--tactile-shadow);
+    align-items: start;
+  }
+
+  .bento-head-main {
+    min-width: 0;
+  }
+
+  .bento-head-specs {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.78rem;
     border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+  }
+
+  .spec-row span {
+    color: var(--text-muted);
+  }
+
+  .spec-row strong {
+    color: #141413;
+  }
+
+  .spec-actions {
+    padding: 0.65rem 0.78rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .spec-actions .btn {
+    width: 100%;
+  }
+
+  @media (max-width: 720px) {
+    .article-header.bento-article-head {
+      grid-template-columns: 1fr;
+      padding: 1.1rem;
+    }
   }
 
   .article-badges {

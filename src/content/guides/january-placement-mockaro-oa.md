@@ -1,28 +1,28 @@
 ---
-title: "Mockaro Free Mock OA + 3 Rules for Your Last-Shot January Placements"
-subtitle: "Why January placement rejections happen even when you know DSA—launch Mockaro (our free Gemini-powered timed OA simulator) and lock in the 3 non-negotiable rules."
+title: "MockKaro Free Mock OA + 3 Rules for Your Last-Shot January Placements"
+subtitle: "Why January placement rejections happen even when you know DSA—launch MockKaro (our free strict-mode Gemini OA simulator) and lock in the 3 non-negotiable rules."
 pillar: "mockaro"
-pillarLabel: "Mockaro OA"
+pillarLabel: "MockKaro OA"
 status: "live"
 readingTime: "6 min read"
 reelHook: "Latest Reel — Bio Guide"
-tags: ["mockaro", "mock-oa", "january-placements", "gemini-api", "interview-prep", "core-cs"]
+tags: ["mockkaro", "mock-oa", "january-placements", "gemini-api", "interview-prep", "core-cs"]
 featured: true
 order: 1
 updatedAt: "2026-12-24"
 ---
 
 <div class="callout callout-lead">
-  <strong>January Placement Ka Aakhiri Chance Hai:</strong> Agar tumne abhi bhi yeh <span class="hl">3 daily rules</span> chhode, toh DSA aate hue bhi offer haath se nikal jaayega. Pehle upar <strong>Mockaro</strong> mein apna pehla timed Mock OA run karo—aur neeche diye teeno rules aaj se lock kar lo.
+  <strong>January Placement Ka Aakhiri Chance Hai:</strong> Agar tumne abhi bhi yeh <span class="hl">3 daily rules</span> chhode, toh DSA aate hue bhi offer haath se nikal jaayega. Pehle upar <strong>MockKaro</strong> mein apna pehla strict timed Mock OA run karo—aur neeche diye teeno rules aaj se lock kar lo.
 </div>
 
 ---
 
-## How to Start Mockaro in 30 Seconds (100% Free)
+## How to Start MockKaro in 30 Seconds (100% Free)
 
 1. Open [Google AI Studio API Keys](https://aistudio.google.com/apikey) → click **Create API key** (free tier gives generous daily Gemini Flash quota, zero card needed).
-2. Copy that key (`AIzaSy...`) and paste it into **Step 3** of **Mockaro** above *(it stays inside your own browser's `localStorage` and talks directly to Google—we never see or store your key)*.
-3. Paste your own OA questions (or tap **Load Sample Jan Placement OA**), set `45–60 min`, and hit **Final Submit** to get your **score + exact Strong & Weak concepts**.
+2. Copy that key (`AIzaSy...`) and paste it into **Step 3** of **MockKaro** above *(it stays inside your own browser's `localStorage` and talks directly to Google—we never see or store your key)*.
+3. Keep **Strict OA Mode ON** (no pause, 3-strike tab proctor, paste blocked), hit **Start Timed Mock OA Now**, and tap **Submit OA** to get your **score + exact Strong & Weak concepts**.
 
 ---
 
@@ -33,7 +33,7 @@ updatedAt: "2026-12-24"
   <p>Bina timer lagaye 1 ghante mein ek sawal solve karne se brain relaxation mode mein rehta hai. Asli January OA mein jab countdown <strong>45:00 → 04:59</strong> bhaagta hai, toh panic aur syntax slips wahi sawal galat karwa dete hain jo ghar par ban jaata.</p>
 </div>
 
-- Har din kam se kam **1 timed 45–60 min Mockaro block** chalao (ya <a href="/oa">Reverse Clock Math</a> use karke har sawal par strict cutoff rakho).
+- Har din kam se kam **1 timed 45–60 min MockKaro block** chalao (ya <a href="/oa">Reverse Clock Math</a> use karke har sawal par strict cutoff rakho).
 - Code submit karne se pehle last 10 minutes sirf **hidden edge cases** (`long long`, `N=0/1`, duplicates) ke liye reserve rakho.
 
 <div class="desk-pick">
@@ -51,7 +51,7 @@ updatedAt: "2026-12-24"
 
 ## Rule #2: The 10-Minute Blind English Explanation Rule
 
-Samajh aana ≠ Interview clear hona. Jitne sawal Mockaro mein galat ya partial hon, unka solution samajhne ke baad **notes aur code band karo** aur **10 minute** tak clear, calm **English** mein khud ko explain karo *(Mockaro ke results panel mein iska built-in 10-minute drill box hai)*:
+Samajh aana ≠ Interview clear hona. Jitne sawal MockKaro mein galat ya partial hon, unka solution samajhne ke baad **notes aur code band karo** aur **10 minute** tak clear, calm **English** mein khud ko explain karo *(MockKaro ke results panel mein iska built-in 10-minute drill box hai)*:
 
 <div class="interview-card">
   <div class="interview-top">
@@ -70,7 +70,7 @@ Samajh aana ≠ Interview clear hona. Jitne sawal Mockaro mein galat ya partial 
     <img src="/assets/products/lcd-tablet.jpg" alt="Aneep 16-inch LCD writing tablet" class="desk-pick-thumb" loading="lazy" />
     <div class="desk-pick-copy">
       <span class="desk-pick-kicker">MOCKARO DRY-RUN PAD · STOP 9/12 EDGE-CASE LOSS</span>
-      <p>Mockaro mein submit dabane se pehle <strong>16-inch erase-in-1-tap LCD pad</strong> par ek chhota tricky test case trace karo—interviewers bhi whiteboard/pad dry run dekhna chahte hain.</p>
+      <p>MockKaro mein submit dabane se pehle <strong>16-inch erase-in-1-tap LCD pad</strong> par ek chhota tricky test case trace karo—interviewers bhi whiteboard/pad dry run dekhna chahte hain.</p>
     </div>
   </div>
   <a href="https://dl.flipkart.com/s/gQl3e3uuuN" target="_blank" rel="noopener noreferrer sponsored" data-product="lcd-tablet-mockaro" class="desk-pick-link">Check 16" Pad →</a>
@@ -101,7 +101,7 @@ TONIGHT'S 15-MIN REVISION:
     <img src="/assets/products/habit-planner.jpg" alt="Daily, Weekly and Monthly Habit Tracker Desk Planner" class="desk-pick-thumb" loading="lazy" />
     <div class="desk-pick-copy">
       <span class="desk-pick-kicker">JANUARY SPRINT TRACKER · ALL 3 RULES DAILY</span>
-      <p>Aakhiri month mein chaos nahi chahiye. Apne <strong>Desk Habit Planner</strong> par har January date ke aage likho: <code>[ ] Mockaro OA · [ ] 10m English · [ ] 2 Exp Logs</code>—bas ye 3 ticks offer dilate hain.</p>
+      <p>Aakhiri month mein chaos nahi chahiye. Apne <strong>Desk Habit Planner</strong> par har January date ke aage likho: <code>[ ] MockKaro OA · [ ] 10m English · [ ] 2 Exp Logs</code>—bas ye 3 ticks offer dilate hain.</p>
     </div>
   </div>
   <a href="https://dl.flipkart.com/s/bngS8ZNNNN" target="_blank" rel="noopener noreferrer sponsored" data-product="habit-planner-mockaro" class="desk-pick-link">Check Planner →</a>
@@ -112,8 +112,8 @@ TONIGHT'S 15-MIN REVISION:
 <div class="study-kit">
   <div class="study-kit-head">
     <span class="eyebrow-label">JANUARY LAST-MONTH INTERVIEW STACK</span>
-    <h3>Fix the Weak Concepts Mockaro Flags With These 2 Manuals</h3>
-    <p>Jaise hi Mockaro tumhara weak pattern ya interview gap flag kare, quick revision ke liye yeh dono books ready rakho.</p>
+    <h3>Fix the Weak Concepts MockKaro Flags With These 2 Manuals</h3>
+    <p>Jaise hi MockKaro tumhara weak pattern ya interview gap flag kare, quick revision ke liye yeh dono books ready rakho.</p>
   </div>
   <div class="study-kit-grid">
     <a href="https://dl.flipkart.com/dl/cracking-coding-interview-fourth/p/itmdyg6ufexjdw2v?lid=LSTBOK9781451578270HB89SQ&pid=9781451578270&_refId=&affid=inf_c76e8090-30e1-4ee2-8ccf-51222ab4b2d6&_appId=CL" target="_blank" rel="noopener noreferrer sponsored" data-product="ctci-mockaro" class="kit-card">
@@ -131,7 +131,7 @@ TONIGHT'S 15-MIN REVISION:
         <img src="/assets/products/dsa-made-easy.jpg" alt="Data Structures and Algorithms Made Easy by Narasimha Karumanchi" class="kit-thumb" loading="lazy" />
         <div>
           <h4>DSA Made Easy (Narasimha Karumanchi)</h4>
-          <p>Agar Mockaro report Trees, Graphs, Heaps ya DP weak dikhaye, toh rapid concept patch karne ke liye one-stop book.</p>
+          <p>Agar MockKaro report Trees, Graphs, Heaps ya DP weak dikhaye, toh rapid concept patch karne ke liye one-stop book.</p>
         </div>
       </div>
       <span class="kit-cta">Get DSA Made Easy on Flipkart →</span>
@@ -142,6 +142,6 @@ TONIGHT'S 15-MIN REVISION:
 
 ---
 
-Apna pehla **Mockaro** test aaj hi do—and share this with that dost **jiska January placement aakhiri shot hai!**
+Apna pehla **MockKaro** test aaj hi do—and share this with that dost **jiska January placement aakhiri shot hai!**
 
 — **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**

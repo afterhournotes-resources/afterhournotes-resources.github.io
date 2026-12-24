@@ -1,15 +1,16 @@
-<section class="mockaro-shell" id="mockaro-tool" aria-label="Mockaro Free Mock OA Environment">
+---
+import MockKaroLogo from './MockKaroLogo.astro';
+---
+
+<section class="mockaro-shell" id="mockaro-tool" aria-label="MockKaro Free Mock OA Environment">
   <div class="mockaro-top">
     <div class="mockaro-brand-row">
-      <span class="pill pill-lime">
-        <span class="pill-icon">⚡</span>
-        MOCKARO · FREE MOCK OA ENGINE
-      </span>
-      <span class="mockaro-badge">BY @AFTER_HOUR.NOTES · ZERO SERVER TRACKING</span>
+      <MockKaroLogo size="lg" />
+      <span class="mockaro-badge">TACTILE PROCTOR ENGINE · @AFTER_HOUR.NOTES</span>
     </div>
-    <h2>Mockaro: Simulate a Real Placement OA + Get Instant Concept Audit</h2>
+    <h2>Simulate a Real Placement OA + Get Instant Concept Audit</h2>
     <p class="mockaro-sub">
-      Apne DSA / Core CS questions, OA timer aur apni <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">free Gemini API key</a> daalo. Final submit par Mockaro tumhe <strong>score, strong concepts, aur exact weak leaks</strong> nikaal kar dega.
+      Apne DSA / Core CS questions, OA timer aur apni <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">free Gemini API key</a> daalo. Final submit par <strong>MockKaro</strong> tumhe <strong>score, strong concepts, aur exact weak leaks</strong> nikaal kar dega.
     </p>
   </div>
 
@@ -102,7 +103,10 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   <!-- STEP 2: FULLSCREEN TIMED OA ENVIRONMENT (ONLY QUESTIONS, TIMER, LANGUAGE & CODE) -->
   <div class="mk-stage mk-runner-fullscreen" id="mk-runner" hidden>
     <div class="mk-runner-bar">
-      <div class="mk-tabs" id="mk-q-tabs" role="tablist" aria-label="Mock OA Questions"></div>
+      <div class="mk-bar-left">
+        <MockKaroLogo size="sm" />
+        <div class="mk-tabs" id="mk-q-tabs" role="tablist" aria-label="Mock OA Questions"></div>
+      </div>
       <div class="mk-bar-right">
         <select id="mk-lang" class="mk-lang-select" aria-label="Programming Language">
           <option value="C++">C++</option>
@@ -174,7 +178,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     <div id="mk-report-content" hidden>
       <div class="mk-score-banner">
         <div class="mk-score-main">
-          <span class="mk-pane-kicker">MOCKARO FINAL VERDICT</span>
+          <span class="mk-pane-kicker">MOCKKARO FINAL VERDICT</span>
           <div class="mk-score-num">
             <strong id="mk-res-score">--</strong>
             <span id="mk-res-verdict">Evaluating…</span>
@@ -855,10 +859,10 @@ ${items}`;
   .mockaro-shell {
     margin: 1.4rem 0 2.4rem;
     padding: 1.45rem;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    background: #fffef4;
+    border: 1.5px solid #141413;
     border-radius: var(--radius-lg);
-    box-shadow: 0 10px 28px rgba(20, 20, 18, 0.045);
+    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
   }
 
   .mockaro-brand-row {
@@ -1183,6 +1187,13 @@ ${items}`;
     border-bottom: 1px solid var(--border-subtle);
   }
 
+  .mk-bar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
   .mk-bar-right {
     display: flex;
     flex-wrap: wrap;
@@ -1422,9 +1433,10 @@ ${items}`;
     justify-content: space-between;
     gap: 1rem;
     padding: 1.1rem;
-    background: var(--bg-canvas);
+    background: #fffef4;
     border: 1.5px solid #141413;
     border-radius: var(--radius-md);
+    box-shadow: 0 2px 0 #141413;
     margin-bottom: 1rem;
   }
 
@@ -1464,15 +1476,21 @@ ${items}`;
 
   .mk-score-meta {
     display: flex;
-    gap: 0.65rem;
-  }
-
-  .mk-meta-stat {
+    flex-wrap: wrap;
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    padding: 0.6rem 0.9rem;
+    overflow: hidden;
+  }
+
+  .mk-meta-stat {
+    padding: 0.58rem 0.9rem;
     text-align: center;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .mk-meta-stat:last-child {
+    border-right: none;
   }
 
   .mk-meta-stat span {

@@ -1,23 +1,23 @@
 :root {
-  /* Calm Minimalist Editorial Paper & Selective Highlighter Palette */
-  --bg-canvas: #f6f4ef;
+  /* Tactile Editorial UI + Swiss Editorial Bento Palette */
+  --bg-canvas: #f4f1ea;
   --bg-surface: #ffffff;
-  --bg-elevated: #eeebe2;
+  --bg-elevated: #ece8de;
   --bg-card-hover: #fcfbf8;
   --bg-paper: #ffffff;
   --paper-ink: #141413;
-  --paper-muted: #6f6b62;
+  --paper-muted: #6d695f;
 
-  --border-subtle: #e6e2d8;
-  --border-strong: #d4cfc2;
+  --border-subtle: #ded9cc;
+  --border-strong: #c8c2b3;
 
   --text-primary: #141413;
-  --text-secondary: #4e4b44;
-  --text-muted: #7c786e;
+  --text-secondary: #4a4740;
+  --text-muted: #787469;
 
-  /* Selective Yellow Marker Accent — used sparingly ONLY for true primary focus */
+  /* Selective Highlighter Accent — reserved ONLY for MockKaro & key focal emphasis */
   --accent-lime: #fce862;
-  --accent-lime-dim: rgba(252, 232, 98, 0.28);
+  --accent-lime-dim: rgba(252, 232, 98, 0.32);
   --accent-red: #9f1d1d;
   --accent-red-dim: #fdf5f5;
 
@@ -25,10 +25,14 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  /* Tactile Press & Hairline Bento Elevation */
+  --tactile-shadow: 0 1px 0 rgba(20, 20, 18, 0.08), 0 8px 22px rgba(20, 20, 18, 0.035);
+  --tactile-press: 0 2px 0 #141413;
+
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --max-width: 1060px;
+  --max-width: 1080px;
 }
 
 *,
@@ -50,8 +54,10 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(20, 20, 18, 0.038) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 18, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 18, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
   line-height: 1.65;
   overflow-x: clip;
 }
@@ -74,31 +80,39 @@ svg {
   padding: 0 1.25rem;
 }
 
-/* Marker Highlighter Sweep — reserve for 1-2 key phrases per screen */
+/* Marker Highlighter Sweep — reserve for 1-2 key moments per screen */
 .hl,
 mark {
   background: linear-gradient(
     102deg,
     rgba(252, 232, 98, 0) 0%,
-    rgba(252, 232, 98, 0.78) 2%,
-    rgba(252, 232, 98, 0.72) 97%,
+    rgba(252, 232, 98, 0.85) 2%,
+    rgba(252, 232, 98, 0.78) 97%,
     rgba(252, 232, 98, 0) 100%
   );
   color: #141413;
-  padding: 0.02em 0.22em;
+  padding: 0.02em 0.24em;
   border-radius: 3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-/* Quiet Editorial Header */
+/* Swiss Editorial Bento Surface Utility */
+.bento-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--tactile-shadow);
+}
+
+/* Tactile Editorial Header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  background: rgba(246, 244, 239, 0.92);
+  background: rgba(244, 241, 234, 0.92);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -116,13 +130,13 @@ mark {
   gap: 0.6rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--text-primary);
 }
 
 .brand-avatar {
-  width: 32px;
-  height: 32px;
+  width: 31px;
+  height: 31px;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -142,9 +156,10 @@ mark {
 
 .brand-tag {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   color: var(--text-muted);
   border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   padding: 0.12rem 0.46rem;
   border-radius: 999px;
 }
@@ -160,10 +175,10 @@ mark {
 }
 
 .nav-link {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
-  padding: 0.38rem 0.68rem;
+  padding: 0.36rem 0.68rem;
   border-radius: 999px;
   transition: color 0.15s ease, background 0.15s ease;
 }
@@ -173,6 +188,33 @@ mark {
   background: var(--bg-elevated);
 }
 
+/* Highlighted MockKaro Header Pill (single primary header focal item) */
+.nav-mockkaro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  background: var(--accent-lime);
+  border: 1px solid rgba(20, 20, 18, 0.32);
+  color: #141413;
+  box-shadow: 0 2px 0 rgba(20, 20, 18, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nav-mockkaro:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #141413;
+}
+
+.nav-mockkaro:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
 .nav-cta {
   display: inline-flex;
   align-items: center;
@@ -180,7 +222,7 @@ mark {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.38rem 0.82rem;
+  padding: 0.36rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
@@ -193,11 +235,11 @@ mark {
   background: var(--bg-elevated);
 }
 
-/* Quiet Eyebrows & Subtle Pills (No competing loud colors) */
+/* Quiet Editorial Eyebrows & Pills */
 .eyebrow-label {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -207,25 +249,24 @@ mark {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.36rem;
   max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.3;
-  padding: 0.25rem 0.65rem;
+  padding: 0.24rem 0.62rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
 }
 
-/* Only hero/primary spotlight pill uses subtle yellow tint */
 .pill-lime {
   background: var(--accent-lime-dim);
-  border-color: rgba(20, 20, 18, 0.2);
+  border-color: rgba(20, 20, 18, 0.22);
   color: #141413;
 }
 
@@ -264,7 +305,7 @@ mark {
   color: #ffffff;
 }
 
-/* Focused Button Hierarchy: Primary = High Contrast Ink, Secondary = Quiet Outline */
+/* Tactile Press Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -272,32 +313,38 @@ mark {
   gap: 0.5rem;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.92rem;
-  padding: 0.72rem 1.3rem;
+  font-size: 0.91rem;
+  padding: 0.7rem 1.25rem;
   border-radius: 999px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
 .btn-primary {
   background: #141413;
   border-color: #141413;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(20, 20, 18, 0.14);
+  box-shadow: 0 3px 0 rgba(20, 20, 18, 0.22), 0 8px 20px rgba(20, 20, 18, 0.1);
 }
 
 .btn-primary:hover {
   background: var(--accent-lime);
   color: #141413;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(20, 20, 18, 0.12);
+  box-shadow: var(--tactile-press), 0 10px 24px rgba(20, 20, 18, 0.1);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .btn-secondary {
   background: var(--bg-surface);
   border-color: var(--border-strong);
   color: var(--text-primary);
+  box-shadow: 0 2px 0 rgba(20, 20, 18, 0.06);
 }
 
 .btn-secondary:hover {
@@ -305,19 +352,24 @@ mark {
   background: var(--bg-card-hover);
 }
 
-/* Clean Editorial Card Surface */
+.btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Editorial Card Surface */
 .paper-card {
   background: var(--bg-surface);
   color: var(--text-primary);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 10px 30px rgba(20, 20, 18, 0.045);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--tactile-shadow);
 }
 
 /* Prose / Markdown Article Styling */
 .prose {
   color: var(--text-secondary);
-  font-size: 1.03rem;
+  font-size: 1.02rem;
   line-height: 1.78;
 }
 
@@ -378,12 +430,13 @@ mark {
 
 .prose blockquote {
   margin: 1.6rem 0;
-  padding: 0.9rem 1.2rem;
+  padding: 0.95rem 1.2rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-left: 3px solid #141413;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--text-primary);
+  box-shadow: var(--tactile-shadow);
 }
 
 .prose blockquote p:last-child {
@@ -403,7 +456,7 @@ mark {
   word-break: break-word;
 }
 
-/* Dark Minimalist Code Window — single sharp focal block on cream paper */
+/* Dark Minimalist Code Window */
 .prose pre {
   position: relative;
   margin: 1.5rem 0;
@@ -470,7 +523,7 @@ mark {
   margin: 2.4rem 0;
 }
 
-/* Calm Editorial Callouts */
+/* Tactile Swiss Editorial Callouts */
 .prose .badge-row {
   margin: 1rem 0 0.45rem;
 }
@@ -482,6 +535,7 @@ mark {
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-primary);
+  box-shadow: var(--tactile-shadow);
 }
 
 .prose .callout p:last-child,
@@ -526,7 +580,7 @@ mark {
 }
 
 .prose .callout-rule {
-  background: #fffdf3;
+  background: #fffef5;
   border-color: var(--border-strong);
   border-left: 4px solid var(--accent-lime);
 }
@@ -535,7 +589,7 @@ mark {
   color: #141413;
 }
 
-/* Quiet Checklist / Interview Card */
+/* Tactile Bento Checklist / Interview Card */
 .prose .interview-card {
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -543,6 +597,7 @@ mark {
   padding: 1.3rem 1.35rem;
   margin: 2rem 0 1rem;
   border: 1px solid var(--border-strong);
+  box-shadow: var(--tactile-shadow);
 }
 
 .prose .interview-top {
@@ -663,7 +718,7 @@ mark {
   color: #141413;
 }
 
-/* Subtle Native Tool Picks (Never compete with primary article headline/tool) */
+/* Tactile Quiet Tool Picks */
 .prose .desk-pick {
   display: flex;
   align-items: center;
@@ -733,7 +788,8 @@ mark {
   color: var(--text-primary);
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  box-shadow: 0 2px 0 rgba(20, 20, 18, 0.06);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
 
 .prose .desk-pick-link:hover {
@@ -747,6 +803,7 @@ mark {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  box-shadow: var(--tactile-shadow);
 }
 
 .prose .study-kit-head {
@@ -836,13 +893,14 @@ mark {
   color: var(--text-muted);
 }
 
-/* Clean Single Book Spotlight Card */
+/* Single Book Spotlight */
 .prose .book-spotlight {
   margin: 2rem 0 1.4rem;
   padding: 1.3rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
+  box-shadow: var(--tactile-shadow);
 }
 
 .prose .book-spotlight-inner {
@@ -897,6 +955,7 @@ mark {
   background: #141413;
   color: #ffffff;
   text-decoration: none;
+  box-shadow: 0 2px 0 rgba(20, 20, 18, 0.16);
   transition: background 0.15s ease, color 0.15s ease;
 }
 
@@ -976,9 +1035,10 @@ mark {
   }
 
   .mq-pill-lime {
-    background: #141413;
-    border-color: #141413;
-    color: var(--accent-lime);
+    background: var(--accent-lime);
+    border-color: rgba(20, 20, 18, 0.35);
+    color: #141413;
+    font-weight: 700;
   }
 }
 
@@ -1050,6 +1110,7 @@ mark {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
+  box-shadow: var(--tactile-shadow);
 }
 
 .prose .calc-grid {
