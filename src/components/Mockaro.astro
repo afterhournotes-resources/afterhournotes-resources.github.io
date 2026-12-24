@@ -96,7 +96,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       <button type="button" class="btn btn-primary" id="mk-start-btn">
         Start Timed Mock OA Now →
       </button>
-      <span class="mk-note">Your key talks directly to Google Gemini API (`gemini-2.5-flash`). Nothing leaves your device to any backend.</span>
+      <span class="mk-note">Your key talks directly to Google Gemini API (<code>gemini-3.8-flash</code>). Nothing leaves your device to any backend.</span>
     </div>
   </div>
 
@@ -683,39 +683,83 @@ ${items}`;
       .replace(/"/g, '&quot;');
   }
 
+  async function tryModelGenerate(apiKey: string, model: string, prompt: string) {
+    const cleanModel = model.replace(/^models\//, '');
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.2,
+          responseMimeType: 'application/json',
+        },
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = data?.error?.message || `HTTP ${res.status}`;
+      const err: any = new Error(`${cleanModel}: ${msg}`);
+      err.status = res.status;
+      throw err;
+    }
+
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+    return JSON.parse(cleaned);
+  }
+
+  async function discoverFlashModels(apiKey: string): Promise<string[]> {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      if (!res.ok) return [];
+      const data = await res.json().catch(() => ({}));
+      const list = Array.isArray(data?.models) ? data.models : [];
+      return list
+        .filter(
+          (m: any) =>
+            Array.isArray(m?.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            typeof m?.name === 'string' &&
+            m.name.toLowerCase().includes('flash')
+        )
+        .map((m: any) => String(m.name).replace(/^models\//, ''))
+        .reverse();
+    } catch {
+      return [];
+    }
+  }
+
   async function callGeminiGrade(apiKey: string, prompt: string) {
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-    let lastError = 'Unknown error';
+    const primaryModels = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    const errors: string[] = [];
 
-    for (const model of models) {
+    for (const model of primaryModels) {
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: 'application/json',
-            },
-          }),
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          lastError = data?.error?.message || `HTTP ${res.status} on ${model}`;
-          continue;
+        return await tryModelGenerate(apiKey, model, prompt);
+      } catch (err: any) {
+        const msg = err instanceof Error ? err.message : String(err);
+        errors.push(msg);
+        if (err?.status === 401 || err?.status === 403 || /api[_\s]?key.*invalid/i.test(msg)) {
+          throw new Error(msg);
         }
-
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        return JSON.parse(cleaned);
-      } catch (err) {
-        lastError = err instanceof Error ? err.message : String(err);
       }
     }
-    throw new Error(lastError);
+
+    // Auto-discover active Flash models for future-proof resilience
+    const discovered = await discoverFlashModels(apiKey);
+    for (const model of discovered) {
+      if (primaryModels.includes(model)) continue;
+      try {
+        return await tryModelGenerate(apiKey, model, prompt);
+      } catch (err: any) {
+        errors.push(err instanceof Error ? err.message : String(err));
+      }
+    }
+
+    throw new Error(errors.join(' | ') || 'Unknown Gemini API error');
   }
 
   const ALLOWED_HUB_PATHS = new Set([
