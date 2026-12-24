@@ -96,7 +96,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       <button type="button" class="btn btn-primary" id="mk-start-btn">
         Start Timed Mock OA Now →
       </button>
-      <span class="mk-note">Your key talks directly to Google Gemini API (<code>gemini-3.8-flash</code>). Nothing leaves your device to any backend.</span>
+      <span class="mk-note">Your key talks directly to Google Gemini API (<code>gemini-helium</code> via Interactions API). Nothing leaves your device to any backend.</span>
     </div>
   </div>
 
@@ -683,6 +683,130 @@ ${items}`;
       .replace(/"/g, '&quot;');
   }
 
+  const GRADE_JSON_SCHEMA = {
+    type: 'object',
+    properties: {
+      overallScorePercent: { type: 'integer' },
+      shortlistVerdict: { type: 'string' },
+      summary: { type: 'string' },
+      strongConcepts: { type: 'array', items: { type: 'string' } },
+      weakConcepts: { type: 'array', items: { type: 'string' } },
+      recommendedResources: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            weakTopic: { type: 'string' },
+            whyNeeded: { type: 'string' },
+            hubPath: { type: 'string' },
+            hubLabel: { type: 'string' },
+            practiceTopic: { type: 'string' },
+          },
+          required: ['weakTopic', 'whyNeeded', 'hubPath', 'hubLabel'],
+        },
+      },
+      perQuestion: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            questionNumber: { type: 'integer' },
+            title: { type: 'string' },
+            scoreOutOf10: { type: 'integer' },
+            status: { type: 'string' },
+            complexityReview: { type: 'string' },
+            missingEdgeCases: { type: 'string' },
+            nextAction: { type: 'string' },
+          },
+          required: [
+            'questionNumber',
+            'title',
+            'scoreOutOf10',
+            'status',
+            'complexityReview',
+            'missingEdgeCases',
+            'nextAction',
+          ],
+        },
+      },
+    },
+    required: [
+      'overallScorePercent',
+      'shortlistVerdict',
+      'summary',
+      'strongConcepts',
+      'weakConcepts',
+      'recommendedResources',
+      'perQuestion',
+    ],
+  };
+
+  function parseJsonModelText(rawText: string) {
+    const cleaned = String(rawText || '')
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/```$/i, '')
+      .trim();
+    return JSON.parse(cleaned);
+  }
+
+  function extractInteractionText(data: any): string {
+    if (typeof data?.output_text === 'string' && data.output_text.trim()) {
+      return data.output_text;
+    }
+    if (Array.isArray(data?.steps)) {
+      const modelSteps = data.steps.filter((s: any) => s?.type === 'model_output' && Array.isArray(s?.content));
+      for (let i = modelSteps.length - 1; i >= 0; i--) {
+        const joined = modelSteps[i].content
+          .filter((c: any) => c?.type === 'text' && typeof c?.text === 'string')
+          .map((c: any) => c.text)
+          .join('');
+        if (joined.trim()) return joined;
+      }
+      // Fallback: check any step with text content
+      const anyText = data.steps
+        .flatMap((s: any) => (Array.isArray(s?.content) ? s.content : []))
+        .filter((c: any) => typeof c?.text === 'string')
+        .map((c: any) => c.text)
+        .join('');
+      if (anyText.trim()) return anyText;
+    }
+    return '';
+  }
+
+  async function tryModelInteraction(apiKey: string, model: string, prompt: string) {
+    const cleanModel = model.replace(/^models\//, '');
+    const url = `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: cleanModel,
+        input: prompt,
+        store: false,
+        generation_config: {
+          temperature: 0.2,
+        },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: GRADE_JSON_SCHEMA,
+        },
+      }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = data?.error?.message || data?.message || `HTTP ${res.status}`;
+      const err: any = new Error(`${cleanModel} [interactions]: ${msg}`);
+      err.status = res.status;
+      throw err;
+    }
+
+    const rawText = extractInteractionText(data);
+    return parseJsonModelText(rawText);
+  }
+
   async function tryModelGenerate(apiKey: string, model: string, prompt: string) {
     const cleanModel = model.replace(/^models\//, '');
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -707,23 +831,25 @@ ${items}`;
     }
 
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-    return JSON.parse(cleaned);
+    return parseJsonModelText(rawText);
   }
 
-  async function discoverFlashModels(apiKey: string): Promise<string[]> {
+  async function discoverAvailableModels(apiKey: string): Promise<string[]> {
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       if (!res.ok) return [];
       const data = await res.json().catch(() => ({}));
       const list = Array.isArray(data?.models) ? data.models : [];
+      const excluded = /(tts|image|live|transcribe|embedding|robotics|veo|lyria|decision|genie|omni|2\.0|argon)/i;
+      const preferred = /(helium|hydrogen|flash|neon|carbon)/i;
       return list
         .filter(
           (m: any) =>
-            Array.isArray(m?.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes('generateContent') &&
             typeof m?.name === 'string' &&
-            m.name.toLowerCase().includes('flash')
+            preferred.test(m.name) &&
+            !excluded.test(m.name) &&
+            (!Array.isArray(m?.supportedGenerationMethods) ||
+              m.supportedGenerationMethods.includes('generateContent'))
         )
         .map((m: any) => String(m.name).replace(/^models\//, ''))
         .reverse();
@@ -733,12 +859,25 @@ ${items}`;
   }
 
   async function callGeminiGrade(apiKey: string, prompt: string) {
-    const primaryModels = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    const primaryModels = ['gemini-helium', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
     const errors: string[] = [];
+
+    const runWithFallback = async (model: string) => {
+      try {
+        return await tryModelInteraction(apiKey, model, prompt);
+      } catch (err: any) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (err?.status === 401 || err?.status === 403 || err?.status === 429 || /api[_\s]?key.*invalid/i.test(msg)) {
+          throw err;
+        }
+        errors.push(msg);
+        return await tryModelGenerate(apiKey, model, prompt);
+      }
+    };
 
     for (const model of primaryModels) {
       try {
-        return await tryModelGenerate(apiKey, model, prompt);
+        return await runWithFallback(model);
       } catch (err: any) {
         const msg = err instanceof Error ? err.message : String(err);
         errors.push(msg);
@@ -748,12 +887,12 @@ ${items}`;
       }
     }
 
-    // Auto-discover active Flash models for future-proof resilience
-    const discovered = await discoverFlashModels(apiKey);
+    // Auto-discover active general text models for future-proof resilience
+    const discovered = await discoverAvailableModels(apiKey);
     for (const model of discovered) {
       if (primaryModels.includes(model)) continue;
       try {
-        return await tryModelGenerate(apiKey, model, prompt);
+        return await runWithFallback(model);
       } catch (err: any) {
         errors.push(err instanceof Error ? err.message : String(err));
       }
