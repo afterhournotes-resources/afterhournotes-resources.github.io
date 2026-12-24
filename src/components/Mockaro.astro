@@ -6,7 +6,7 @@ import MockKaroLogo from './MockKaroLogo.astro';
   <div class="mockaro-top">
     <div class="mockaro-brand-row">
       <MockKaroLogo size="lg" />
-      <span class="mockaro-badge">TACTILE PROCTOR ENGINE · @AFTER_HOUR.NOTES</span>
+      <span class="mockaro-badge">TACTILE PROCTOR v2.1 · @AFTER_HOUR.NOTES</span>
     </div>
     <h2>Simulate a Real Placement OA + Get Instant Concept Audit</h2>
     <p class="mockaro-sub">
@@ -733,6 +733,66 @@ ${items}`;
 
   function inferResourceFromText(topic: string) {
     const t = topic.toLowerCase();
+    if (/prefix\s*sum|subarray\s*sum|contiguous\s*array/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Prefix Sum + HashMap handles negative values where Sliding Window breaks. Practice Pattern #04 (LC 560, LC 525).',
+        hubPath: '/18patterns',
+        hubLabel: 'Pattern #04 in 18 Patterns →',
+        practiceTopic: 'Subarray Sum Equals K',
+        isCoreCs: false,
+      };
+    }
+    if (/binary\s*search|monotonic|koko|rotated|ship\s*packages/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Check monotonic feasibility canDo(mid) over answer space [lo..hi]. Practice Pattern #06 & #07 (LC 875, LC 1011).',
+        hubPath: '/18patterns',
+        hubLabel: 'Pattern #07 in 18 Patterns →',
+        practiceTopic: 'Koko Eating Bananas',
+        isCoreCs: false,
+      };
+    }
+    if (/sliding\s*window|substring|two\s*pointer|3sum|container/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Track expand/shrink invariants cleanly on paper before coding. Practice Pattern #01 & #02 (LC 3, LC 76).',
+        hubPath: '/18patterns',
+        hubLabel: 'Window & Pointers in 18 Patterns →',
+        practiceTopic: 'Longest Substring Without Repeating Characters',
+        isCoreCs: false,
+      };
+    }
+    if (/stack|monotonic\s*stack|temperature|histogram/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Maintain decreasing/increasing stack invariant for O(N) next-greater spans. Practice Pattern #05 (LC 739, LC 84).',
+        hubPath: '/derive',
+        hubLabel: 'See Monotonic Stack Bridge →',
+        practiceTopic: 'Daily Temperatures',
+        isCoreCs: false,
+      };
+    }
+    if (/graph|bfs|dfs|rotting|island|topo|course|dijkstra|tree|lca|diameter/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Trace visited states, queue level loops, or multi-source starts before typing. Practice Patterns #12–#15.',
+        hubPath: '/18patterns',
+        hubLabel: 'Trees & Graphs in 18 Patterns →',
+        practiceTopic: 'Rotting Oranges Course Schedule',
+        isCoreCs: false,
+      };
+    }
+    if (/dp|dynamic\s*program|knapsack|coin\s*change|robber|backtrack|greedy|interval|heap|trie/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Define the base recursion state + memo table before optimizing transitions. Practice Patterns #08–#18.',
+        hubPath: '/18patterns',
+        hubLabel: 'DP & Greedy in 18 Patterns →',
+        practiceTopic: 'Coin Change House Robber',
+        isCoreCs: false,
+      };
+    }
     if (/sql|dbms|deadlock|os\b|operating|network|index|b\+?\s*tree|acid|core\s*cs|normalization/.test(t)) {
       return {
         weakTopic: topic,
@@ -753,7 +813,7 @@ ${items}`;
         isCoreCs: false,
       };
     }
-    if (/tle|time limit|brute|optimal|complexity|slow loop|time|speed|unattempted|blank/.test(t)) {
+    if (/tle|time limit|brute|optimal|complexity|slow loop|time|speed|unattempted|blank|implementation/.test(t)) {
       return {
         weakTopic: topic,
         whyNeeded: 'Circle your slow loop with the 4-Step Derivation Bridge & enforce Reverse Clock cutoffs.',
@@ -846,9 +906,19 @@ ${items}`;
 
     if (resourcesPanel && resourcesGrid) {
       const aiRecs = Array.isArray(report.recommendedResources) ? report.recommendedResources : [];
-      const fallbackSources: string[] = Array.isArray(report.weakConcepts) ? report.weakConcepts : [];
+      const weakConceptList: string[] = Array.isArray(report.weakConcepts) ? report.weakConcepts : [];
+      const failedQTopics: string[] = Array.isArray(report.perQuestion)
+        ? report.perQuestion
+            .filter((q: any) => String(q.status || '').toUpperCase() !== 'PASS')
+            .map((q: any) => String(q.title || '').trim())
+            .filter(Boolean)
+        : [];
 
-      const normalizedRecs = (aiRecs.length ? aiRecs : fallbackSources.map((w) => inferResourceFromText(w)))
+      const rawSources = aiRecs.length
+        ? aiRecs
+        : (weakConceptList.length ? weakConceptList : failedQTopics).map((w) => inferResourceFromText(w));
+
+      const normalizedRecs = rawSources
         .slice(0, 6)
         .map((rec: any) => {
           const fallback = inferResourceFromText(String(rec.weakTopic || rec.practiceTopic || 'DSA Patterns'));
