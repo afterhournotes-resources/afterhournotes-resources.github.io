@@ -212,6 +212,17 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
         </div>
       </div>
 
+      <div class="mk-resources-panel" id="mk-weak-resources" hidden>
+        <div class="mk-res-head">
+          <div>
+            <span class="mk-pane-kicker">RECOVERY PLAN // TARGETED TO YOUR WEAK TOPICS</span>
+            <h3>Recommended Resources to Fix Your Weak Spots</h3>
+          </div>
+          <span class="mk-res-note">Based on your submitted code &amp; gaps</span>
+        </div>
+        <div class="mk-resource-grid" id="mk-resource-grid"></div>
+      </div>
+
       <div class="mk-q-breakdown" id="mk-q-breakdown"></div>
 
       <!-- RULE #2: 10-MINUTE BLIND ENGLISH EXPLANATION DRILL -->
@@ -621,6 +632,16 @@ Total OA Budget: ${Math.round(totalBudgetSec / 60)} min | Time Taken: ${formatMM
 Evaluate every question rigorously for correctness, time & space complexity optimality vs constraints, edge cases (overflow, empty/duplicates, bounds), and clarity.
 If a candidate left a question blank, mark score 0 and list that question's core pattern under weakConcepts.
 
+For every weak topic/concept or bug you detect, choose the best matching @after_hour.notes recovery guide path from ONLY this allowlist:
+- "/18patterns" -> 18 Interview Patterns × Exact 2 Questions (if missing core DSA pattern template)
+- "/derive" -> 4 Steps to Derive Optimal Code Yourself (if stuck on brute force / slow loop / TLE)
+- "/dryrun" -> Fast Pen-Paper Dry Run & Dangerous-5 Edge Cases (if off-by-one, empty/duplicate, or partial 9/12 fails)
+- "/pattern" -> 5-Topic Blind Pattern Revision System (if misidentifying patterns across unseen problems)
+- "/upsolve" -> Post-Contest Decoding & Brute-to-Optimal Bridge (if getting stuck on medium-hard twists)
+- "/oa" -> Reverse Clock OA Strategy & Overflow/TLE Hacks (if running out of time or hitting int overflow / TLE)
+- "/exam" -> Active Recall & Core CS Concepts (if weak on OS, DBMS, SQL, CN, Deadlocks, Indexing)
+- "/interview" -> 5-Min Live Coding Interview Script (if explanation/clarity/naming is weak)
+
 RETURN ONLY VALID JSON matching this exact schema:
 {
   "overallScorePercent": <integer 0-100>,
@@ -628,6 +649,15 @@ RETURN ONLY VALID JSON matching this exact schema:
   "summary": "<2 crisp mentor sentences diagnosing their overall OA performance>",
   "strongConcepts": ["<concept 1 with brief proof>", "<concept 2>"],
   "weakConcepts": ["<exact weak concept / missing edge case 1>", "<weak concept 2>"],
+  "recommendedResources": [
+    {
+      "weakTopic": "<short topic name, e.g. Binary Search on Answer / Hidden Edge Cases>",
+      "whyNeeded": "<1 crisp sentence on what to revise first>",
+      "hubPath": "<one exact path from allowlist above>",
+      "hubLabel": "<short button title, e.g. Practice in 18 Patterns Sheet>",
+      "practiceTopic": "<2-4 keyword search query for drills, e.g. Koko Eating Bananas Binary Search or DBMS Indexing>"
+    }
+  ],
   "perQuestion": [
     {
       "questionNumber": 1,
@@ -688,6 +718,85 @@ ${items}`;
     throw new Error(lastError);
   }
 
+  const ALLOWED_HUB_PATHS = new Set([
+    '/18patterns',
+    '/derive',
+    '/dryrun',
+    '/pattern',
+    '/upsolve',
+    '/oa',
+    '/audit',
+    '/exam',
+    '/interview',
+    '/hackathons',
+  ]);
+
+  function inferResourceFromText(topic: string) {
+    const t = topic.toLowerCase();
+    if (/sql|dbms|deadlock|os\b|operating|network|index|b\+?\s*tree|acid|core\s*cs|normalization/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Lock down exact definitions, tradeoffs, and SQL edge cases with active recall.',
+        hubPath: '/exam',
+        hubLabel: 'Active Recall Core CS Guide →',
+        practiceTopic: topic.replace(/[^a-zA-Z0-9\s+]/g, ' ').trim() || 'DBMS SQL',
+        isCoreCs: true,
+      };
+    }
+    if (/overflow|long long|edge|bound|empty|duplicate|9\/12|bug|dry run|off-by-one/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Run a 60-second Micro Trace Table & Dangerous-5 boundary check before submitting.',
+        hubPath: '/dryrun',
+        hubLabel: 'Fast Dry-Run & Edge Cases →',
+        practiceTopic: 'Array Boundary Edge Cases',
+        isCoreCs: false,
+      };
+    }
+    if (/tle|time limit|brute|optimal|complexity|slow loop|time|speed|unattempted|blank/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Circle your slow loop with the 4-Step Derivation Bridge & enforce Reverse Clock cutoffs.',
+        hubPath: '/derive',
+        hubLabel: '4-Step Brute-to-Optimal →',
+        practiceTopic: topic.replace(/[^a-zA-Z0-9\s+]/g, ' ').trim() || 'Algorithm Optimization',
+        isCoreCs: false,
+      };
+    }
+    if (/explain|english|readab|naming|clarify|communication/.test(t)) {
+      return {
+        weakTopic: topic,
+        whyNeeded: 'Practice walking through constraints, brute bottleneck, and clean code out loud.',
+        hubPath: '/interview',
+        hubLabel: '5-Min Interview Script →',
+        practiceTopic: 'Clean Code Two Sum',
+        isCoreCs: false,
+      };
+    }
+    return {
+      weakTopic: topic,
+      whyNeeded: 'Solve the exact 2 curated questions for this pattern, then mix it blindly without tags.',
+      hubPath: '/18patterns',
+      hubLabel: '18 Patterns × 2 Qs Sheet →',
+      practiceTopic: topic.replace(/[^a-zA-Z0-9\s+]/g, ' ').trim() || 'Sliding Window Binary Search',
+      isCoreCs: false,
+    };
+  }
+
+  function buildPracticeHref(query: string, isCoreCs: boolean): { url: string; label: string } {
+    const cleanQ = encodeURIComponent(query.slice(0, 60));
+    if (isCoreCs) {
+      return {
+        url: `https://www.geeksforgeeks.org/search/?q=${cleanQ}`,
+        label: 'Revise Core CS on GfG ↗',
+      };
+    }
+    return {
+      url: `https://leetcode.com/problemset/?search=${cleanQ}`,
+      label: 'Drill Problems on LeetCode ↗',
+    };
+  }
+
   function renderReport(report: any) {
     const scoreEl = document.getElementById('mk-res-score');
     const verdictEl = document.getElementById('mk-res-verdict');
@@ -697,6 +806,8 @@ ${items}`;
     const integrityEl = document.getElementById('mk-res-integrity');
     const strongList = document.getElementById('mk-strong-list');
     const weakList = document.getElementById('mk-weak-list');
+    const resourcesPanel = document.getElementById('mk-weak-resources') as HTMLElement | null;
+    const resourcesGrid = document.getElementById('mk-resource-grid');
     const breakdownEl = document.getElementById('mk-q-breakdown');
 
     const timeUsed = Math.max(0, totalBudgetSec - remainingSec);
@@ -731,6 +842,53 @@ ${items}`;
         ? report.weakConcepts
         : ['Keep testing edge cases & worst-case constraints'];
       weakList.innerHTML = weak.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    if (resourcesPanel && resourcesGrid) {
+      const aiRecs = Array.isArray(report.recommendedResources) ? report.recommendedResources : [];
+      const fallbackSources: string[] = Array.isArray(report.weakConcepts) ? report.weakConcepts : [];
+
+      const normalizedRecs = (aiRecs.length ? aiRecs : fallbackSources.map((w) => inferResourceFromText(w)))
+        .slice(0, 6)
+        .map((rec: any) => {
+          const fallback = inferResourceFromText(String(rec.weakTopic || rec.practiceTopic || 'DSA Patterns'));
+          const safePath = ALLOWED_HUB_PATHS.has(String(rec.hubPath || '').trim())
+            ? String(rec.hubPath).trim()
+            : fallback.hubPath;
+          const practiceTopic = String(rec.practiceTopic || fallback.practiceTopic).trim();
+          const isCoreCs = safePath === '/exam' || /sql|dbms|os\b|deadlock|index|network/i.test(`${rec.weakTopic} ${practiceTopic}`);
+          const ext = buildPracticeHref(practiceTopic, isCoreCs);
+
+          return {
+            weakTopic: String(rec.weakTopic || fallback.weakTopic),
+            whyNeeded: String(rec.whyNeeded || fallback.whyNeeded),
+            hubPath: safePath,
+            hubLabel: String(rec.hubLabel || fallback.hubLabel),
+            extUrl: ext.url,
+            extLabel: ext.label,
+          };
+        });
+
+      if (normalizedRecs.length > 0) {
+        resourcesPanel.hidden = false;
+        resourcesGrid.innerHTML = normalizedRecs
+          .map(
+            (r) => `
+            <div class="mk-res-card">
+              <div class="mk-res-top">
+                <span class="mk-res-topic">${escapeHtml(r.weakTopic)}</span>
+              </div>
+              <p class="mk-res-why">${escapeHtml(r.whyNeeded)}</p>
+              <div class="mk-res-links">
+                <a href="${escapeHtml(r.hubPath)}" class="btn btn-primary btn-sm">${escapeHtml(r.hubLabel)}</a>
+                <a href="${escapeHtml(r.extUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${escapeHtml(r.extLabel)}</a>
+              </div>
+            </div>`
+          )
+          .join('');
+      } else {
+        resourcesPanel.hidden = true;
+      }
     }
 
     if (breakdownEl && Array.isArray(report.perQuestion)) {
@@ -1559,6 +1717,86 @@ ${items}`;
     gap: 0.3rem;
   }
 
+  .mk-resources-panel[hidden] {
+    display: none;
+  }
+
+  .mk-resources-panel {
+    margin: 0 0 1.15rem;
+    padding: 1.1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: var(--tactile-shadow);
+  }
+
+  .mk-res-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mk-res-head h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .mk-res-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .mk-resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  :global(.mk-res-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem;
+  }
+
+  :global(.mk-res-topic) {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--accent-red-dim);
+    border: 1px solid #f3c4c4;
+    color: #9f1d1d;
+    padding: 0.14rem 0.5rem;
+    border-radius: 5px;
+  }
+
+  :global(.mk-res-why) {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  :global(.mk-res-links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+  }
+
   .mk-q-breakdown {
     display: grid;
     gap: 0.75rem;
@@ -1676,7 +1914,8 @@ ${items}`;
     }
 
     .mk-config-grid,
-    .mk-concepts-grid {
+    .mk-concepts-grid,
+    .mk-resource-grid {
       grid-template-columns: 1fr;
     }
   }
