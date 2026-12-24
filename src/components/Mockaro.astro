@@ -89,14 +89,26 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     </div>
   </div>
 
-  <!-- STEP 2: ACTIVE TIMED OA RUNNER -->
-  <div class="mk-stage" id="mk-runner" hidden>
+  <!-- STEP 2: FULLSCREEN TIMED OA ENVIRONMENT (ONLY QUESTIONS, TIMER, LANGUAGE & CODE) -->
+  <div class="mk-stage mk-runner-fullscreen" id="mk-runner" hidden>
     <div class="mk-runner-bar">
       <div class="mk-tabs" id="mk-q-tabs" role="tablist" aria-label="Mock OA Questions"></div>
-      <div class="mk-timer-box">
-        <span class="mk-timer-label">OA CLOCK</span>
-        <strong class="mk-timer-val" id="mk-timer-display">45:00</strong>
-        <button type="button" class="mk-mini-btn" id="mk-pause-btn">Pause</button>
+      <div class="mk-bar-right">
+        <select id="mk-lang" class="mk-lang-select" aria-label="Programming Language">
+          <option value="C++">C++</option>
+          <option value="Java">Java</option>
+          <option value="Python">Python</option>
+          <option value="Pseudocode / Core CS">Pseudocode / Core CS</option>
+        </select>
+        <div class="mk-timer-box">
+          <span class="mk-timer-label">TIME</span>
+          <strong class="mk-timer-val" id="mk-timer-display">45:00</strong>
+          <button type="button" class="mk-mini-btn" id="mk-pause-btn">Pause</button>
+        </div>
+        <button type="button" class="mk-abort-btn" id="mk-back-setup">Exit</button>
+        <button type="button" class="btn btn-primary btn-sm" id="mk-submit-oa-btn">
+          Submit OA →
+        </button>
       </div>
     </div>
 
@@ -104,39 +116,17 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       <div class="mk-prompt-pane">
         <div class="mk-pane-head">
           <span class="mk-pane-kicker" id="mk-active-q-badge">QUESTION 1 OF 2</span>
-          <span class="mk-pane-tip">Solve under clock pressure — Rule #1</span>
         </div>
         <div class="mk-q-text" id="mk-active-q-text"></div>
       </div>
 
       <div class="mk-editor-pane">
-        <div class="mk-editor-head">
-          <span class="mk-editor-title">Your Approach + Code (C++ / Java / Python / Logic)</span>
-          <select id="mk-lang" aria-label="Language">
-            <option value="C++">C++</option>
-            <option value="Java">Java</option>
-            <option value="Python">Python</option>
-            <option value="Pseudocode / Core CS">Pseudocode / Core CS</option>
-          </select>
-        </div>
         <textarea
           id="mk-code-input"
           class="mk-code-box"
-          rows="12"
           spellcheck="false"
-          placeholder="// 1. State Time & Space Complexity + Edge Cases&#10;// 2. Write clean code or exact Core CS answer here..."
+          placeholder="// 1. State Time & Space Complexity + Edge Cases&#10;// 2. Write clean solution code here..."
         ></textarea>
-
-        <div class="mk-explain-wrap">
-          <label for="mk-explain-input">
-            Rule #2 Warm-Up (Optional during OA, required after): Explain your logic in plain English (no code):
-          </label>
-          <textarea
-            id="mk-explain-input"
-            rows="3"
-            placeholder="e.g., I maintain a running prefix sum and check how many prior prefixes equal (currSum - k) using a hash map so lookup is O(1)..."
-          ></textarea>
-        </div>
       </div>
     </div>
 
@@ -145,12 +135,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
         <button type="button" class="btn btn-secondary btn-sm" id="mk-prev-q">← Previous</button>
         <button type="button" class="btn btn-secondary btn-sm" id="mk-next-q">Next Question →</button>
       </div>
-      <div class="mk-submit-group">
-        <button type="button" class="mk-abort-btn" id="mk-back-setup">Edit Questions</button>
-        <button type="button" class="btn btn-primary" id="mk-submit-oa-btn">
-          Final Submit OA &amp; Evaluate →
-        </button>
-      </div>
+      <span class="mk-pane-tip" id="mk-fs-status">Fullscreen Mock OA Mode</span>
     </div>
   </div>
 
@@ -276,8 +261,24 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   const activeQBadge = document.getElementById('mk-active-q-badge');
   const activeQText = document.getElementById('mk-active-q-text');
   const codeInput = document.getElementById('mk-code-input') as HTMLTextAreaElement | null;
-  const explainInput = document.getElementById('mk-explain-input') as HTMLTextAreaElement | null;
   const langSelect = document.getElementById('mk-lang') as HTMLSelectElement | null;
+
+  function setFullscreenMode(active: boolean) {
+    document.body.classList.toggle('mockaro-oa-active', active);
+    if (active) {
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } catch {}
+    } else {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch {}
+    }
+  }
 
   const loadingEl = document.getElementById('mk-eval-loading') as HTMLElement | null;
   const errEl = document.getElementById('mk-error-box') as HTMLElement | null;
@@ -351,7 +352,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   function saveCurrentQuestionInputs() {
     if (!questionsData[activeIdx]) return;
     questionsData[activeIdx].code = codeInput?.value || '';
-    questionsData[activeIdx].explain = explainInput?.value || '';
     questionsData[activeIdx].lang = langSelect?.value || 'C++';
   }
 
@@ -359,7 +359,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     if (!tabsContainer) return;
     tabsContainer.innerHTML = questionsData
       .map((q, idx) => {
-        const hasAns = q.code.trim().length > 0 || q.explain.trim().length > 0;
+        const hasAns = q.code.trim().length > 0;
         const activeClass = idx === activeIdx ? 'active' : '';
         const ansClass = hasAns ? 'answered' : '';
         return `<button type="button" class="mk-q-tab ${activeClass} ${ansClass}" data-idx="${idx}">Q${idx + 1}</button>`;
@@ -385,7 +385,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       activeQText.textContent = q.prompt;
     }
     if (codeInput) codeInput.value = q.code;
-    if (explainInput) explainInput.value = q.explain;
     if (langSelect) langSelect.value = q.lang;
     renderTabs();
   }
@@ -447,6 +446,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     if (setupEl) setupEl.hidden = true;
     if (resultsEl) resultsEl.hidden = true;
     if (runnerEl) runnerEl.hidden = false;
+    setFullscreenMode(true);
 
     renderActiveQuestion();
     updateTimerUI();
@@ -461,6 +461,10 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   codeInput?.addEventListener('input', () => {
     saveCurrentQuestionInputs();
     renderTabs();
+  });
+
+  langSelect?.addEventListener('change', () => {
+    saveCurrentQuestionInputs();
   });
 
   document.getElementById('mk-prev-q')?.addEventListener('click', () => {
@@ -481,6 +485,7 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
 
   document.getElementById('mk-back-setup')?.addEventListener('click', () => {
     window.clearInterval(oaInterval);
+    setFullscreenMode(false);
     if (runnerEl) runnerEl.hidden = true;
     if (setupEl) setupEl.hidden = false;
   });
@@ -498,9 +503,6 @@ CANDIDATE LANGUAGE: ${q.lang}
 TIME SPENT ON Q${i + 1}: ${formatMMSS(q.secondsSpent)}
 CANDIDATE CODE / ANSWER:
 ${q.code.trim() || '[BLANK / NO ANSWER SUBMITTED]'}
-
-CANDIDATE ENGLISH EXPLANATION:
-${q.explain.trim() || '[NO EXPLANATION WRITTEN]'}
 `
       )
       .join('\n');
@@ -635,6 +637,7 @@ ${items}`;
   async function runEvaluation() {
     saveCurrentQuestionInputs();
     window.clearInterval(oaInterval);
+    setFullscreenMode(false);
 
     if (runnerEl) runnerEl.hidden = true;
     if (resultsEl) resultsEl.hidden = false;
@@ -689,17 +692,20 @@ ${items}`;
   document.getElementById('mk-back-from-err')?.addEventListener('click', () => {
     if (resultsEl) resultsEl.hidden = true;
     if (runnerEl) runnerEl.hidden = false;
+    setFullscreenMode(true);
     startOAClock();
   });
 
   document.getElementById('mk-reopen-runner')?.addEventListener('click', () => {
     if (resultsEl) resultsEl.hidden = true;
     if (runnerEl) runnerEl.hidden = false;
+    setFullscreenMode(true);
   });
 
   document.getElementById('mk-new-mock')?.addEventListener('click', () => {
     window.clearInterval(oaInterval);
     window.clearInterval(r2Interval);
+    setFullscreenMode(false);
     if (resultsEl) resultsEl.hidden = true;
     if (setupEl) setupEl.hidden = false;
   });
@@ -950,16 +956,68 @@ ${items}`;
     color: var(--text-muted);
   }
 
-  /* Active Runner */
+  /* Fullscreen Timed OA Environment */
+  :global(body.mockaro-oa-active) {
+    overflow: hidden !important;
+  }
+
+  :global(body.mockaro-oa-active .site-header),
+  :global(body.mockaro-oa-active .progress-track),
+  :global(body.mockaro-oa-active .breadcrumb),
+  :global(body.mockaro-oa-active .article-header),
+  :global(body.mockaro-oa-active .habit-jumpbar),
+  :global(body.mockaro-oa-active .article-toc),
+  :global(body.mockaro-oa-active #guide-prose),
+  :global(body.mockaro-oa-active #comments),
+  :global(body.mockaro-oa-active .article-endcap),
+  :global(body.mockaro-oa-active .site-footer),
+  :global(body.mockaro-oa-active .copy-toast),
+  :global(body.mockaro-oa-active .mockaro-top) {
+    display: none !important;
+  }
+
+  .mk-runner-fullscreen:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100vw;
+    height: 100dvh;
+    background: var(--bg-canvas);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
   .mk-runner-bar {
+    flex-shrink: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.85rem;
-    padding-bottom: 0.9rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px dashed var(--border-strong);
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mk-bar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .mk-lang-select {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.36rem 0.75rem;
+    color: #141413;
+    cursor: pointer;
   }
 
   .mk-tabs {
@@ -1032,20 +1090,24 @@ ${items}`;
   }
 
   .mk-runner-grid {
+    flex: 1;
+    min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
-    gap: 1rem;
-    margin-bottom: 1rem;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+    gap: 0.9rem;
+    margin-bottom: 0.75rem;
   }
 
   .mk-prompt-pane {
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 1rem;
+    padding: 1.1rem;
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .mk-pane-head {
@@ -1079,46 +1141,24 @@ ${items}`;
   .mk-editor-pane {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .mk-editor-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .mk-editor-title {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    text-transform: uppercase;
-  }
-
-  .mk-editor-head select {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 700;
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 0.28rem 0.55rem;
-    color: #141413;
+    min-height: 0;
+    height: 100%;
   }
 
   .mk-code-box {
+    flex: 1;
+    min-height: 0;
     width: 100%;
+    height: 100%;
     background: #161614;
     color: #f3f2ed;
-    border: 1.5px solid #141413;
+    border: 1px solid #2a2926;
     border-radius: var(--radius-md);
-    padding: 0.9rem 1rem;
+    padding: 1rem 1.1rem;
     font-family: var(--font-mono);
-    font-size: 0.84rem;
-    line-height: 1.58;
-    resize: vertical;
+    font-size: 0.88rem;
+    line-height: 1.62;
+    resize: none;
   }
 
   .mk-code-box:focus {
@@ -1126,19 +1166,6 @@ ${items}`;
     box-shadow: 0 0 0 2px var(--accent-lime);
   }
 
-  .mk-explain-wrap {
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .mk-explain-wrap label {
-    font-family: var(--font-mono);
-    font-size: 0.71rem;
-    font-weight: 700;
-    color: #141413;
-  }
-
-  .mk-explain-wrap textarea,
   .mk-rule2-box textarea {
     width: 100%;
     background: var(--bg-canvas);
@@ -1152,13 +1179,14 @@ ${items}`;
 
   .mk-runner-footer,
   .mk-result-footer {
+    flex-shrink: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-top: 0.85rem;
-    border-top: 1px dashed var(--border-strong);
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .mk-nav-btns,
@@ -1449,8 +1477,17 @@ ${items}`;
       padding: 1rem;
     }
 
+    .mk-runner-fullscreen:not([hidden]) {
+      padding: 0.75rem;
+      overflow-y: auto;
+    }
+
+    .mk-runner-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(170px, 38dvh) minmax(260px, 1fr);
+    }
+
     .mk-config-grid,
-    .mk-runner-grid,
     .mk-concepts-grid {
       grid-template-columns: 1fr;
     }
