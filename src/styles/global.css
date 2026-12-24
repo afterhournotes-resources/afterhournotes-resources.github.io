@@ -1,25 +1,28 @@
 :root {
-  --bg-canvas: #09090b;
-  --bg-surface: #111115;
-  --bg-elevated: #18181e;
-  --bg-card-hover: #1e1e26;
-  --bg-paper: #efeff2;
-  --paper-ink: #0c0c0f;
-  --paper-muted: #4e4e5a;
+  /* Minimalist Editorial Cream Paper & Yellow Marker Highlighter Palette */
+  --bg-canvas: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ece8df;
+  --bg-card-hover: #fbfaf7;
+  --bg-paper: #ffffff;
+  --paper-ink: #141413;
+  --paper-muted: #66635b;
 
-  --border-subtle: #24242e;
-  --border-strong: #363644;
+  --border-subtle: #e2ded3;
+  --border-strong: #c8c3b6;
 
-  --text-primary: #f5f5f7;
-  --text-secondary: #a8a8b8;
-  --text-muted: #727282;
+  --text-primary: #141413;
+  --text-secondary: #4a4740;
+  --text-muted: #78746a;
 
-  --accent-lime: #c8f900;
-  --accent-lime-dim: rgba(200, 249, 0, 0.13);
-  --accent-red: #e5252a;
-  --accent-red-dim: rgba(229, 37, 42, 0.14);
+  /* Yellow Highlighter Marker Accent (kept in --accent-lime slot for full compatibility) */
+  --accent-lime: #fce862;
+  --accent-lime-dim: rgba(252, 232, 98, 0.34);
+  --accent-red: #9f1d1d;
+  --accent-red-dim: #fef2f2;
 
-  --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-sm: 10px;
@@ -47,9 +50,9 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 24px 24px;
-  line-height: 1.6;
+  background-image: radial-gradient(rgba(20, 20, 18, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  line-height: 1.65;
   overflow-x: clip;
 }
 
@@ -71,14 +74,31 @@ svg {
   padding: 0 1.25rem;
 }
 
-/* Header matching top-left Reel watermark */
+/* Marker Highlighter Sweep Utility */
+.hl,
+mark {
+  background: linear-gradient(
+    102deg,
+    rgba(252, 232, 98, 0) 0%,
+    rgba(252, 232, 98, 0.92) 2%,
+    rgba(252, 232, 98, 0.85) 97%,
+    rgba(252, 232, 98, 0) 100%
+  );
+  color: #141413;
+  padding: 0.04em 0.28em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Header matching minimalist @after_hour.notes editorial frame */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  background: rgba(9, 9, 11, 0.88);
+  background: rgba(245, 243, 238, 0.9);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -97,6 +117,7 @@ svg {
   font-weight: 700;
   letter-spacing: -0.02em;
   font-size: 0.98rem;
+  color: var(--text-primary);
 }
 
 .brand-avatar {
@@ -104,8 +125,8 @@ svg {
   height: 34px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1.5px solid var(--border-strong);
-  background: #09090b;
+  border: 1.5px solid #141413;
+  background: #141413;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -121,17 +142,18 @@ svg {
 
 .brand-tag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
-  padding: 0.14rem 0.48rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  padding: 0.14rem 0.5rem;
   border-radius: 999px;
 }
 
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.55rem;
 }
 
 .mobile-quickbar {
@@ -139,10 +161,11 @@ svg {
 }
 
 .nav-link {
-  font-size: 0.88rem;
+  font-size: 0.87rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  padding: 0.4rem 0.7rem;
-  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.72rem;
+  border-radius: 999px;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
@@ -156,26 +179,27 @@ svg {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.45rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.44rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  border: 1.5px solid #141413;
+  background: #141413;
+  color: #ffffff;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 .nav-cta:hover {
-  border-color: var(--accent-lime);
+  background: var(--accent-lime);
+  color: #141413;
   transform: translateY(-1px);
 }
 
-/* Reel Storyboard Eyebrow & Pill Language */
+/* Editorial Eyebrow & Pill Language */
 .eyebrow-label {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -187,13 +211,13 @@ svg {
   align-items: center;
   gap: 0.42rem;
   max-width: 100%;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.3;
-  padding: 0.32rem 0.75rem;
+  padding: 0.3rem 0.74rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
@@ -202,23 +226,22 @@ svg {
 
 .pill-lime {
   background: var(--accent-lime);
-  border-color: var(--accent-lime);
-  color: #09090b;
-  box-shadow: 0 6px 18px rgba(200, 249, 0, 0.18);
+  border-color: #141413;
+  color: #141413;
+  box-shadow: 0 3px 10px rgba(20, 20, 18, 0.07);
 }
 
 .pill-red {
   background: var(--accent-red);
   border-color: var(--accent-red);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(229, 37, 42, 0.22);
+  box-shadow: 0 4px 12px rgba(159, 29, 29, 0.18);
 }
 
 .pill-dark {
-  background: #141418;
-  border-color: #2d2d38;
+  background: #141413;
+  border-color: #141413;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .pill-icon {
@@ -229,13 +252,13 @@ svg {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 900;
   line-height: 1;
 }
 
 .pill-lime .pill-icon {
-  background: #09090b;
+  background: #141413;
   color: var(--accent-lime);
 }
 
@@ -252,65 +275,71 @@ svg {
   gap: 0.5rem;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.94rem;
-  padding: 0.75rem 1.25rem;
+  font-size: 0.93rem;
+  padding: 0.74rem 1.28rem;
   border-radius: 999px;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .btn-primary {
   background: var(--accent-lime);
-  color: #09090b;
+  border-color: #141413;
+  color: #141413;
+  box-shadow: 0 4px 0 #141413;
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(200, 249, 0, 0.24);
+  transform: translate(-1px, -2px);
+  box-shadow: 2px 6px 0 #141413;
 }
 
 .btn-secondary {
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
 .btn-secondary:hover {
-  border-color: var(--text-secondary);
+  border-color: #141413;
   transform: translateY(-1px);
 }
 
-/* Crisp Light-Paper Card (matches alternating #EFEFF2 Reel frames) */
+/* Minimal Editorial Sheet Card */
 .paper-card {
-  background: var(--bg-paper);
-  color: var(--paper-ink);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   border-radius: var(--radius-lg);
-  border: 1px solid #d7d7de;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+  border: 1.5px solid #141413;
+  box-shadow: 0 18px 42px rgba(20, 20, 18, 0.08);
 }
 
 /* Prose / Markdown Article Styling */
 .prose {
   color: var(--text-secondary);
   font-size: 1.03rem;
-  line-height: 1.75;
+  line-height: 1.76;
 }
 
 .prose h2 {
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: 1.55rem;
-  letter-spacing: -0.02em;
-  margin-top: 2.6rem;
-  margin-bottom: 0.9rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  margin-top: 2.7rem;
+  margin-bottom: 0.95rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px dashed var(--border-strong);
 }
 
 .prose h3 {
   color: var(--text-primary);
-  font-size: 1.2rem;
-  margin-top: 1.8rem;
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-top: 1.85rem;
   margin-bottom: 0.6rem;
 }
 
@@ -320,6 +349,20 @@ svg {
 
 .prose strong {
   color: var(--text-primary);
+  font-weight: 700;
+}
+
+.prose a {
+  color: #141413;
+  text-decoration: underline;
+  text-decoration-color: #d6be29;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+}
+
+.prose a:hover {
+  background: var(--accent-lime-dim);
 }
 
 .prose ul,
@@ -336,7 +379,8 @@ svg {
   margin: 1.5rem 0;
   padding: 1rem 1.2rem;
   background: var(--bg-surface);
-  border-left: 4px solid var(--accent-lime);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #141413;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--text-primary);
 }
@@ -347,28 +391,30 @@ svg {
 
 .prose code {
   font-family: var(--font-mono);
-  font-size: 0.87em;
+  font-size: 0.86em;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  padding: 0.15rem 0.38rem;
+  border: 1px solid var(--border-strong);
+  padding: 0.14rem 0.38rem;
   border-radius: 5px;
-  color: var(--accent-lime);
+  color: #141413;
+  font-weight: 600;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
-/* macOS Editor Window Code Blocks (matches Reel NOTES frames) */
+/* Dark Minimalist Code Editor Window (matches dark code card floating on cream paper in Reel) */
 .prose pre {
   position: relative;
   margin: 1.45rem 0;
   padding: 2.45rem 1.25rem 1.15rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: #121318 !important;
+  border: 1.5px solid #141413;
+  background: #161614 !important;
+  color: #f3f2ed;
   overflow-x: auto;
   font-size: 0.88rem;
   line-height: 1.62;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 32px rgba(20, 20, 18, 0.14);
 }
 
 .prose pre::before {
@@ -388,6 +434,7 @@ svg {
   border: none;
   padding: 0;
   color: inherit;
+  font-weight: 400;
 }
 
 .prose table {
@@ -402,17 +449,18 @@ svg {
 .prose th,
 .prose td {
   text-align: left;
-  padding: 0.75rem 0.9rem;
+  padding: 0.78rem 0.92rem;
   border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
 }
 
 .prose th {
   background: var(--bg-elevated);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .prose hr {
@@ -421,17 +469,18 @@ svg {
   margin: 2.2rem 0;
 }
 
-/* Retention Callouts & Light-Paper Interview Pattern Interrupts */
+/* Highlighter Callouts & Editorial Interview Cards */
 .prose .badge-row {
   margin: 1rem 0 0.45rem;
 }
 
 .prose .callout {
   border-radius: var(--radius-md);
-  padding: 1.05rem 1.25rem;
+  padding: 1.08rem 1.25rem;
   margin: 1.25rem 0;
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 .prose .callout p:last-child,
@@ -442,59 +491,67 @@ svg {
 .prose .callout-tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.48rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
 }
 
 .prose .callout-lead {
-  background: linear-gradient(135deg, #131319, #0e0e12);
-  border-left: 4px solid var(--accent-lime);
-  color: var(--text-primary);
+  background: #fffef9;
+  border: 1.5px solid #141413;
+  border-left: 5px solid #141413;
   font-size: 1.05rem;
+  box-shadow: 0 8px 24px rgba(20, 20, 18, 0.05);
+}
+
+.prose .callout-lead strong:first-child {
+  background: linear-gradient(transparent 48%, rgba(252, 232, 98, 0.92) 48%);
+  padding: 0 0.2rem;
 }
 
 .prose .callout-one-liner {
-  background: #131318;
+  background: #ffffff;
   border-color: var(--border-strong);
-  color: var(--text-primary);
 }
 
 .prose .callout-one-liner .callout-tag {
-  color: var(--accent-lime);
+  background: var(--accent-lime);
+  color: #141413;
 }
 
 .prose .callout-break {
   background: var(--accent-red-dim);
-  border-color: rgba(229, 37, 42, 0.4);
-  color: var(--text-primary);
+  border-color: #f3c4c4;
 }
 
 .prose .callout-break .callout-tag {
-  color: #ff6b6f;
+  background: #9f1d1d;
+  color: #ffffff;
 }
 
 .prose .callout-rule {
-  background: var(--accent-lime-dim);
-  border-color: rgba(200, 249, 0, 0.38);
-  color: var(--text-primary);
+  background: rgba(252, 232, 98, 0.24);
+  border-color: #141413;
 }
 
 .prose .callout-rule .callout-tag {
+  background: #141413;
   color: var(--accent-lime);
 }
 
-/* Light-Paper (#EFEFF2) Pattern-Interrupt Interview Card */
+/* Crisp Editorial Interview / Routine Card */
 .prose .interview-card {
-  background: var(--bg-paper);
-  color: var(--paper-ink);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   border-radius: var(--radius-lg);
   padding: 1.35rem 1.4rem;
   margin: 2rem 0 1rem;
-  border: 1px solid #d5d5de;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  border: 1.5px solid #141413;
+  box-shadow: 0 14px 34px rgba(20, 20, 18, 0.07);
 }
 
 .prose .interview-top {
@@ -505,7 +562,7 @@ svg {
   font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.45;
-  color: #09090b;
+  color: #141413;
   margin: 0 0 1rem;
 }
 
@@ -515,8 +572,8 @@ svg {
 }
 
 .prose .ans-weak {
-  background: rgba(229, 37, 42, 0.09);
-  border: 1px solid rgba(229, 37, 42, 0.28);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
   border-radius: var(--radius-sm);
   padding: 0.8rem 1rem;
 }
@@ -524,14 +581,14 @@ svg {
 .prose .ans-weak p,
 .prose .ans-reveal p {
   margin: 0.4rem 0 0;
-  color: #1f1f26;
+  color: #292723;
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 .prose .ans-reveal {
-  background: #ffffff;
-  border: 1.5px solid #09090b;
+  background: #fbfaf7;
+  border: 1.5px solid #141413;
   border-radius: var(--radius-sm);
   padding: 0.8rem 1rem;
 }
@@ -552,7 +609,7 @@ svg {
 .prose .toggle-hint {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--paper-muted);
+  color: var(--text-muted);
 }
 
 .prose .ans-label {
@@ -573,7 +630,8 @@ svg {
 
 .prose .ans-label.win {
   background: var(--accent-lime);
-  color: #09090b;
+  border: 1px solid #141413;
+  color: #141413;
 }
 
 .prose .cheat-list {
@@ -585,45 +643,47 @@ svg {
 }
 
 .prose .cheat-list li {
-  background: #ffffff;
-  border: 1px solid #d5d5de;
+  background: #faf9f5;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.62rem 0.85rem;
+  padding: 0.65rem 0.88rem;
   margin: 0;
   font-size: 0.94rem;
   font-weight: 600;
-  line-height: 1.45;
-  color: #09090b;
+  line-height: 1.48;
+  color: #141413;
 }
 
 .prose .cheat-list strong {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   background: var(--accent-lime);
-  color: #09090b;
+  border: 1px solid #141413;
+  color: #141413;
   padding: 0.1rem 0.36rem;
   border-radius: 4px;
   margin-right: 0.45rem;
 }
 
 .prose .cheat-list code {
-  background: #efeff2;
-  border-color: #d5d5de;
-  color: #09090b;
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: #141413;
 }
 
-/* Native Mentor Tool Picks (Non-Ad Contextual Recommendations) */
+/* Native Mentor Tool Picks (Minimalist Highlighted Strip) */
 .prose .desk-pick {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 1.35rem 0;
-  padding: 0.95rem 1.15rem;
-  background: #101016;
-  border: 1px dashed var(--border-strong);
-  border-left: 3px solid var(--accent-lime);
+  margin: 1.4rem 0;
+  padding: 1rem 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid #141413;
   border-radius: var(--radius-md);
+  box-shadow: 0 8px 22px rgba(20, 20, 18, 0.04);
 }
 
 .prose .desk-pick-left {
@@ -652,12 +712,15 @@ svg {
 .prose .desk-pick-kicker {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-lime);
-  margin-bottom: 0.25rem;
+  background: var(--accent-lime);
+  color: #141413;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  margin-bottom: 0.35rem;
 }
 
 .prose .desk-pick p {
@@ -674,20 +737,21 @@ svg {
 .prose .desk-pick-link {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 0.48rem 0.9rem;
+  padding: 0.48rem 0.92rem;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
+  border: 1.5px solid #141413;
+  background: #141413;
+  color: #ffffff;
+  text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .prose .desk-pick-link:hover {
-  border-color: var(--accent-lime);
-  color: var(--accent-lime);
+  background: var(--accent-lime);
+  color: #141413;
   transform: translateY(-1px);
 }
 
@@ -695,7 +759,7 @@ svg {
   margin: 2.2rem 0 1.25rem;
   padding: 1.25rem;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-lg);
 }
 
@@ -704,13 +768,15 @@ svg {
 }
 
 .prose .study-kit-head h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
   margin: 0.3rem 0 0.25rem;
-  font-size: 1.15rem;
+  font-size: 1.45rem;
 }
 
 .prose .study-kit-head p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
@@ -726,10 +792,11 @@ svg {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1rem;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
+  background: #fbfaf7;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .prose .kit-card-top {
@@ -750,8 +817,10 @@ svg {
 }
 
 .prose .kit-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
+  border-color: #141413;
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 20, 18, 0.06);
 }
 
 .prose .kit-card h4 {
@@ -769,10 +838,16 @@ svg {
 }
 
 .prose .kit-cta {
+  display: inline-block;
+  align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--accent-lime);
+  background: var(--accent-lime);
+  color: #141413;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #141413;
 }
 
 .prose .kit-note {
@@ -785,10 +860,10 @@ svg {
 .prose .book-spotlight {
   margin: 2rem 0 1.4rem;
   padding: 1.35rem;
-  background: linear-gradient(135deg, #13131b, #0c0c10);
-  border: 1.5px solid rgba(200, 249, 0, 0.45);
+  background: var(--bg-surface);
+  border: 1.5px solid #141413;
   border-radius: var(--radius-lg);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 38px rgba(20, 20, 18, 0.08);
 }
 
 .prose .book-spotlight-inner {
@@ -806,7 +881,7 @@ svg {
   object-fit: contain;
   flex-shrink: 0;
   border: 1px solid var(--border-strong);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 20px rgba(20, 20, 18, 0.08);
 }
 
 .prose .book-spotlight-body {
@@ -815,9 +890,11 @@ svg {
 }
 
 .prose .book-spotlight-body h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
   margin: 0.55rem 0 0.45rem;
-  font-size: 1.22rem;
-  line-height: 1.3;
+  font-size: 1.45rem;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
@@ -834,18 +911,21 @@ svg {
   justify-content: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
-  padding: 0.68rem 1.15rem;
+  padding: 0.65rem 1.15rem;
   border-radius: 999px;
+  border: 1.5px solid #141413;
   background: var(--accent-lime);
-  color: #09090b;
+  color: #141413;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #141413;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .prose .book-spotlight-cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(200, 249, 0, 0.28);
+  transform: translate(-1px, -2px);
+  box-shadow: 2px 5px 0 #141413;
 }
 
 .copy-btn {
@@ -854,18 +934,19 @@ svg {
   right: 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  padding: 0.28rem 0.62rem;
+  padding: 0.28rem 0.66rem;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
+  border: 1px solid #3c3b36;
+  background: #272724;
+  color: #e9e7df;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
 .copy-btn:hover {
   border-color: var(--accent-lime);
-  color: var(--accent-lime);
+  background: var(--accent-lime);
+  color: #141413;
 }
 
 /* Footer */
@@ -909,7 +990,7 @@ svg {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.3rem 0.7rem;
+    padding: 0.3rem 0.72rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
     background: var(--bg-surface);
@@ -918,9 +999,9 @@ svg {
   }
 
   .mq-pill-lime {
-    background: var(--accent-lime-dim);
-    border-color: rgba(200, 249, 0, 0.45);
-    color: var(--accent-lime);
+    background: var(--accent-lime);
+    border-color: #141413;
+    color: #141413;
   }
 }
 
@@ -934,7 +1015,7 @@ svg {
   }
 
   .prose h2 {
-    font-size: 1.35rem;
+    font-size: 1.48rem;
     margin-top: 2.1rem;
   }
 
@@ -990,8 +1071,9 @@ svg {
   margin: 1.5rem 0;
   padding: 1.2rem;
   background: var(--bg-surface);
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid #141413;
   border-radius: var(--radius-lg);
+  box-shadow: 0 10px 26px rgba(20, 20, 18, 0.05);
 }
 
 .prose .calc-grid {
@@ -1028,7 +1110,7 @@ svg {
 
 .prose .calc-field input:focus {
   outline: none;
-  border-color: var(--accent-lime);
+  border-color: #141413;
 }
 
 .prose .calc-output {
@@ -1047,8 +1129,8 @@ svg {
 }
 
 .prose .calc-stat.highlight {
-  background: var(--accent-lime-dim);
-  border-color: rgba(200, 249, 0, 0.45);
+  background: var(--accent-lime);
+  border: 1.5px solid #141413;
 }
 
 .prose .calc-label {
@@ -1059,16 +1141,16 @@ svg {
   text-transform: uppercase;
 }
 
+.prose .calc-stat.highlight .calc-label {
+  color: #141413;
+}
+
 .prose .calc-stat strong {
   display: block;
   margin-top: 0.2rem;
   font-family: var(--font-mono);
   font-size: 1.15rem;
   color: var(--text-primary);
-}
-
-.prose .calc-stat.highlight strong {
-  color: var(--accent-lime);
 }
 
 .prose .calc-verdict {
@@ -1083,7 +1165,7 @@ svg {
   padding: 0.65rem 0.9rem;
   border-radius: var(--radius-sm);
   background: var(--accent-lime-dim);
-  border: 1px dashed rgba(200, 249, 0, 0.45);
+  border: 1px dashed #141413;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1101,7 +1183,7 @@ svg {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--accent-lime);
+  color: #141413;
   text-decoration: underline;
 }
 

@@ -38,12 +38,12 @@ const trackApiUrl = (
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#f5f3ee" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -59,7 +59,7 @@ const trackApiUrl = (
         </a>
 
         <nav class="header-nav" aria-label="Primary">
-          <a href="/guides/weekly-3-metric-rejection-audit" class="nav-link">Latest Reel</a>
+          <a href="/guides/18-interview-patterns-2-questions" class="nav-link">Latest Reel</a>
           <a href="/#guides" class="nav-link">All Resources</a>
           <a href="/guides/backbencher-exam-prompt-playbook" class="nav-link">Exam Prompts</a>
           <a href="/guides/india-hiring-hackathon-calendar" class="nav-link">Hackathons</a>
@@ -75,7 +75,7 @@ const trackApiUrl = (
       </div>
 
       <nav class="mobile-quickbar" aria-label="Mobile quick links">
-        <a href="/guides/weekly-3-metric-rejection-audit" class="mq-pill mq-pill-lime">New: Rejection Audit</a>
+        <a href="/guides/18-interview-patterns-2-questions" class="mq-pill mq-pill-lime">New: 18 Patterns</a>
         <a href="/#guides" class="mq-pill">All Resources</a>
         <a href="/guides/backbencher-exam-prompt-playbook" class="mq-pill">Exam Prompts</a>
         <a href="/guides/india-hiring-hackathon-calendar" class="mq-pill">Hackathons</a>
@@ -230,6 +230,7 @@ const trackApiUrl = (
           cta = '3-Level Study Lamp →';
           prod = 'study-lamp-postcopy';
         } else if (
+          path.includes('18-interview-patterns') ||
           path.includes('weekly-3-metric-rejection-audit') ||
           path.includes('dsa-pattern-revision') ||
           path.includes('post-contest-upsolving') ||
@@ -315,11 +316,11 @@ const trackApiUrl = (
     bottom: 1rem;
     z-index: 60;
     width: min(410px, calc(100vw - 2rem));
-    background: #121218;
-    border: 1.5px solid rgba(200, 249, 0, 0.55);
+    background: #141413;
+    border: 1.5px solid #141413;
     border-radius: 14px;
     padding: 0.9rem 1rem;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+    box-shadow: 0 18px 46px rgba(20, 20, 18, 0.25);
     display: grid;
     gap: 0.65rem;
     animation: toastUp 0.22s ease-out;
@@ -354,7 +355,7 @@ const trackApiUrl = (
     margin: 0;
     font-size: 0.85rem;
     line-height: 1.45;
-    color: var(--text-primary);
+    color: #f5f3ee;
   }
 
   .copy-toast-actions {
@@ -378,9 +379,9 @@ const trackApiUrl = (
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
-    color: var(--text-muted);
+    border: 1px solid #3d3b35;
+    background: #252420;
+    color: #d7d4cb;
     cursor: pointer;
     font-size: 0.8rem;
   }

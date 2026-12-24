@@ -116,9 +116,9 @@
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(6, 6, 8, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(20, 20, 18, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -133,11 +133,11 @@
   .focus-modal-card {
     position: relative;
     width: min(780px, 100%);
-    background: linear-gradient(145deg, #121218, #09090b);
-    border: 1.5px solid rgba(200, 249, 0, 0.55);
+    background: #faf8f4;
+    border: 2px solid #141413;
     border-radius: 22px;
     padding: 1.6rem;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(200, 249, 0, 0.08);
+    box-shadow: 0 28px 80px rgba(20, 20, 18, 0.35);
     animation: modalPop 0.25s ease-out;
   }
 
@@ -171,8 +171,9 @@
   }
 
   .focus-modal-close:hover {
-    border-color: var(--accent-lime);
-    color: var(--accent-lime);
+    border-color: #141413;
+    background: var(--accent-lime);
+    color: #141413;
   }
 
   .focus-modal-top {
@@ -200,25 +201,30 @@
     background: #ffffff;
     padding: 10px;
     object-fit: contain;
-    border: 2px solid var(--accent-lime);
-    box-shadow: 0 0 28px rgba(200, 249, 0, 0.2);
+    border: 1.5px solid #141413;
+    box-shadow: 0 12px 26px rgba(20, 20, 18, 0.1);
   }
 
   .luminous-tag {
     font-family: var(--font-mono);
     font-size: 0.68rem;
     font-weight: 700;
-    color: var(--accent-lime);
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     text-align: center;
   }
 
   .focus-modal-copy h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
     margin: 0 0 0.55rem;
-    font-size: clamp(1.35rem, 2.7vw, 1.8rem);
-    line-height: 1.22;
-    color: var(--accent-lime);
+    font-size: clamp(1.5rem, 2.9vw, 1.95rem);
+    line-height: 1.18;
+    color: #141413;
   }
 
   .focus-modal-lead {
@@ -240,7 +246,7 @@
     font-size: 0.86rem;
     line-height: 1.45;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.03);
+    background: #ffffff;
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     padding: 0.5rem 0.72rem;

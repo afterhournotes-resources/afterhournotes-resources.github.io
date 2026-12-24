@@ -32,7 +32,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 
         <h1>
           <span class="hero-kicker">@AFTER_HOUR.NOTES — KAAM KI BAAT:</span>
-          Real CS &amp; Systems notes for students who actually build.
+          Real CS &amp; Systems notes for students who <span class="hl">actually build.</span>
         </h1>
 
         <p class="hero-sub">
@@ -42,7 +42,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <div class="hero-actions">
           {latestGuide && (
             <a href={`/guides/${latestGuide.id}`} class="btn btn-primary">
-              Latest Reel: Weekly 3-Metric OA Audit →
+              Latest Reel: All 18 Patterns × 2 Questions →
             </a>
           )}
           <a href="#guides" class="btn btn-secondary">
@@ -103,7 +103,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 
         {latestGuide && (
           <a href={`/guides/${latestGuide.id}`} class="paper-cta">
-            Open Latest Reel: Weekly 3-Metric OA Audit →
+            Open Latest Reel: All 18 Patterns × 2 Questions →
           </a>
         )}
       </aside>
@@ -283,18 +283,26 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
   }
 
   h1 {
-    font-size: clamp(1.95rem, 4vw, 3rem);
-    line-height: 1.09;
-    letter-spacing: -0.03em;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+    line-height: 1.07;
+    letter-spacing: -0.02em;
     margin: 0 0 1rem;
   }
 
   .hero-kicker {
-    display: block;
-    color: var(--accent-lime);
-    font-size: 0.56em;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.35rem;
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: #141413;
+    background: var(--accent-lime);
+    padding: 0.16rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid #141413;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.65rem;
   }
 
   .hero-sub {
@@ -337,7 +345,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    border: 1.5px dashed rgba(255, 255, 255, 0.28);
+    border: 1.5px dashed rgba(20, 20, 18, 0.32);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -461,10 +469,11 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     font-family: var(--font-mono);
     font-size: 0.8rem;
     font-weight: 700;
-    padding: 0.72rem 1rem;
+    padding: 0.76rem 1rem;
     border-radius: 999px;
-    background: #09090b;
+    background: #141413;
     color: var(--accent-lime);
+    border: 1.5px solid #141413;
     transition: transform 0.15s ease;
   }
 
@@ -487,9 +496,11 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
   }
 
   .section-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
     margin: 0.4rem 0 0;
-    font-size: 1.7rem;
-    letter-spacing: -0.02em;
+    font-size: 2rem;
+    letter-spacing: -0.015em;
   }
 
   .search-wrap {
@@ -546,8 +557,8 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 
   .filter-btn.active {
     background: var(--accent-lime);
-    border-color: var(--accent-lime);
-    color: #09090b;
+    border-color: #141413;
+    color: #141413;
     font-weight: 700;
   }
 
@@ -561,20 +572,22 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     display: flex;
     flex-direction: column;
     background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     padding: 1.35rem;
-    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   }
 
   .guide-card.is-latest {
-    border-color: rgba(200, 249, 0, 0.38);
+    border: 1.5px solid #141413;
+    box-shadow: 0 12px 28px rgba(20, 20, 18, 0.06);
   }
 
   .guide-card:hover {
     transform: translateY(-2px);
-    border-color: var(--border-strong);
+    border-color: #141413;
     background: var(--bg-card-hover);
+    box-shadow: 0 12px 28px rgba(20, 20, 18, 0.07);
   }
 
   .card-top {
@@ -647,7 +660,10 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
   }
 
   .read-arrow {
-    color: var(--accent-lime);
+    color: #141413;
+    background: var(--accent-lime);
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
     font-weight: 700;
   }
 
@@ -680,9 +696,9 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     font-family: var(--font-mono);
     font-size: 0.74rem;
     font-weight: 800;
-    background: var(--accent-lime-dim);
-    color: var(--accent-lime);
-    border: 1px solid rgba(200, 249, 0, 0.35);
+    background: var(--accent-lime);
+    color: #141413;
+    border: 1px solid #141413;
     padding: 0.18rem 0.45rem;
     border-radius: 6px;
     flex-shrink: 0;

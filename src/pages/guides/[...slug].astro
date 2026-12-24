@@ -9,6 +9,7 @@ import HackathonCalendar from '../../components/HackathonCalendar.astro';
 import HackathonPlannerModal from '../../components/HackathonPlannerModal.astro';
 import HackathonInterviewModal from '../../components/HackathonInterviewModal.astro';
 import WeeklyRejectionAuditCalculator from '../../components/WeeklyRejectionAuditCalculator.astro';
+import Patterns18Tracker from '../../components/Patterns18Tracker.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -75,6 +76,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === '18-interview-patterns-2-questions' && (
+              <a href="#patterns-18-sheet" class="jump-pill is-active">
+                18 Patterns (36 Qs)
+              </a>
+            )}
             {guide.id === 'weekly-3-metric-rejection-audit' && (
               <a href="#audit-calculator" class="jump-pill is-active">
                 Sunday 10-Min Audit Tool
@@ -93,6 +99,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === '18-interview-patterns-2-questions' && <Patterns18Tracker />}
         {guide.id === 'weekly-3-metric-rejection-audit' && <WeeklyRejectionAuditCalculator />}
         {guide.id === 'india-hiring-hackathon-calendar' && <HackathonCalendar />}
 
@@ -253,15 +260,15 @@ const hasPdf = guide.data.pdfPath
     left: 0;
     right: 0;
     height: 3px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(20, 20, 18, 0.08);
     z-index: 50;
   }
 
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: var(--accent-lime);
-    box-shadow: 0 0 10px rgba(200, 249, 0, 0.5);
+    background: #141413;
+    box-shadow: 0 1px 0 var(--accent-lime);
     transition: width 0.08s linear;
   }
 
@@ -291,7 +298,9 @@ const hasPdf = guide.data.pdfPath
   }
 
   .breadcrumb a:hover {
-    color: var(--accent-lime);
+    color: #141413;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-lime);
   }
 
   .article-header {
@@ -315,9 +324,11 @@ const hasPdf = guide.data.pdfPath
   }
 
   .article-header h1 {
-    font-size: clamp(1.85rem, 3.6vw, 2.6rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.05rem, 4vw, 2.85rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     margin: 0 0 0.85rem;
   }
 
@@ -369,8 +380,8 @@ const hasPdf = guide.data.pdfPath
   .jump-pill:hover,
   .jump-pill.is-active {
     background: var(--accent-lime);
-    border-color: var(--accent-lime);
-    color: #09090b;
+    border-color: #141413;
+    color: #141413;
   }
 
   /* Sidebar TOC */
@@ -403,9 +414,12 @@ const hasPdf = guide.data.pdfPath
 
   .toc-pct {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    color: var(--accent-lime);
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
   }
 
   .toc-box ul {
@@ -428,8 +442,10 @@ const hasPdf = guide.data.pdfPath
 
   .toc-link:hover,
   .toc-link.is-active {
-    color: var(--accent-lime);
-    border-left-color: var(--accent-lime);
+    color: #141413;
+    font-weight: 700;
+    border-left-color: #141413;
+    background: linear-gradient(90deg, rgba(252, 232, 98, 0.35), transparent);
   }
 
   .toc-comments-link {
@@ -443,7 +459,7 @@ const hasPdf = guide.data.pdfPath
   }
 
   .toc-comments-link:hover {
-    color: var(--accent-lime);
+    color: #141413;
   }
 
   .article-endcap {

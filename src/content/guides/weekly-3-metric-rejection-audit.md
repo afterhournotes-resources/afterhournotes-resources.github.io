@@ -5,10 +5,10 @@ pillar: "audit"
 pillarLabel: "Rejection Audit"
 status: "live"
 readingTime: "8 min read"
-reelHook: "Latest Reel — Bio Guide"
+reelHook: "Rejection Audit"
 tags: ["oa-rejection", "placement-audit", "metrics", "resume-ats", "edge-cases", "burnout-fix"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-24"
 ---
 

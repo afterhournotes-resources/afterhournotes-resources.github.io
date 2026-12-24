@@ -137,9 +137,9 @@
     position: fixed;
     inset: 0;
     z-index: 101;
-    background: rgba(6, 6, 8, 0.93);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(20, 20, 18, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -154,11 +154,11 @@
   .ctci-modal-card {
     position: relative;
     width: min(780px, 100%);
-    background: linear-gradient(145deg, #141218, #09090b);
-    border: 1.5px solid rgba(229, 37, 42, 0.6);
+    background: #faf8f4;
+    border: 2px solid #9f1d1d;
     border-radius: 22px;
     padding: 1.65rem;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82), 0 0 42px rgba(229, 37, 42, 0.12);
+    box-shadow: 0 28px 80px rgba(20, 20, 18, 0.35);
     animation: ctciPop 0.25s ease-out;
   }
 
@@ -192,8 +192,9 @@
   }
 
   .ctci-modal-close:hover {
-    border-color: var(--accent-lime);
-    color: var(--accent-lime);
+    border-color: #141413;
+    background: var(--accent-lime);
+    color: #141413;
   }
 
   .ctci-modal-top {
@@ -221,24 +222,29 @@
     background: #ffffff;
     padding: 8px;
     object-fit: contain;
-    border: 2px solid var(--accent-lime);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    border: 1.5px solid #141413;
+    box-shadow: 0 12px 28px rgba(20, 20, 18, 0.12);
   }
 
   .ctci-tag {
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 700;
-    color: var(--accent-lime);
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     text-align: center;
   }
 
   .ctci-modal-copy h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
     margin: 0 0 0.65rem;
-    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-    line-height: 1.28;
+    font-size: clamp(1.42rem, 2.8vw, 1.85rem);
+    line-height: 1.18;
     color: var(--text-primary);
   }
 

@@ -8,7 +8,7 @@ readingTime: "7 min read"
 reelHook: "Hackathon Calendar"
 tags: ["hackathons", "cgpa", "coding-contests", "ppo", "off-campus", "placement-prep"]
 featured: true
-order: 6
+order: 7
 updatedAt: "2026-12-18"
 ---
 

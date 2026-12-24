@@ -1,0 +1,705 @@
+---
+interface PatternItem {
+  id: number;
+  name: string;
+  category: 'arrays' | 'search-stack' | 'heaps-intervals' | 'trees-graphs' | 'dp-greedy-trie';
+  categoryLabel: string;
+  trigger: string;
+  q1: { id: string; title: string; role: string; tag: string };
+  q2: { id: string; title: string; role: string; tag: string };
+}
+
+const patterns: PatternItem[] = [
+  {
+    id: 1,
+    name: 'Sliding Window (Fixed & Variable)',
+    category: 'arrays',
+    categoryLabel: 'Arrays & Strings',
+    trigger: 'Contiguous subarray / substring + longest, shortest, or window sum/count',
+    q1: { id: 'p1-q1', title: 'Longest Substring Without Repeating Characters', role: 'Q1 · Mechanics (Variable shrink)', tag: 'LC 3' },
+    q2: { id: 'p1-q2', title: 'Minimum Window Substring', role: 'Q2 · Twist (Frequency map match)', tag: 'LC 76' },
+  },
+  {
+    id: 2,
+    name: 'Two Pointers (Opposite Ends & Partition)',
+    category: 'arrays',
+    categoryLabel: 'Arrays & Strings',
+    trigger: 'Sorted array, pair/triplet target, or removing duplicates in O(1) space',
+    q1: { id: 'p2-q1', title: 'Container With Most Water', role: 'Q1 · Mechanics (Greedy pointer move)', tag: 'LC 11' },
+    q2: { id: 'p2-q2', title: '3Sum', role: 'Q2 · Twist (Sort + duplicate skip)', tag: 'LC 15' },
+  },
+  {
+    id: 3,
+    name: 'Fast & Slow Pointers',
+    category: 'arrays',
+    categoryLabel: 'Linked Lists / Arrays',
+    trigger: 'Cycle detection, finding middle node, or duplicate in read-only array',
+    q1: { id: 'p3-q1', title: 'Linked List Cycle II', role: 'Q1 · Mechanics (Cycle entry math)', tag: 'LC 142' },
+    q2: { id: 'p3-q2', title: 'Find the Duplicate Number', role: 'Q2 · Twist (Implicit array graph)', tag: 'LC 287' },
+  },
+  {
+    id: 4,
+    name: 'Prefix Sum + HashMap',
+    category: 'arrays',
+    categoryLabel: 'Arrays & Subarrays',
+    trigger: 'Subarray sum equals K, negative numbers present (breaks Sliding Window)',
+    q1: { id: 'p4-q1', title: 'Subarray Sum Equals K', role: 'Q1 · Mechanics (Prefix count lookup)', tag: 'LC 560' },
+    q2: { id: 'p4-q2', title: 'Contiguous Array', role: 'Q2 · Twist (Transform 0 → -1)', tag: 'LC 525' },
+  },
+  {
+    id: 5,
+    name: 'Monotonic Stack',
+    category: 'search-stack',
+    categoryLabel: 'Stack & Search',
+    trigger: 'Next greater/smaller element, warmer days, or histogram rectangle bounds',
+    q1: { id: 'p5-q1', title: 'Daily Temperatures', role: 'Q1 · Mechanics (Decreasing stack)', tag: 'LC 739' },
+    q2: { id: 'p5-q2', title: 'Largest Rectangle in Histogram', role: 'Q2 · Twist (Left + right span width)', tag: 'LC 84' },
+  },
+  {
+    id: 6,
+    name: 'Modified Binary Search (Sorted / Rotated)',
+    category: 'search-stack',
+    categoryLabel: 'Stack & Search',
+    trigger: 'O(log N) lookup in sorted, rotated, or matrix structure',
+    q1: { id: 'p6-q1', title: 'Search in Rotated Sorted Array', role: 'Q1 · Mechanics (Spot sorted half)', tag: 'LC 33' },
+    q2: { id: 'p6-q2', title: 'Find Peak Element', role: 'Q2 · Twist (Slope direction check)', tag: 'LC 162' },
+  },
+  {
+    id: 7,
+    name: 'Binary Search on Answer Space',
+    category: 'search-stack',
+    categoryLabel: 'Stack & Search',
+    trigger: 'Minimize maximum or maximize minimum + monotonic canDo(mid) feasibility',
+    q1: { id: 'p7-q1', title: 'Koko Eating Bananas', role: 'Q1 · Mechanics (Rate feasibility bound)', tag: 'LC 875' },
+    q2: { id: 'p7-q2', title: 'Capacity To Ship Packages Within D Days', role: 'Q2 · Twist (Partition allocation)', tag: 'LC 1011' },
+  },
+  {
+    id: 8,
+    name: 'Merge & Sweep Intervals',
+    category: 'heaps-intervals',
+    categoryLabel: 'Heaps & Intervals',
+    trigger: 'Overlapping ranges, meeting rooms, or start/end time sorting',
+    q1: { id: 'p8-q1', title: 'Merge Intervals', role: 'Q1 · Mechanics (Sort by start)', tag: 'LC 56' },
+    q2: { id: 'p8-q2', title: 'Non-overlapping Intervals', role: 'Q2 · Twist (Sort by end greedy)', tag: 'LC 435' },
+  },
+  {
+    id: 9,
+    name: 'Top-K Elements (Priority Queue / Heap)',
+    category: 'heaps-intervals',
+    categoryLabel: 'Heaps & Intervals',
+    trigger: 'Kth largest/smallest, K closest, or top K frequent in O(N log K)',
+    q1: { id: 'p9-q1', title: 'Kth Largest Element in an Array', role: 'Q1 · Mechanics (Min-heap size K)', tag: 'LC 215' },
+    q2: { id: 'p9-q2', title: 'Top K Frequent Elements', role: 'Q2 · Twist (Freq map + bucket/heap)', tag: 'LC 347' },
+  },
+  {
+    id: 10,
+    name: 'Two Heaps & K-Way Merge',
+    category: 'heaps-intervals',
+    categoryLabel: 'Heaps & Intervals',
+    trigger: 'Running median stream or merging K sorted arrays/lists',
+    q1: { id: 'p10-q1', title: 'Merge k Sorted Lists', role: 'Q1 · Mechanics (Min-heap frontier)', tag: 'LC 23' },
+    q2: { id: 'p10-q2', title: 'Find Median from Data Stream', role: 'Q2 · Twist (Max-heap + Min-heap)', tag: 'LC 295' },
+  },
+  {
+    id: 11,
+    name: 'In-Place Cyclic Index Marking',
+    category: 'arrays',
+    categoryLabel: 'Arrays & Strings',
+    trigger: 'Numbers in range [1..N] + find missing/duplicate in O(1) extra space',
+    q1: { id: 'p11-q1', title: 'Find All Duplicates in an Array', role: 'Q1 · Mechanics (Sign-flip index)', tag: 'LC 442' },
+    q2: { id: 'p11-q2', title: 'First Missing Positive', role: 'Q2 · Twist (Cyclic swap placement)', tag: 'LC 41' },
+  },
+  {
+    id: 12,
+    name: 'Tree BFS (Level-Order) & View',
+    category: 'trees-graphs',
+    categoryLabel: 'Trees & Graphs',
+    trigger: 'Level-by-level traversal, zigzag, minimum depth, or right-side view',
+    q1: { id: 'p12-q1', title: 'Binary Tree Level Order Traversal', role: 'Q1 · Mechanics (Queue size loop)', tag: 'LC 102' },
+    q2: { id: 'p12-q2', title: 'Binary Tree Right Side View', role: 'Q2 · Twist (Last node per level)', tag: 'LC 199' },
+  },
+  {
+    id: 13,
+    name: 'Tree DFS (Subtree Return & LCA)',
+    category: 'trees-graphs',
+    categoryLabel: 'Trees & Graphs',
+    trigger: 'Path properties, diameter, height balance, or lowest common ancestor',
+    q1: { id: 'p13-q1', title: 'Diameter of Binary Tree', role: 'Q1 · Mechanics (Return height, track max)', tag: 'LC 543' },
+    q2: { id: 'p13-q2', title: 'Lowest Common Ancestor of a Binary Tree', role: 'Q2 · Twist (Left + right bubble-up)', tag: 'LC 236' },
+  },
+  {
+    id: 14,
+    name: 'Grid / Multi-Source BFS',
+    category: 'trees-graphs',
+    categoryLabel: 'Trees & Graphs',
+    trigger: 'Shortest unweighted steps, matrix islands, or simultaneous spreading',
+    q1: { id: 'p14-q1', title: 'Number of Islands', role: 'Q1 · Mechanics (Flood-fill visited)', tag: 'LC 200' },
+    q2: { id: 'p14-q2', title: 'Rotting Oranges', role: 'Q2 · Twist (Multi-source initial queue)', tag: 'LC 994' },
+  },
+  {
+    id: 15,
+    name: 'Topological Sort & Graph Shortest Path',
+    category: 'trees-graphs',
+    categoryLabel: 'Trees & Graphs',
+    trigger: 'Prerequisites / dependency DAG ordering OR weighted shortest path',
+    q1: { id: 'p15-q1', title: 'Course Schedule II', role: 'Q1 · Mechanics (Kahn in-degree BFS)', tag: 'LC 210' },
+    q2: { id: 'p15-q2', title: 'Network Delay Time', role: 'Q2 · Twist (Dijkstra min-heap)', tag: 'LC 743' },
+  },
+  {
+    id: 16,
+    name: 'Backtracking (Subsets, Choose & Undo)',
+    category: 'dp-greedy-trie',
+    categoryLabel: 'DP, Greedy & Trie',
+    trigger: 'Small N (<= 20) + generate all valid combinations, paths, or permutations',
+    q1: { id: 'p16-q1', title: 'Combination Sum', role: 'Q1 · Mechanics (Pick / skip decision)', tag: 'LC 39' },
+    q2: { id: 'p16-q2', title: 'Word Search', role: 'Q2 · Twist (Grid DFS + mark/unmark)', tag: 'LC 79' },
+  },
+  {
+    id: 17,
+    name: 'Dynamic Programming (1D Decision & Knapsack)',
+    category: 'dp-greedy-trie',
+    categoryLabel: 'DP, Greedy & Trie',
+    trigger: 'Count ways, min/max cost, overlapping subproblems (try recursion → memo)',
+    q1: { id: 'p17-q1', title: 'House Robber', role: 'Q1 · Mechanics (Take vs skip state)', tag: 'LC 198' },
+    q2: { id: 'p17-q2', title: 'Coin Change', role: 'Q2 · Twist (Unbounded min-coins DP)', tag: 'LC 322' },
+  },
+  {
+    id: 18,
+    name: 'Greedy Scheduling & Prefix Trie',
+    category: 'dp-greedy-trie',
+    categoryLabel: 'DP, Greedy & Trie',
+    trigger: 'Local optimal step (reach/gas) OR prefix string autocomplete search',
+    q1: { id: 'p18-q1', title: 'Jump Game', role: 'Q1 · Mechanics (Max reachable index)', tag: 'LC 55' },
+    q2: { id: 'p18-q2', title: 'Implement Trie (Prefix Tree)', role: 'Q2 · Twist (26-child prefix dictionary)', tag: 'LC 208' },
+  },
+];
+---
+
+<section class="patterns-shell" id="patterns-18-sheet" aria-label="All 18 Interview Patterns Interactive Tracker">
+  <div class="patterns-top">
+    <div>
+      <span class="pill pill-lime">
+        <span class="pill-icon">✓</span>
+        18 PATTERNS × 2 QUESTIONS = 36 TOTAL
+      </span>
+      <h2>The Complete 18-Pattern × Exact 2-Question Checklist</h2>
+      <p class="patterns-sub">
+        Daily sirf <strong>1–2 new patterns</strong> pick karo aur har pattern ke neeche diye <strong>exact 2 questions</strong> solve karke tick karo—Q1 template lock karta hai, Q2 unseen twist prove karta hai. Progress automatically browser mein save hota hai.
+      </p>
+    </div>
+
+    <div class="patterns-progress-card">
+      <div class="prog-numbers">
+        <span class="prog-main"><strong id="p18-solved-count">0</strong> / 36 solved</span>
+        <span class="prog-sub" id="p18-mastered-count">0 / 18 patterns done</span>
+      </div>
+      <div class="prog-track" aria-hidden="true">
+        <div class="prog-fill" id="p18-prog-fill"></div>
+      </div>
+      <button type="button" class="reset-btn" id="p18-reset-btn">Reset Progress</button>
+    </div>
+  </div>
+
+  <div class="patterns-controls">
+    <div class="patterns-filters" role="tablist" aria-label="Filter patterns by category">
+      <button type="button" class="pat-pill active" data-cat="all">All 18</button>
+      <button type="button" class="pat-pill" data-cat="arrays">Arrays &amp; Strings (5)</button>
+      <button type="button" class="pat-pill" data-cat="search-stack">Stack &amp; Search (3)</button>
+      <button type="button" class="pat-pill" data-cat="heaps-intervals">Heaps &amp; Intervals (3)</button>
+      <button type="button" class="pat-pill" data-cat="trees-graphs">Trees &amp; Graphs (4)</button>
+      <button type="button" class="pat-pill" data-cat="dp-greedy-trie">DP, Greedy &amp; Trie (3)</button>
+    </div>
+    <div class="pat-search-wrap">
+      <input
+        type="search"
+        id="p18-search"
+        placeholder="Search pattern or question (e.g. Koko, Graph, DP)..."
+        aria-label="Search 18 patterns"
+      />
+    </div>
+  </div>
+
+  <div class="patterns-grid" id="p18-grid">
+    {
+      patterns.map((p) => (
+        <article
+          class="pat-card"
+          data-pattern-id={p.id}
+          data-cat={p.category}
+          data-search={`${p.name} ${p.trigger} ${p.q1.title} ${p.q2.title} ${p.categoryLabel}`.toLowerCase()}
+        >
+          <div class="pat-card-head">
+            <span class="pat-num">{String(p.id).padStart(2, '0')} / 18</span>
+            <span class="pat-cat">{p.categoryLabel}</span>
+          </div>
+
+          <h3>{p.name}</h3>
+          <p class="pat-trigger">
+            <span class="hl">Spot when:</span> {p.trigger}
+          </p>
+
+          <div class="pat-questions">
+            <label class="q-row" data-qid={p.q1.id}>
+              <input type="checkbox" class="q-check" data-qid={p.q1.id} data-pid={p.id} />
+              <div class="q-info">
+                <span class="q-title">{p.q1.title}</span>
+                <span class="q-role">{p.q1.role}</span>
+              </div>
+              <span class="q-tag">{p.q1.tag}</span>
+            </label>
+
+            <label class="q-row" data-qid={p.q2.id}>
+              <input type="checkbox" class="q-check" data-qid={p.q2.id} data-pid={p.id} />
+              <div class="q-info">
+                <span class="q-title">{p.q2.title}</span>
+                <span class="q-role">{p.q2.role}</span>
+              </div>
+              <span class="q-tag">{p.q2.tag}</span>
+            </label>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="pat-empty" id="p18-empty" hidden>
+    No matching patterns found. Clear search or tap "All 18".
+  </p>
+</section>
+
+<script>
+  const STORAGE_KEY = 'ahn_18_patterns_v1';
+  const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.q-check'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.pat-card'));
+  const solvedEl = document.getElementById('p18-solved-count');
+  const masteredEl = document.getElementById('p18-mastered-count');
+  const fillEl = document.getElementById('p18-prog-fill');
+  const resetBtn = document.getElementById('p18-reset-btn');
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.pat-pill'));
+  const searchEl = document.getElementById('p18-search') as HTMLInputElement | null;
+  const emptyEl = document.getElementById('p18-empty');
+
+  let activeCat = 'all';
+
+  function loadState(): Record<string, boolean> {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState(state: Record<string, boolean>) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+
+  let state = loadState();
+
+  function syncUI() {
+    let solved = 0;
+    let mastered = 0;
+
+    checkboxes.forEach((cb) => {
+      const qid = cb.dataset.qid || '';
+      const checked = Boolean(state[qid]);
+      cb.checked = checked;
+      cb.closest('.q-row')?.classList.toggle('is-done', checked);
+      if (checked) solved++;
+    });
+
+    cards.forEach((card) => {
+      const cardChecks = Array.from(card.querySelectorAll<HTMLInputElement>('.q-check'));
+      const done = cardChecks.length === 2 && cardChecks.every((c) => c.checked);
+      card.classList.toggle('is-mastered', done);
+      if (done) mastered++;
+    });
+
+    if (solvedEl) solvedEl.textContent = String(solved);
+    if (masteredEl) masteredEl.textContent = `${mastered} / 18 patterns done`;
+    if (fillEl) fillEl.style.width = `${Math.round((solved / 36) * 100)}%`;
+  }
+
+  function applyFilter() {
+    const query = (searchEl?.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const cat = card.dataset.cat || '';
+      const hay = card.dataset.search || '';
+      const show = (activeCat === 'all' || cat === activeCat) && (!query || hay.includes(query));
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible++;
+    });
+
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const qid = cb.dataset.qid || '';
+      state[qid] = cb.checked;
+      saveState(state);
+      syncUI();
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    state = {};
+    saveState(state);
+    syncUI();
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat || 'all';
+      applyFilter();
+    });
+  });
+
+  searchEl?.addEventListener('input', applyFilter);
+
+  syncUI();
+</script>
+
+<style>
+  .patterns-shell {
+    margin: 1.4rem 0 2.3rem;
+    padding: 1.35rem;
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 14px 36px rgba(20, 20, 18, 0.06);
+  }
+
+  .patterns-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .patterns-top > div:first-child {
+    flex: 1 1 380px;
+  }
+
+  .patterns-top h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.65rem 0 0.4rem;
+    font-size: clamp(1.55rem, 2.8vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .patterns-sub {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    max-width: 60ch;
+  }
+
+  .patterns-progress-card {
+    flex: 0 0 250px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+  }
+
+  .prog-numbers {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .prog-main {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-primary);
+  }
+
+  .prog-main strong {
+    font-size: 1.2rem;
+    background: var(--accent-lime);
+    padding: 0.04rem 0.35rem;
+    border-radius: 5px;
+  }
+
+  .prog-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .prog-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+    margin-bottom: 0.55rem;
+  }
+
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: #141413;
+    transition: width 0.2s ease;
+  }
+
+  .reset-btn {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .reset-btn:hover {
+    color: #9f1d1d;
+  }
+
+  .patterns-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .patterns-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .patterns-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pat-pill {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 0.38rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pat-pill:hover {
+    border-color: #141413;
+    color: #141413;
+  }
+
+  .pat-pill.active {
+    background: var(--accent-lime);
+    border-color: #141413;
+    color: #141413;
+  }
+
+  .pat-search-wrap {
+    width: min(300px, 100%);
+  }
+
+  .pat-search-wrap input {
+    width: 100%;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.54rem 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--text-primary);
+  }
+
+  .pat-search-wrap input:focus {
+    outline: none;
+    border-color: #141413;
+  }
+
+  .patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 0.9rem;
+  }
+
+  .pat-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    gap: 0.55rem;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .pat-card.is-mastered {
+    background: #fffdf0;
+    border: 1.5px solid #141413;
+    box-shadow: 0 6px 16px rgba(20, 20, 18, 0.06);
+  }
+
+  .pat-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pat-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #141413;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+  }
+
+  .pat-card.is-mastered .pat-num {
+    background: var(--accent-lime);
+    border-color: #141413;
+  }
+
+  .pat-cat {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .pat-card h3 {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .pat-trigger {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .pat-questions {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+  }
+
+  .q-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.52rem 0.65rem;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .q-row:hover {
+    border-color: #141413;
+  }
+
+  .q-row.is-done {
+    background: rgba(252, 232, 98, 0.25);
+    border-color: #141413;
+  }
+
+  .q-check {
+    margin-top: 0.2rem;
+    accent-color: #141413;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .q-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .q-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .q-row.is-done .q-title {
+    text-decoration: line-through;
+    opacity: 0.78;
+  }
+
+  .q-role {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-muted);
+  }
+
+  .q-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #141413;
+    background: var(--bg-elevated);
+    padding: 0.12rem 0.4rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .pat-empty {
+    margin: 0.5rem 0 0;
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  @media (max-width: 720px) {
+    .patterns-shell {
+      padding: 1rem;
+    }
+
+    .patterns-progress-card {
+      flex: 1 1 100%;
+    }
+
+    .pat-search-wrap {
+      width: 100%;
+    }
+  }
+</style>

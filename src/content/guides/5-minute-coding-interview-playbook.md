@@ -8,7 +8,7 @@ readingTime: "5 min read"
 reelHook: "Coding Interview Guide"
 tags: ["dsa", "coding-interview", "two-sum", "cpp", "placement-prep", "communication"]
 featured: true
-order: 8
+order: 9
 updatedAt: "2026-12-16"
 ---
 
