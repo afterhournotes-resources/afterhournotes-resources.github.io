@@ -81,6 +81,16 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       </div>
     </div>
 
+    <div class="mk-strict-card">
+      <label class="mk-strict-toggle">
+        <input type="checkbox" id="mk-strict-mode" checked />
+        <div>
+          <strong>Strict OA Mode (All Proctoring Rules Activated)</strong>
+          <span>Tab-switch detection (3 strikes = auto-submit), external paste blocked, continuous timer + auto-submit at 00:00, and integrity stamp on final score.</span>
+        </div>
+      </label>
+    </div>
+
     <div class="mk-start-row">
       <button type="button" class="btn btn-primary" id="mk-start-btn">
         Start Timed Mock OA Now →
@@ -129,12 +139,17 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       </div>
     </div>
 
+    <div class="mk-strict-banner" id="mk-strict-banner" hidden></div>
+
     <div class="mk-runner-footer">
       <div class="mk-nav-btns">
         <button type="button" class="btn btn-secondary btn-sm" id="mk-prev-q">← Previous</button>
         <button type="button" class="btn btn-secondary btn-sm" id="mk-next-q">Next Question →</button>
       </div>
-      <span class="mk-pane-tip" id="mk-fs-status">Fullscreen Mock OA Mode</span>
+      <div class="mk-footer-status">
+        <span class="mk-pane-tip" id="mk-fs-status">Strict OA · 0 / 3 flags</span>
+        <button type="button" class="mk-abort-btn" id="mk-reenter-fs" hidden>Return Fullscreen</button>
+      </div>
     </div>
   </div>
 
@@ -174,6 +189,10 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
           <div class="mk-meta-stat">
             <span>Answered</span>
             <strong id="mk-res-answered">0 / 0</strong>
+          </div>
+          <div class="mk-meta-stat">
+            <span>OA Integrity</span>
+            <strong id="mk-res-integrity">CLEAN</strong>
           </div>
         </div>
       </div>
@@ -260,6 +279,10 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   const activeQText = document.getElementById('mk-active-q-text');
   const codeInput = document.getElementById('mk-code-input') as HTMLTextAreaElement | null;
   const langSelect = document.getElementById('mk-lang') as HTMLSelectElement | null;
+  const strictCheck = document.getElementById('mk-strict-mode') as HTMLInputElement | null;
+  const strictBanner = document.getElementById('mk-strict-banner') as HTMLElement | null;
+  const fsStatusEl = document.getElementById('mk-fs-status');
+  const reenterFsBtn = document.getElementById('mk-reenter-fs') as HTMLElement | null;
 
   function setFullscreenMode(active: boolean) {
     document.body.classList.toggle('mockaro-oa-active', active);
@@ -296,8 +319,80 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   let remainingSec = 45 * 60;
   let oaInterval: number | undefined;
 
+  let isTestRunning = false;
+  let isStrictMode = true;
+  let strictFlags = 0;
+  let lastViolationTs = 0;
+  let submitReason = 'manual';
+
   let r2RemainingSec = 10 * 60;
   let r2Interval: number | undefined;
+
+  function updateStrictStatus(notice = '') {
+    if (fsStatusEl) {
+      fsStatusEl.textContent = isStrictMode
+        ? `Strict OA · ${strictFlags} / 3 flags`
+        : 'Standard Practice Mode';
+    }
+    if (strictBanner) {
+      if (notice) {
+        strictBanner.textContent = notice;
+        strictBanner.hidden = false;
+      } else if (!isStrictMode || strictFlags === 0) {
+        strictBanner.hidden = true;
+      }
+    }
+  }
+
+  function recordViolation(reasonText: string) {
+    if (!isTestRunning || !isStrictMode) return;
+    const now = Date.now();
+    if (now - lastViolationTs < 900) return;
+    lastViolationTs = now;
+    strictFlags++;
+    updateStrictStatus(
+      `⚠ ${reasonText} (${strictFlags}/3). ${
+        strictFlags >= 3 ? 'Violation limit reached — auto-submitting OA!' : '3 flags auto-submits your OA.'
+      }`
+    );
+    if (strictFlags >= 3) {
+      runEvaluation('proctor_limit');
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) recordViolation('Tab switch detected');
+  });
+
+  window.addEventListener('blur', () => {
+    recordViolation('Window focus lost');
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!isTestRunning || !isStrictMode || !reenterFsBtn) return;
+    reenterFsBtn.hidden = Boolean(document.fullscreenElement);
+  });
+
+  reenterFsBtn?.addEventListener('click', () => {
+    setFullscreenMode(true);
+    if (reenterFsBtn) reenterFsBtn.hidden = true;
+  });
+
+  codeInput?.addEventListener('paste', (e) => {
+    if (!isTestRunning || !isStrictMode) return;
+    e.preventDefault();
+    updateStrictStatus('✕ External paste is blocked in Strict OA Mode. Type solutions from scratch.');
+  });
+
+  codeInput?.addEventListener('drop', (e) => {
+    if (!isTestRunning || !isStrictMode) return;
+    e.preventDefault();
+  });
+
+  runnerEl?.addEventListener('contextmenu', (e) => {
+    if (!isTestRunning || !isStrictMode) return;
+    e.preventDefault();
+  });
 
   function parseQuestions(raw: string): string[] {
     return raw
@@ -404,6 +499,9 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
       } else {
         window.clearInterval(oaInterval);
         updateTimerUI();
+        if (isStrictMode && isTestRunning) {
+          runEvaluation('time_up');
+        }
       }
     }, 1000);
   }
@@ -433,6 +531,12 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     }));
     activeIdx = 0;
 
+    isStrictMode = Boolean(strictCheck?.checked ?? true);
+    strictFlags = 0;
+    lastViolationTs = 0;
+    submitReason = 'manual';
+    isTestRunning = true;
+
     const mins = Math.max(5, Math.min(180, Number(minsInput?.value || 45)));
     totalBudgetSec = mins * 60;
     remainingSec = totalBudgetSec;
@@ -440,6 +544,8 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     if (setupEl) setupEl.hidden = true;
     if (resultsEl) resultsEl.hidden = true;
     if (runnerEl) runnerEl.hidden = false;
+    if (reenterFsBtn) reenterFsBtn.hidden = true;
+    updateStrictStatus('');
     setFullscreenMode(true);
 
     renderActiveQuestion();
@@ -473,6 +579,11 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   });
 
   document.getElementById('mk-back-setup')?.addEventListener('click', () => {
+    if (isTestRunning && isStrictMode && remainingSec > 0) {
+      const ok = window.confirm('Exit Strict Mock OA? Your timer will stop and you will return to setup.');
+      if (!ok) return;
+    }
+    isTestRunning = false;
     window.clearInterval(oaInterval);
     setFullscreenMode(false);
     if (runnerEl) runnerEl.hidden = true;
@@ -496,8 +607,12 @@ ${q.code.trim() || '[BLANK / NO ANSWER SUBMITTED]'}
       )
       .join('\n');
 
+    const proctorLine = isStrictMode
+      ? `Strict Mode: ON | Tab/Focus Flags: ${strictFlags}/3 | Submit Trigger: ${submitReason}`
+      : 'Strict Mode: OFF (Standard Practice)';
+
     return `You are a strict Senior Software Engineer grading a campus placement Mock Online Assessment (OA).
-Total OA Budget: ${Math.round(totalBudgetSec / 60)} min | Time Taken: ${formatMMSS(timeUsedSec)}
+Total OA Budget: ${Math.round(totalBudgetSec / 60)} min | Time Taken: ${formatMMSS(timeUsedSec)} | ${proctorLine}
 
 Evaluate every question rigorously for correctness, time & space complexity optimality vs constraints, edge cases (overflow, empty/duplicates, bounds), and clarity.
 If a candidate left a question blank, mark score 0 and list that question's core pattern under weakConcepts.
@@ -575,6 +690,7 @@ ${items}`;
     const summaryEl = document.getElementById('mk-res-summary');
     const timeEl = document.getElementById('mk-res-time');
     const ansEl = document.getElementById('mk-res-answered');
+    const integrityEl = document.getElementById('mk-res-integrity');
     const strongList = document.getElementById('mk-strong-list');
     const weakList = document.getElementById('mk-weak-list');
     const breakdownEl = document.getElementById('mk-q-breakdown');
@@ -587,6 +703,17 @@ ${items}`;
     if (summaryEl) summaryEl.textContent = String(report.summary || '');
     if (timeEl) timeEl.textContent = formatMMSS(timeUsed);
     if (ansEl) ansEl.textContent = `${answered} / ${questionsData.length}`;
+    if (integrityEl) {
+      if (!isStrictMode) {
+        integrityEl.textContent = 'PRACTICE';
+      } else if (submitReason === 'proctor_limit') {
+        integrityEl.textContent = '3/3 AUTO-SUBMIT';
+      } else if (strictFlags === 0) {
+        integrityEl.textContent = 'CLEAN · 0 FLAGS';
+      } else {
+        integrityEl.textContent = `${strictFlags} / 3 FLAGS`;
+      }
+    }
 
     if (strongList) {
       const strong: string[] = Array.isArray(report.strongConcepts) && report.strongConcepts.length
@@ -623,7 +750,9 @@ ${items}`;
     }
   }
 
-  async function runEvaluation() {
+  async function runEvaluation(reason = 'manual') {
+    submitReason = reason;
+    isTestRunning = false;
     saveCurrentQuestionInputs();
     window.clearInterval(oaInterval);
     setFullscreenMode(false);
@@ -662,8 +791,8 @@ ${items}`;
     }
   }
 
-  document.getElementById('mk-submit-oa-btn')?.addEventListener('click', runEvaluation);
-  document.getElementById('mk-retry-eval')?.addEventListener('click', runEvaluation);
+  document.getElementById('mk-submit-oa-btn')?.addEventListener('click', () => runEvaluation('manual'));
+  document.getElementById('mk-retry-eval')?.addEventListener('click', () => runEvaluation(submitReason));
 
   document.getElementById('mk-copy-prompt-fallback')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
@@ -682,7 +811,10 @@ ${items}`;
     if (resultsEl) resultsEl.hidden = true;
     if (runnerEl) runnerEl.hidden = false;
     setFullscreenMode(true);
-    startOAClock();
+    if (submitReason === 'manual' && remainingSec > 0) {
+      isTestRunning = true;
+      startOAClock();
+    }
   });
 
   document.getElementById('mk-reopen-runner')?.addEventListener('click', () => {
@@ -930,6 +1062,67 @@ ${items}`;
     font-weight: 500 !important;
     color: var(--text-secondary) !important;
     cursor: pointer;
+  }
+
+  .mk-strict-card {
+    margin: 0.4rem 0 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .mk-strict-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    cursor: pointer;
+  }
+
+  .mk-strict-toggle input {
+    margin-top: 0.22rem;
+    width: 16px;
+    height: 16px;
+    accent-color: #141413;
+    flex-shrink: 0;
+  }
+
+  .mk-strict-toggle strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #141413;
+  }
+
+  .mk-strict-toggle span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .mk-strict-banner {
+    flex-shrink: 0;
+    margin-bottom: 0.55rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: #fef2f2;
+    border: 1px solid #f3c4c4;
+    color: #9f1d1d;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .mk-strict-banner[hidden],
+  .mk-footer-status button[hidden] {
+    display: none;
+  }
+
+  .mk-footer-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .mk-start-row {
