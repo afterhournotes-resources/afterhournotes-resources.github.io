@@ -103,7 +103,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
         <div class="mk-timer-box">
           <span class="mk-timer-label">TIME</span>
           <strong class="mk-timer-val" id="mk-timer-display">45:00</strong>
-          <button type="button" class="mk-mini-btn" id="mk-pause-btn">Pause</button>
         </div>
         <button type="button" class="mk-abort-btn" id="mk-back-setup">Exit</button>
         <button type="button" class="btn btn-primary btn-sm" id="mk-submit-oa-btn">
@@ -257,7 +256,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
 
   const tabsContainer = document.getElementById('mk-q-tabs');
   const timerDisplay = document.getElementById('mk-timer-display');
-  const pauseBtn = document.getElementById('mk-pause-btn');
   const activeQBadge = document.getElementById('mk-active-q-badge');
   const activeQText = document.getElementById('mk-active-q-text');
   const codeInput = document.getElementById('mk-code-input') as HTMLTextAreaElement | null;
@@ -296,7 +294,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   let activeIdx = 0;
   let totalBudgetSec = 45 * 60;
   let remainingSec = 45 * 60;
-  let isPaused = false;
   let oaInterval: number | undefined;
 
   let r2RemainingSec = 10 * 60;
@@ -398,7 +395,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
   function startOAClock() {
     window.clearInterval(oaInterval);
     oaInterval = window.setInterval(() => {
-      if (isPaused) return;
       if (remainingSec > 0) {
         remainingSec--;
         if (questionsData[activeIdx]) {
@@ -440,8 +436,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     const mins = Math.max(5, Math.min(180, Number(minsInput?.value || 45)));
     totalBudgetSec = mins * 60;
     remainingSec = totalBudgetSec;
-    isPaused = false;
-    if (pauseBtn) pauseBtn.textContent = 'Pause';
 
     if (setupEl) setupEl.hidden = true;
     if (resultsEl) resultsEl.hidden = true;
@@ -451,11 +445,6 @@ Constraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.</textarea>
     renderActiveQuestion();
     updateTimerUI();
     startOAClock();
-  });
-
-  pauseBtn?.addEventListener('click', () => {
-    isPaused = !isPaused;
-    pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
   });
 
   codeInput?.addEventListener('input', () => {
@@ -1053,11 +1042,11 @@ ${items}`;
   .mk-timer-box {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    background: var(--bg-canvas);
-    border: 1.5px solid #141413;
+    gap: 0.55rem;
+    background: var(--bg-surface);
+    border: 1px solid #141413;
     border-radius: 999px;
-    padding: 0.32rem 0.45rem 0.32rem 0.85rem;
+    padding: 0.34rem 0.9rem;
   }
 
   .mk-timer-label {
@@ -1075,18 +1064,6 @@ ${items}`;
 
   .mk-timer-val.is-urgent {
     color: #9f1d1d;
-  }
-
-  .mk-mini-btn {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
-    color: #141413;
-    cursor: pointer;
   }
 
   .mk-runner-grid {
