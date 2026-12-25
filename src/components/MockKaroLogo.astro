@@ -50,8 +50,12 @@ const { size = 'md' } = Astro.props;
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 400;
-    color: #141413;
+    color: var(--text-primary);
     padding-right: 0.08em;
+  }
+
+  :global(html[data-theme='dark']) .mk-wm-glyph {
+    border-color: var(--accent-lime);
   }
 
   .mk-wm-karo {

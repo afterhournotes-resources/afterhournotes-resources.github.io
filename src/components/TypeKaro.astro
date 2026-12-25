@@ -6,7 +6,10 @@ import TypeKaroLogo from './TypeKaroLogo.astro';
   <div class="typekaro-top">
     <div class="typekaro-brand-row">
       <TypeKaroLogo size="lg" />
-      <span class="typekaro-badge">RAW NOTEPAD ENGINE · @AFTER_HOUR.NOTES</span>
+      <div class="tk-brand-tools">
+        <button type="button" class="tk-drawer-btn" id="tk-setup-theme-btn" data-theme-label>☾ Dark</button>
+        <span class="typekaro-badge">RAW NOTEPAD ENGINE · @AFTER_HOUR.NOTES</span>
+      </div>
     </div>
     <h2>Code Without Syntax Highlighting + Expose Your Hidden Interview Pauses</h2>
     <p class="typekaro-sub">
@@ -94,6 +97,7 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
       <div class="tk-ws-left">
         <TypeKaroLogo size="sm" />
         <button type="button" class="tk-drawer-btn" id="tk-toggle-prompt">Hide Question</button>
+        <button type="button" class="tk-drawer-btn" id="tk-ws-theme-btn" data-theme-label>☾ Dark</button>
       </div>
 
       <div class="tk-ws-telemetry">
@@ -403,6 +407,32 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
     totalKeysPressed: number;
     pasteAttempts: number;
   } | null = null;
+
+  function toggleDarkMode() {
+    if (typeof (window as any).__ahnToggleTheme === 'function') {
+      (window as any).__ahnToggleTheme();
+    } else {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('ahn_theme', next);
+      } catch {}
+    }
+    syncTypeKaroThemeLabels();
+  }
+
+  function syncTypeKaroThemeLabels() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const text = isDark ? '☀ Light' : '☾ Dark';
+    document.querySelectorAll('#tk-setup-theme-btn, #tk-ws-theme-btn').forEach((btn) => {
+      btn.textContent = text;
+    });
+  }
+
+  document.getElementById('tk-setup-theme-btn')?.addEventListener('click', toggleDarkMode);
+  document.getElementById('tk-ws-theme-btn')?.addEventListener('click', toggleDarkMode);
+  window.addEventListener('ahn-theme-change', syncTypeKaroThemeLabels);
+  syncTypeKaroThemeLabels();
 
   // Load saved Gemini key if available
   try {
@@ -2223,5 +2253,176 @@ RETURN ONLY VALID JSON:
     .tk-prompt-pane {
       max-height: 28dvh;
     }
+
+    .tk-ws-grid.is-prompt-hidden {
+      grid-template-rows: minmax(0, 1fr);
+    }
+  }
+
+  .tk-brand-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .tk-prompt-pane[hidden] {
+    display: none !important;
+  }
+
+  /* Dark Mode Support for TypeKaro Shell, Fullscreen Raw Notepad & Report */
+  :global(html[data-theme='dark']) .tk-chip {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-chip.active {
+    background: var(--accent-lime);
+    color: #141413;
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .tk-field label,
+  :global(html[data-theme='dark']) .tk-key-link,
+  :global(html[data-theme='dark']) .tk-rule-toggle strong,
+  :global(html[data-theme='dark']) .tk-raw-replay summary,
+  :global(html[data-theme='dark']) .tk-ai-next {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .tk-field textarea:focus,
+  :global(html[data-theme='dark']) .tk-field input:focus,
+  :global(html[data-theme='dark']) .tk-select:focus {
+    background: #1b1a17;
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .tk-eye-btn,
+  :global(html[data-theme='dark']) .tk-abort-btn,
+  :global(html[data-theme='dark']) .tk-drawer-btn {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-stat-pill {
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-stat-pill strong {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .tk-idle-pill.is-warn {
+    background: rgba(250, 204, 21, 0.16);
+    border-color: #eab308;
+  }
+
+  :global(html[data-theme='dark']) .tk-idle-pill.is-warn strong {
+    color: #fde047;
+  }
+
+  :global(html[data-theme='dark']) .tk-idle-pill.is-danger {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: #ef4444;
+  }
+
+  :global(html[data-theme='dark']) .tk-idle-pill.is-danger strong {
+    color: #fca5a5;
+  }
+
+  :global(html[data-theme='dark']) .tk-coach-box,
+  :global(html[data-theme='dark']) .tk-pad-pick {
+    background: #1a1916;
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-coach-box strong,
+  :global(html[data-theme='dark']) .tk-pad-pick strong {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .tk-notepad-pane {
+    background: #0d0d0c;
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-notepad-chrome {
+    background: #191815;
+    border-bottom-color: var(--border-subtle);
+    color: var(--text-muted);
+  }
+
+  :global(html[data-theme='dark']) .tk-notepad-area {
+    background: #0d0d0c;
+    color: #f4f1ea;
+  }
+
+  :global(html[data-theme='dark']) .tk-verdict-banner {
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-verdict-banner.verdict-clean {
+    background: rgba(252, 232, 98, 0.08);
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .tk-verdict-banner.verdict-warn {
+    background: rgba(234, 179, 8, 0.1);
+    border-color: #eab308;
+  }
+
+  :global(html[data-theme='dark']) .tk-verdict-banner.verdict-danger {
+    background: rgba(220, 38, 38, 0.12);
+    border-color: #ef4444;
+  }
+
+  :global(html[data-theme='dark']) .tk-verdict-headline strong,
+  :global(html[data-theme='dark']) .tk-kpi-box strong {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .tk-kpi-box {
+    background: var(--bg-canvas);
+    border-color: var(--border-subtle);
+  }
+
+  :global(html[data-theme='dark']) .tk-split-bar,
+  :global(html[data-theme='dark']) .tk-timeline-strip {
+    background: #1e1d1a;
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-split-typing,
+  :global(html[data-theme='dark'] .tk-tl-seg.seg-type) {
+    background: #f4f1ea;
+  }
+
+  :global(html[data-theme='dark']) .tk-raw-replay pre {
+    background: #0d0d0c;
+    color: #f4f1ea;
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark'] .tk-syn-item.syn-warn) {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: #ca8a04;
+  }
+
+  :global(html[data-theme='dark'] .tk-pause-badge.p-mild) {
+    background: #27272a;
+    color: #e4e4e7;
+  }
+
+  :global(html[data-theme='dark']) .tk-ai-score-row span {
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .tk-closer-card {
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
   }
 </style>

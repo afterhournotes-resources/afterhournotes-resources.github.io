@@ -46,6 +46,16 @@ const trackApiUrl = (
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ahn_theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -63,6 +73,9 @@ const trackApiUrl = (
           <a href="/mockkaro" class="nav-link">⌘ MockKaro</a>
           <a href="/#guides" class="nav-link">All Resources</a>
           <a href="/18patterns" class="nav-link">18 Patterns</a>
+          <button type="button" class="theme-toggle-btn" id="site-theme-toggle" aria-label="Toggle dark mode">
+            ☾ Dark
+          </button>
           <a
             href="https://www.instagram.com/after_hour.notes/"
             target="_blank"
@@ -78,7 +91,7 @@ const trackApiUrl = (
         <a href="/typekaro" class="mq-pill mq-pill-lime">⌨ TypeKaro</a>
         <a href="/mockkaro" class="mq-pill">⌘ MockKaro</a>
         <a href="/#guides" class="mq-pill">All Resources</a>
-        <a href="/18patterns" class="mq-pill">18 Patterns</a>
+        <button type="button" class="mq-pill theme-toggle-btn-sm" id="mobile-theme-toggle">☾ Dark</button>
       </nav>
     </header>
 
@@ -100,6 +113,37 @@ const trackApiUrl = (
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        function getTheme() {
+          return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        }
+        function syncButtons() {
+          var isDark = getTheme() === 'dark';
+          var label = isDark ? '☀ Light' : '☾ Dark';
+          document.querySelectorAll('[data-theme-label], #site-theme-toggle, #mobile-theme-toggle').forEach(function (el) {
+            el.textContent = label;
+            el.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          });
+        }
+        window.__ahnSetTheme = function (theme) {
+          var next = theme === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem('ahn_theme', next);
+          } catch (e) {}
+          syncButtons();
+          window.dispatchEvent(new CustomEvent('ahn-theme-change', { detail: next }));
+        };
+        window.__ahnToggleTheme = function () {
+          window.__ahnSetTheme(getTheme() === 'dark' ? 'light' : 'dark');
+        };
+        document.getElementById('site-theme-toggle')?.addEventListener('click', window.__ahnToggleTheme);
+        document.getElementById('mobile-theme-toggle')?.addEventListener('click', window.__ahnToggleTheme);
+        syncButtons();
+      })();
+    </script>
 
     <script is:inline define:vars={{ trackApiUrl }}>
       (function () {
