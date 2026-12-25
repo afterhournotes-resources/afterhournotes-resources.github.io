@@ -1,0 +1,91 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { size = 'md' } = Astro.props;
+---
+
+<span class={`tk-wordmark tk-wordmark-${size}`} aria-label="TypeKaro">
+  <span class="tk-wm-glyph" aria-hidden="true">⌨</span>
+  <span class="tk-wm-text">
+    <span class="tk-wm-type">Type</span><span class="tk-wm-karo">Karo</span>
+  </span>
+  <span class="tk-wm-ver">RAW.01</span>
+</span>
+
+<style>
+  .tk-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .tk-wm-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+    border-radius: 6px;
+    background: #141413;
+    color: var(--accent-lime);
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    font-weight: 700;
+    border: 1px solid #141413;
+    box-shadow: 0 2px 0 rgba(20, 20, 18, 0.2);
+    flex-shrink: 0;
+  }
+
+  .tk-wm-text {
+    display: inline-flex;
+    align-items: baseline;
+    letter-spacing: -0.03em;
+  }
+
+  .tk-wm-type {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: #141413;
+    padding-right: 0.08em;
+  }
+
+  .tk-wm-karo {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    color: #141413;
+    background: var(--accent-lime);
+    padding: 0.06em 0.28em;
+    border-radius: 5px;
+    border: 1px solid rgba(20, 20, 18, 0.28);
+    box-shadow: inset 0 -2px 0 rgba(20, 20, 18, 0.14);
+  }
+
+  .tk-wm-ver {
+    font-family: var(--font-mono);
+    font-size: 0.56em;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    padding: 0.16em 0.36em;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--bg-canvas);
+  }
+
+  .tk-wordmark-sm {
+    font-size: 0.95rem;
+  }
+
+  .tk-wordmark-md {
+    font-size: 1.45rem;
+  }
+
+  .tk-wordmark-lg {
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+  }
+</style>

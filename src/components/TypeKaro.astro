@@ -1,0 +1,2227 @@
+---
+import TypeKaroLogo from './TypeKaroLogo.astro';
+---
+
+<section class="typekaro-shell" id="typekaro-tool" aria-label="TypeKaro Zero-Highlight Raw Code Practice & Pause Telemetry">
+  <div class="typekaro-top">
+    <div class="typekaro-brand-row">
+      <TypeKaroLogo size="lg" />
+      <span class="typekaro-badge">RAW NOTEPAD ENGINE · @AFTER_HOUR.NOTES</span>
+    </div>
+    <h2>Code Without Syntax Highlighting + Expose Your Hidden Interview Pauses</h2>
+    <p class="typekaro-sub">
+      No color coding, no autocomplete, no auto-closing brackets. Raw code type karo aur submit par dekho <strong>exact 30s+ silent pauses (AI-cheating risk), Thinking vs Typing time, backspaces, aur syntax slips</strong>.
+    </p>
+  </div>
+
+  <!-- STEP 1: SETUP SCREEN -->
+  <div class="tk-stage" id="tk-setup">
+    <div class="tk-preset-bar">
+      <span class="tk-preset-label">Pick a raw notepad drill or paste custom prompt:</span>
+      <button type="button" class="tk-chip active" data-preset="twosum">Two Sum (Warmup)</button>
+      <button type="button" class="tk-chip" data-preset="parens">Valid Parentheses (Syntax)</button>
+      <button type="button" class="tk-chip" data-preset="intervals">Merge Intervals (Sorting)</button>
+      <button type="button" class="tk-chip" data-preset="koko">Koko Bananas (Binary Search)</button>
+    </div>
+
+    <div class="tk-field">
+      <div class="tk-field-head">
+        <label for="tk-problem">1. Interview Question (Paste Any Question or Keep Default)</label>
+        <span class="tk-hint">Pure plain-text notepad activates on Start</span>
+      </div>
+      <textarea id="tk-problem" rows="5" spellcheck="false">Two Sum (No Autocomplete Drill)
+Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may not use the same element twice.
+Example: nums = [2, 7, 11, 15], target = 9 -> [0, 1]
+Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
+    </div>
+
+    <div class="tk-config-grid">
+      <div class="tk-field">
+        <label for="tk-lang">2. Target Language (No Syntax Highlight Shown)</label>
+        <select id="tk-lang" class="tk-select">
+          <option value="C++">C++ (Raw Text)</option>
+          <option value="Java">Java (Raw Text)</option>
+          <option value="Python">Python (Raw Text)</option>
+          <option value="JavaScript">JavaScript (Raw Text)</option>
+        </select>
+        <span class="tk-mini-note">Used only for post-submit raw syntax &amp; semicolon checks.</span>
+      </div>
+
+      <div class="tk-field">
+        <div class="tk-field-head">
+          <label for="tk-apikey">3. Optional Free Gemini Key (Raw Code Audit)</label>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="tk-key-link">
+            Get free key ↗
+          </a>
+        </div>
+        <div class="tk-key-row">
+          <input
+            type="password"
+            id="tk-apikey"
+            placeholder="Optional: AIzaSy... (Instant pause stats work even blank)"
+            autocomplete="off"
+          />
+          <button type="button" class="tk-eye-btn" id="tk-toggle-key">Show</button>
+        </div>
+        <label class="tk-save-key">
+          <input type="checkbox" id="tk-remember-key" checked />
+          <span>Remember key in browser (shared with MockKaro)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="tk-rules-card">
+      <label class="tk-rule-toggle">
+        <input type="checkbox" id="tk-strict-paste" checked />
+        <div>
+          <strong>Strict Notepad Mode (Zero Highlight · Zero Autocomplete · Paste Blocked)</strong>
+          <span>Logs every <code>&gt;= 8s</code> pause, flags <code>&gt;= 30s</code> silent freezes as AI-suspicion risk, tracks thinking vs typing split, and disables copy-paste &amp; bracket auto-pair.</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="tk-start-row">
+      <button type="button" class="btn btn-primary" id="tk-start-btn">
+        Open Blank Raw Notepad &amp; Start Clock →
+      </button>
+      <span class="tk-note">100% client-side keystroke timing. Nothing leaves your browser unless you run the optional Gemini audit.</span>
+    </div>
+  </div>
+
+  <!-- STEP 2: FULLSCREEN ZERO-HIGHLIGHT NOTEPAD -->
+  <div class="tk-stage tk-workspace-fullscreen" id="tk-workspace" hidden>
+    <div class="tk-ws-bar">
+      <div class="tk-ws-left">
+        <TypeKaroLogo size="sm" />
+        <button type="button" class="tk-drawer-btn" id="tk-toggle-prompt">Hide Question</button>
+      </div>
+
+      <div class="tk-ws-telemetry">
+        <div class="tk-stat-pill">
+          <span>TOTAL</span>
+          <strong id="tk-live-total">00:00</strong>
+        </div>
+        <div class="tk-stat-pill tk-idle-pill" id="tk-idle-pill">
+          <span>SILENCE</span>
+          <strong id="tk-live-idle">0.0s</strong>
+        </div>
+        <div class="tk-stat-pill">
+          <span>BACKSPACES</span>
+          <strong id="tk-live-bs">0</strong>
+        </div>
+      </div>
+
+      <div class="tk-ws-right">
+        <button type="button" class="tk-abort-btn" id="tk-exit-btn">Exit</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tk-submit-btn">
+          Submit Raw Code →
+        </button>
+      </div>
+    </div>
+
+    <div class="tk-ws-notice" id="tk-ws-notice" hidden></div>
+
+    <div class="tk-ws-grid" id="tk-ws-grid">
+      <aside class="tk-prompt-pane" id="tk-prompt-pane">
+        <div class="tk-pane-head">
+          <span class="tk-pane-kicker">INTERVIEW NOTEPAD BRIEF</span>
+          <span class="tk-lang-tag" id="tk-ws-lang-tag">C++</span>
+        </div>
+        <div class="tk-problem-body" id="tk-ws-problem-text"></div>
+        <div class="tk-coach-box">
+          <strong>Live Interview Rule:</strong>
+          <p>Agar 15–30s sochna pade, toh screen par silent freeze mat raho—approach out loud narrate karo taaki interviewer ko AI lookup ka doubt na ho.</p>
+        </div>
+      </aside>
+
+      <div class="tk-notepad-pane">
+        <div class="tk-notepad-chrome">
+          <span>untitled-interview.txt — Plain Text · UTF-8 · Syntax Highlighting: OFF · Autocomplete: OFF</span>
+          <span id="tk-live-cursor">Ln 1 · 0 chars</span>
+        </div>
+        <textarea
+          id="tk-notepad"
+          class="tk-notepad-area"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Write your complete solution from scratch without colors, autocomplete, or copy-paste...&#10;&#10;Clock is running. Long silent pauses (>= 30s) will be flagged in your breakdown."
+        ></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: TELEMETRY + RAW SYNTAX BREAKDOWN REPORT -->
+  <div class="tk-stage" id="tk-report" hidden>
+    <div class="tk-verdict-banner" id="tk-verdict-banner">
+      <div>
+        <span class="tk-pane-kicker">TYPEKARO // RAW INTERVIEW TELEMETRY REPORT</span>
+        <div class="tk-verdict-headline">
+          <strong id="tk-rep-verdict">ANALYZING…</strong>
+          <span class="tk-verdict-pill" id="tk-rep-badge">TELEMETRY</span>
+        </div>
+        <p id="tk-rep-summary"></p>
+      </div>
+
+      <div class="tk-kpi-grid">
+        <div class="tk-kpi-box">
+          <span>TOTAL DURATION</span>
+          <strong id="tk-rep-total">00:00</strong>
+        </div>
+        <div class="tk-kpi-box">
+          <span>THINKING TIME</span>
+          <strong id="tk-rep-think">0s (0%)</strong>
+        </div>
+        <div class="tk-kpi-box">
+          <span>TYPING TIME</span>
+          <strong id="tk-rep-type">0s (0%)</strong>
+        </div>
+        <div class="tk-kpi-box">
+          <span>LONG PAUSES</span>
+          <strong id="tk-rep-pauses">0</strong>
+        </div>
+        <div class="tk-kpi-box">
+          <span>BACKSPACES / EDITS</span>
+          <strong id="tk-rep-mistakes">0</strong>
+        </div>
+        <div class="tk-kpi-box">
+          <span>NET SPEED</span>
+          <strong id="tk-rep-wpm">0 WPM</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thinking vs Typing Stacked Visual Split -->
+    <div class="tk-split-card">
+      <div class="tk-split-head">
+        <strong>Thinking vs. Active Typing Breakdown</strong>
+        <span id="tk-split-label">0% Thinking · 0% Typing</span>
+      </div>
+      <div class="tk-split-bar" aria-label="Thinking vs Typing time split">
+        <div class="tk-split-typing" id="tk-bar-typing" style="width: 50%"></div>
+        <div class="tk-split-thinking" id="tk-bar-thinking" style="width: 50%"></div>
+      </div>
+      <div class="tk-split-legend">
+        <span><i class="dot-type"></i> Active Typing Bursts (&lt;2s gaps)</span>
+        <span><i class="dot-think"></i> Silent Thinking / Freeze Gaps (&gt;=2s)</span>
+        <span><i class="dot-flag"></i> High-Risk Pause (&gt;=30s AI-Cheat Signal)</span>
+      </div>
+      <div class="tk-timeline-strip" id="tk-timeline-strip" aria-label="Session freeze timeline"></div>
+    </div>
+
+    <!-- Two-Column Breakdown: Long Pauses Log + Local Raw Syntax Audit -->
+    <div class="tk-detail-grid">
+      <div class="tk-panel">
+        <div class="tk-panel-head">
+          <span class="tk-pane-kicker">PAUSE AUDIT (&gt;= 8s GAPS LOGGED)</span>
+          <h3>Exact Long Pauses &amp; Stalls</h3>
+        </div>
+        <div id="tk-pause-log" class="tk-pause-list"></div>
+      </div>
+
+      <div class="tk-panel">
+        <div class="tk-panel-head">
+          <span class="tk-pane-kicker">RAW CODE SYNTAX CHECK (NO HIGHLIGHTER)</span>
+          <h3>Bracket, Quote &amp; Edit Check</h3>
+        </div>
+        <div id="tk-syntax-checks" class="tk-syntax-list"></div>
+      </div>
+    </div>
+
+    <!-- Submitted Raw Code Replay -->
+    <details class="tk-raw-replay">
+      <summary>Inspect Submitted Raw Monochrome Code (<span id="tk-rep-lines">0 lines</span>)</summary>
+      <pre id="tk-rep-code"></pre>
+    </details>
+
+    <!-- Optional Gemini Raw Code & Blind Mistake Audit -->
+    <div class="tk-ai-panel">
+      <div class="tk-ai-head">
+        <div>
+          <span class="tk-pane-kicker">GEMINI INTERACTIONS AUDIT (OPTIONAL · FREE KEY)</span>
+          <h3>Check Hidden Syntax Typos &amp; Edge Cases You Missed Without Colors</h3>
+        </div>
+        <div class="tk-ai-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="tk-run-ai-btn">
+            Run Gemini Raw Code Audit →
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tk-copy-audit-btn">
+            Copy Audit Prompt
+          </button>
+        </div>
+      </div>
+
+      <div class="tk-ai-loading" id="tk-ai-loading" hidden>
+        <div class="tk-spinner" aria-hidden="true"></div>
+        <span>Auditing your raw code with Gemini Helium (syntax slips, edge cases, complexity)…</span>
+      </div>
+
+      <div class="tk-ai-error" id="tk-ai-error" hidden></div>
+
+      <div class="tk-ai-result" id="tk-ai-result" hidden>
+        <div class="tk-ai-score-row">
+          <strong id="tk-ai-verdict"></strong>
+          <span id="tk-ai-readiness"></span>
+        </div>
+        <p id="tk-ai-summary"></p>
+        <div class="tk-ai-cols">
+          <div>
+            <strong>Syntax &amp; Typo Slips Caught</strong>
+            <ul id="tk-ai-syntax-ul"></ul>
+          </div>
+          <div>
+            <strong>Logic / Edge Case Gaps</strong>
+            <ul id="tk-ai-logic-ul"></ul>
+          </div>
+        </div>
+        <p class="tk-ai-next" id="tk-ai-next"></p>
+      </div>
+    </div>
+
+    <!-- Reel Closer Card: Pen & Paper + Next Tools -->
+    <div class="tk-closer-card">
+      <div>
+        <span class="pill pill-lime">REEL CLOSER · PEN &amp; PAPER TEST</span>
+        <h3>Asli Coder Pen aur Paper par bhi bina colors ke poora code sahi likh deta hai.</h3>
+        <p>
+          Pauses kam karne ke liye code likhne se pehle 60 seconds paper ya rough pad par dry-run lock karo—fir raw notepad par type karo.
+        </p>
+        <div class="tk-closer-links">
+          <a href="/dryrun" class="btn btn-secondary btn-sm">Fast Dry-Run Playbook →</a>
+          <a href="/mockkaro" class="btn btn-secondary btn-sm">⌘ Try Timed MockKaro OA</a>
+          <button type="button" class="btn btn-primary btn-sm" id="tk-retry-btn">Start Another Raw Drill →</button>
+        </div>
+      </div>
+      <a
+        href="https://dl.flipkart.com/s/gQl3e3uuuN"
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        data-product="lcd-tablet-typekaro"
+        class="tk-pad-pick"
+      >
+        <img src="/assets/products/lcd-tablet.jpg" alt="16-inch Erase-in-1-Tap LCD Writing Pad" loading="lazy" />
+        <div>
+          <span class="tk-pad-kicker">PEN &amp; PAPER DESK HACK</span>
+          <strong>16" Erase-in-1-Tap LCD Pad</strong>
+          <span>Outline logic before touching keyboard → zero 30s freezes. Check Flipkart ↗</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const PRESETS: Record<string, { title: string; prompt: string }> = {
+    twosum: {
+      title: 'Two Sum',
+      prompt:
+        'Two Sum (No Autocomplete Drill)\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may not use the same element twice.\nExample: nums = [2, 7, 11, 15], target = 9 -> [0, 1]\nConstraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.',
+    },
+    parens: {
+      title: 'Valid Parentheses',
+      prompt:
+        'Valid Parentheses (Syntax Precision Test)\nGiven a string s containing just the characters (, ), {, }, [ and ], determine if the input string is valid.\nOpen brackets must be closed by the same type of brackets and in the correct order.\nConstraints: 1 <= s.length <= 10^4.',
+    },
+    intervals: {
+      title: 'Merge Intervals',
+      prompt:
+        'Merge Intervals (Sorting + Edge Cases)\nGiven an array of intervals where intervals[i] = [start_i, end_i], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.\nExample: [[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]].',
+    },
+    koko: {
+      title: 'Koko Eating Bananas',
+      prompt:
+        'Koko Eating Bananas (Overflow & Binary Search Test)\nKoko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. Guards return in h hours.\nReturn the minimum integer speed k such that she can eat all the bananas within h hours.\nConstraints: 1 <= piles.length <= 10^4, piles.length <= h <= 10^9.',
+    },
+  };
+
+  interface PauseEvent {
+    atSec: number;
+    durationMs: number;
+    lineNum: number;
+    linePreview: string;
+    kind: string;
+  }
+
+  interface ActivitySegment {
+    kind: 'typing' | 'thinking' | 'flag';
+    durationMs: number;
+  }
+
+  const KEY_STORAGE = 'mockkaro_gemini_key';
+  const THINK_GAP_MS = 2000;
+  const LOG_PAUSE_MS = 8000;
+  const WARN_PAUSE_MS = 15000;
+  const AI_FLAG_PAUSE_MS = 30000;
+
+  const setupEl = document.getElementById('tk-setup');
+  const wsEl = document.getElementById('tk-workspace');
+  const repEl = document.getElementById('tk-report');
+
+  const problemIn = document.getElementById('tk-problem') as HTMLTextAreaElement | null;
+  const langSelect = document.getElementById('tk-lang') as HTMLSelectElement | null;
+  const keyIn = document.getElementById('tk-apikey') as HTMLInputElement | null;
+  const rememberCheck = document.getElementById('tk-remember-key') as HTMLInputElement | null;
+  const strictPasteCheck = document.getElementById('tk-strict-paste') as HTMLInputElement | null;
+
+  const wsProblemText = document.getElementById('tk-ws-problem-text');
+  const wsLangTag = document.getElementById('tk-ws-lang-tag');
+  const wsNotice = document.getElementById('tk-ws-notice');
+  const promptPane = document.getElementById('tk-prompt-pane');
+  const wsGrid = document.getElementById('tk-ws-grid');
+  const togglePromptBtn = document.getElementById('tk-toggle-prompt');
+  const notepad = document.getElementById('tk-notepad') as HTMLTextAreaElement | null;
+
+  const liveTotalEl = document.getElementById('tk-live-total');
+  const liveIdleEl = document.getElementById('tk-live-idle');
+  const idlePillEl = document.getElementById('tk-idle-pill');
+  const liveBsEl = document.getElementById('tk-live-bs');
+  const liveCursorEl = document.getElementById('tk-live-cursor');
+
+  // State
+  let tickInterval: number | undefined;
+  let sessionActive = false;
+  let sessionStartTs = 0;
+  let lastActivityTs = 0;
+  let hasTypedOnce = false;
+  let activeTypingMs = 0;
+  let thinkingMs = 0;
+  let backspaces = 0;
+  let totalKeysPressed = 0;
+  let pasteAttempts = 0;
+  let pauses: PauseEvent[] = [];
+  let segments: ActivitySegment[] = [];
+  let finalSnapshot: {
+    problem: string;
+    lang: string;
+    code: string;
+    totalMs: number;
+    typingMs: number;
+    thinkingMs: number;
+    pauses: PauseEvent[];
+    backspaces: number;
+    totalKeysPressed: number;
+    pasteAttempts: number;
+  } | null = null;
+
+  // Load saved Gemini key if available
+  try {
+    const saved = localStorage.getItem(KEY_STORAGE);
+    if (saved && keyIn) keyIn.value = saved;
+  } catch {}
+
+  document.getElementById('tk-toggle-key')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    if (!keyIn) return;
+    const hidden = keyIn.type === 'password';
+    keyIn.type = hidden ? 'text' : 'password';
+    btn.textContent = hidden ? 'Hide' : 'Show';
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.tk-chip[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.preset || 'twosum';
+      const item = PRESETS[id];
+      if (item && problemIn) {
+        problemIn.value = item.prompt;
+        document.querySelectorAll('.tk-chip[data-preset]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    });
+  });
+
+  function formatMMSS(sec: number): string {
+    const s = Math.max(0, Math.floor(sec));
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  function formatDurationHuman(ms: number): string {
+    const totalSec = ms / 1000;
+    if (totalSec < 60) return `${totalSec.toFixed(1)}s`;
+    const m = Math.floor(totalSec / 60);
+    const s = Math.round(totalSec % 60);
+    return `${m}m ${s}s`;
+  }
+
+  function escapeHtml(text: string): string {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function setFullscreen(active: boolean) {
+    document.body.classList.toggle('typekaro-active', active);
+    if (active) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }
+
+  function flashNotice(msg: string) {
+    if (!wsNotice) return;
+    wsNotice.textContent = msg;
+    wsNotice.hidden = false;
+    window.setTimeout(() => {
+      if (wsNotice) wsNotice.hidden = true;
+    }, 3200);
+  }
+
+  function getLineContext(value: string, cursorPos: number): { lineNum: number; preview: string } {
+    const safePos = Math.max(0, Math.min(value.length, cursorPos));
+    const before = value.slice(0, safePos);
+    const linesBefore = before.split('\n');
+    const lineNum = linesBefore.length;
+    const allLines = value.split('\n');
+    const lineRaw = (allLines[lineNum - 1] || '').trim();
+    const prevRaw = lineNum > 1 ? (allLines[lineNum - 2] || '').trim() : '';
+    const snippet = lineRaw || prevRaw || '(start of notepad)';
+    return {
+      lineNum,
+      preview: snippet.length > 52 ? `${snippet.slice(0, 52)}...` : snippet,
+    };
+  }
+
+  function updateCursorStatus() {
+    if (!notepad || !liveCursorEl) return;
+    const { lineNum } = getLineContext(notepad.value, notepad.selectionStart || 0);
+    liveCursorEl.textContent = `Ln ${lineNum} · ${notepad.value.length} chars`;
+  }
+
+  function updateLiveTelemetryUI() {
+    if (!sessionActive) return;
+    const now = Date.now();
+    const totalSec = (now - sessionStartTs) / 1000;
+    const idleMs = now - lastActivityTs;
+    const idleSec = idleMs / 1000;
+
+    if (liveTotalEl) liveTotalEl.textContent = formatMMSS(totalSec);
+    if (liveIdleEl) liveIdleEl.textContent = `${idleSec.toFixed(1)}s`;
+    if (liveBsEl) liveBsEl.textContent = String(backspaces);
+
+    if (idlePillEl) {
+      idlePillEl.classList.toggle('is-warn', idleMs >= WARN_PAUSE_MS && idleMs < AI_FLAG_PAUSE_MS);
+      idlePillEl.classList.toggle('is-danger', idleMs >= AI_FLAG_PAUSE_MS);
+    }
+  }
+
+  function recordActivityGap(now: number, countAsEdit: boolean) {
+    if (!sessionActive) return;
+    const delta = Math.max(0, now - lastActivityTs);
+
+    if (!hasTypedOnce) {
+      thinkingMs += delta;
+      if (delta >= LOG_PAUSE_MS && notepad) {
+        const ctx = getLineContext(notepad.value, notepad.selectionStart || 0);
+        pauses.push({
+          atSec: 0,
+          durationMs: delta,
+          lineNum: ctx.lineNum,
+          linePreview: 'Initial blank screen / thinking before line 1',
+          kind: 'Pre-Code Think',
+        });
+      }
+      if (delta > 0) {
+        segments.push({
+          kind: delta >= AI_FLAG_PAUSE_MS ? 'flag' : 'thinking',
+          durationMs: delta,
+        });
+      }
+      hasTypedOnce = true;
+    } else if (delta > THINK_GAP_MS) {
+      thinkingMs += delta;
+      if (delta >= LOG_PAUSE_MS && notepad) {
+        const ctx = getLineContext(notepad.value, notepad.selectionStart || 0);
+        pauses.push({
+          atSec: Math.max(0, Math.round((lastActivityTs - sessionStartTs) / 1000)),
+          durationMs: delta,
+          lineNum: ctx.lineNum,
+          linePreview: ctx.preview,
+          kind: delta >= AI_FLAG_PAUSE_MS ? '30s+ Silent Freeze' : 'Mid-Code Pause',
+        });
+      }
+      segments.push({
+        kind: delta >= AI_FLAG_PAUSE_MS ? 'flag' : 'thinking',
+        durationMs: delta,
+      });
+    } else if (delta > 0) {
+      activeTypingMs += delta;
+      segments.push({ kind: 'typing', durationMs: delta });
+    }
+
+    if (countAsEdit) {
+      totalKeysPressed++;
+    }
+    lastActivityTs = now;
+  }
+
+  // Start Session
+  document.getElementById('tk-start-btn')?.addEventListener('click', () => {
+    const problemText = (problemIn?.value || '').trim();
+    if (!problemText) {
+      alert('Please enter or pick a coding problem first.');
+      return;
+    }
+
+    const apiKey = (keyIn?.value || '').trim();
+    try {
+      if (rememberCheck?.checked && apiKey) {
+        localStorage.setItem(KEY_STORAGE, apiKey);
+      } else if (!rememberCheck?.checked) {
+        localStorage.removeItem(KEY_STORAGE);
+      }
+    } catch {}
+
+    if (wsProblemText) wsProblemText.textContent = problemText;
+    if (wsLangTag && langSelect) wsLangTag.textContent = langSelect.value;
+
+    if (notepad) notepad.value = '';
+    if (promptPane) promptPane.hidden = false;
+    if (wsGrid) wsGrid.classList.remove('is-prompt-hidden');
+    if (togglePromptBtn) togglePromptBtn.textContent = 'Hide Question';
+
+    sessionStartTs = Date.now();
+    lastActivityTs = sessionStartTs;
+    hasTypedOnce = false;
+    activeTypingMs = 0;
+    thinkingMs = 0;
+    backspaces = 0;
+    totalKeysPressed = 0;
+    pasteAttempts = 0;
+    pauses = [];
+    segments = [];
+    sessionActive = true;
+
+    if (setupEl) setupEl.hidden = true;
+    if (repEl) repEl.hidden = true;
+    if (wsEl) wsEl.hidden = false;
+    setFullscreen(true);
+    updateCursorStatus();
+    updateLiveTelemetryUI();
+
+    window.clearInterval(tickInterval);
+    tickInterval = window.setInterval(updateLiveTelemetryUI, 250);
+    window.setTimeout(() => notepad?.focus(), 60);
+  });
+
+  togglePromptBtn?.addEventListener('click', () => {
+    if (!promptPane || !togglePromptBtn || !wsGrid) return;
+    const hide = !promptPane.hidden;
+    promptPane.hidden = hide;
+    wsGrid.classList.toggle('is-prompt-hidden', hide);
+    togglePromptBtn.textContent = hide ? 'Show Question' : 'Hide Question';
+  });
+
+  // Notepad raw behavior: NO auto-pair, Tab = 4 spaces, paste blocked in Strict Mode, track backspaces
+  notepad?.addEventListener('keydown', (e) => {
+    if (!sessionActive) return;
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const start = notepad.selectionStart ?? 0;
+      const end = notepad.selectionEnd ?? 0;
+      notepad.value = notepad.value.slice(0, start) + '    ' + notepad.value.slice(end);
+      notepad.selectionStart = notepad.selectionEnd = start + 4;
+      recordActivityGap(Date.now(), true);
+      updateCursorStatus();
+      return;
+    }
+
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      backspaces++;
+    }
+
+    const isModifierOnly = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Escape'].includes(e.key);
+    if (!isModifierOnly) {
+      recordActivityGap(Date.now(), e.key.length === 1 || e.key === 'Enter' || e.key === 'Backspace');
+    }
+    window.requestAnimationFrame(updateCursorStatus);
+  });
+
+  notepad?.addEventListener('input', () => {
+    updateCursorStatus();
+  });
+
+  notepad?.addEventListener('click', updateCursorStatus);
+
+  notepad?.addEventListener('paste', (e) => {
+    if (!sessionActive) return;
+    if (strictPasteCheck?.checked) {
+      e.preventDefault();
+      pasteAttempts++;
+      flashNotice('External paste blocked — type every line raw so Notepad interviews never catch you.');
+    }
+  });
+
+  notepad?.addEventListener('drop', (e) => {
+    if (!sessionActive) return;
+    if (strictPasteCheck?.checked) {
+      e.preventDefault();
+      pasteAttempts++;
+      flashNotice('Drag-drop blocked in Raw Notepad mode.');
+    }
+  });
+
+  document.getElementById('tk-exit-btn')?.addEventListener('click', () => {
+    if (sessionActive && notepad && notepad.value.trim().length > 0) {
+      const ok = window.confirm('Discard current notepad session and return to setup?');
+      if (!ok) return;
+    }
+    sessionActive = false;
+    window.clearInterval(tickInterval);
+    setFullscreen(false);
+    if (wsEl) wsEl.hidden = true;
+    if (setupEl) setupEl.hidden = false;
+  });
+
+  function runStaticRawSyntaxCheck(code: string, lang: string): { status: 'pass' | 'warn'; title: string; detail: string }[] {
+    const checks: { status: 'pass' | 'warn'; title: string; detail: string }[] = [];
+    const trimmed = code.trim();
+
+    if (!trimmed) {
+      return [
+        {
+          status: 'warn',
+          title: 'Empty Notepad Submitted',
+          detail: 'You submitted 0 lines. Type at least a skeleton & base case before submitting.',
+        },
+      ];
+    }
+
+    // 1. Bracket balance ignoring strings & single-line comments
+    const pairs: Record<string, string> = { '(': ')', '{': '}', '[': ']' };
+    const closing: Record<string, string> = { ')': '(', '}': '{', ']': '[' };
+    const stack: { ch: string; line: number }[] = [];
+    let line = 1;
+    let inSingle = false;
+    let inDouble = false;
+    let escaped = false;
+    let mismatchMsg = '';
+
+    for (let i = 0; i < code.length; i++) {
+      const ch = code[i];
+      if (ch === '\n') {
+        line++;
+        inSingle = false;
+        inDouble = false;
+        escaped = false;
+        continue;
+      }
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\') {
+        escaped = true;
+        continue;
+      }
+      if (!inDouble && ch === "'" && !inSingle) {
+        inSingle = true;
+        continue;
+      } else if (inSingle && ch === "'") {
+        inSingle = false;
+        continue;
+      }
+      if (!inSingle && ch === '"' && !inDouble) {
+        inDouble = true;
+        continue;
+      } else if (inDouble && ch === '"') {
+        inDouble = false;
+        continue;
+      }
+      if (inSingle || inDouble) continue;
+
+      if (ch === '/' && code[i + 1] === '/') {
+        while (i < code.length && code[i] !== '\n') i++;
+        i--;
+        continue;
+      }
+      if (lang === 'Python' && ch === '#') {
+        while (i < code.length && code[i] !== '\n') i++;
+        i--;
+        continue;
+      }
+
+      if (pairs[ch]) {
+        stack.push({ ch, line });
+      } else if (closing[ch]) {
+        const top = stack.pop();
+        if (!top || top.ch !== closing[ch]) {
+          mismatchMsg = `Extra or mismatched "${ch}" on line ${line}.`;
+          break;
+        }
+      }
+    }
+
+    if (mismatchMsg) {
+      checks.push({ status: 'warn', title: 'Bracket / Brace Mismatch', detail: mismatchMsg });
+    } else if (stack.length > 0) {
+      const unclosed = stack[stack.length - 1];
+      checks.push({
+        status: 'warn',
+        title: 'Unclosed Bracket Detected',
+        detail: `"${unclosed.ch}" opened on line ${unclosed.line} was never closed.`,
+      });
+    } else {
+      checks.push({
+        status: 'pass',
+        title: 'Brackets & Braces Balanced',
+        detail: 'All (), {}, and [] closed properly without auto-pair assistance.',
+      });
+    }
+
+    // 2. Semicolon check for C++ / Java
+    if (lang === 'C++' || lang === 'Java') {
+      const lines = code.split('\n');
+      const suspiciousLines: number[] = [];
+      lines.forEach((rawLine, idx) => {
+        const t = rawLine.trim();
+        if (!t) return;
+        if (t.startsWith('//') || t.startsWith('/*') || t.startsWith('*') || t.startsWith('#') || t.startsWith('@')) return;
+        if (/^(if|else|for|while|switch|class|struct|public|private|protected)\b/.test(t)) return;
+        if (t.endsWith(';') || t.endsWith('{') || t.endsWith('}') || t.endsWith(':') || t.endsWith(',')) return;
+        if (/\)\s*$/.test(t) && /\b(if|for|while|catch)\b/.test(t)) return;
+        // Likely statement or return missing semicolon
+        if (/\breturn\b|=|cout|System\.out|\+\+|--|\)/.test(t)) {
+          suspiciousLines.push(idx + 1);
+        }
+      });
+
+      if (suspiciousLines.length > 0) {
+        checks.push({
+          status: 'warn',
+          title: `Possible Missing Semicolon (${lang})`,
+          detail: `Check line(s): ${suspiciousLines.slice(0, 5).join(', ')} (IDE autocomplete usually warns you, Notepad won't).`,
+        });
+      } else {
+        checks.push({
+          status: 'pass',
+          title: `${lang} Semicolons Look Clean`,
+          detail: 'No obvious missing-semicolon lines spotted.',
+        });
+      }
+    }
+
+    // 3. Python colon / indentation check
+    if (lang === 'Python') {
+      const missingColons: number[] = [];
+      code.split('\n').forEach((rawLine, idx) => {
+        const t = rawLine.trim();
+        if (!t || t.startsWith('#')) return;
+        if (/^(def|class|if|elif|else|for|while|try|except|finally)\b/.test(t) && !t.endsWith(':')) {
+          missingColons.push(idx + 1);
+        }
+      });
+      if (missingColons.length > 0) {
+        checks.push({
+          status: 'warn',
+          title: 'Missing Python Colon (:)',
+          detail: `Check header line(s): ${missingColons.join(', ')}.`,
+        });
+      } else {
+        checks.push({
+          status: 'pass',
+          title: 'Python Block Colons Clean',
+          detail: 'Function, loop, and conditional headers end with ":" cleanly.',
+        });
+      }
+    }
+
+    return checks;
+  }
+
+  function renderTelemetryReport() {
+    if (!finalSnapshot) return;
+    const { code, lang, totalMs, typingMs, thinkingMs, pauses: logPauses, backspaces: bsCount, totalKeysPressed: keyCount } = finalSnapshot;
+
+    const totalSec = Math.max(1, totalMs / 1000);
+    const typingPct = Math.round((typingMs / Math.max(1, totalMs)) * 100);
+    const thinkingPct = 100 - typingPct;
+    const flagPauses = logPauses.filter((p) => p.durationMs >= AI_FLAG_PAUSE_MS);
+    const warnPauses = logPauses.filter((p) => p.durationMs >= WARN_PAUSE_MS && p.durationMs < AI_FLAG_PAUSE_MS);
+
+    const wordsApprox = Math.max(0, code.trim().length / 5);
+    const wpm = totalSec >= 5 ? Math.round(wordsApprox / (totalSec / 60)) : 0;
+    const mistakeRate = keyCount > 0 ? Math.round((bsCount / Math.max(1, keyCount)) * 100) : 0;
+
+    // Verdict computation matching the Reel's core thesis
+    const bannerEl = document.getElementById('tk-verdict-banner');
+    const verdictEl = document.getElementById('tk-rep-verdict');
+    const badgeEl = document.getElementById('tk-rep-badge');
+    const summaryEl = document.getElementById('tk-rep-summary');
+
+    if (bannerEl) {
+      bannerEl.classList.remove('verdict-clean', 'verdict-warn', 'verdict-danger');
+    }
+
+    if (!code.trim()) {
+      bannerEl?.classList.add('verdict-danger');
+      if (verdictEl) verdictEl.textContent = 'BLANK FREEZE';
+      if (badgeEl) badgeEl.textContent = 'NO CODE SUBMITTED';
+      if (summaryEl) {
+        summaryEl.textContent = 'Blank notepad submit hua. LeetCode hints ke bina start karne mein muscle-memory gap hai — daily 1 question yahan zero colors ke saath solve karo.';
+      }
+    } else if (flagPauses.length > 0) {
+      bannerEl?.classList.add('verdict-danger');
+      if (verdictEl) verdictEl.textContent = `AI-FLAG RISK · ${flagPauses.length}× 30s+ PAUSE`;
+      if (badgeEl) badgeEl.textContent = 'SILENT FREEZE SPOTTED';
+      if (summaryEl) {
+        summaryEl.textContent = `Tumne coding ke beech ${flagPauses.length} baar 30+ seconds ka silent pause liya. Real Notepad interview mein itni der chup rehne par interviewer ko AI lookup ka shak hota hai — next drill mein pause lines par speak-aloud practice karo.`;
+      }
+    } else if (warnPauses.length > 0 || logPauses.length >= 2) {
+      bannerEl?.classList.add('verdict-warn');
+      if (verdictEl) verdictEl.textContent = `HESITATION SPOTTED · ${logPauses.length} PAUSES`;
+      if (badgeEl) badgeEl.textContent = 'BORDERLINE FLOW';
+      if (summaryEl) {
+        summaryEl.textContent = `Zero 30s+ critical freeze, par ${logPauses.length} noticeable gaps (8–29s) mile aur ${bsCount} backspaces (${mistakeRate}% edit ratio). Thoda aur raw muscle memory sharpen karo.`;
+      }
+    } else {
+      bannerEl?.classList.add('verdict-clean');
+      if (verdictEl) verdictEl.textContent = 'NATURAL CODER FLOW';
+      if (badgeEl) badgeEl.textContent = 'ZERO 30s+ AI FLAGS';
+      if (summaryEl) {
+        summaryEl.textContent = `Solid notepad composure! Zero 30-second silent freezes, ${thinkingPct}% thinking / ${typingPct}% steady typing split. Interviewer ko 100% genuine coding flow dikhega.`;
+      }
+    }
+
+    const setTxt = (id: string, val: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setTxt('tk-rep-total', formatMMSS(totalSec));
+    setTxt('tk-rep-think', `${formatDurationHuman(thinkingMs)} (${thinkingPct}%)`);
+    setTxt('tk-rep-type', `${formatDurationHuman(typingMs)} (${typingPct}%)`);
+    setTxt('tk-rep-pauses', `${logPauses.length} (${flagPauses.length} >=30s)`);
+    setTxt('tk-rep-mistakes', `${bsCount} (${mistakeRate}%)`);
+    setTxt('tk-rep-wpm', `${wpm} WPM`);
+
+    setTxt('tk-split-label', `${thinkingPct}% Thinking · ${typingPct}% Typing`);
+    const barType = document.getElementById('tk-bar-typing') as HTMLElement | null;
+    const barThink = document.getElementById('tk-bar-thinking') as HTMLElement | null;
+    if (barType) barType.style.width = `${typingPct}%`;
+    if (barThink) barThink.style.width = `${thinkingPct}%`;
+
+    const stripEl = document.getElementById('tk-timeline-strip');
+    if (stripEl) {
+      if (!segments.length) {
+        stripEl.innerHTML = '<div class="tk-tl-seg seg-think" style="width:100%"></div>';
+      } else {
+        const sumMs = Math.max(1, segments.reduce((a, s) => a + s.durationMs, 0));
+        stripEl.innerHTML = segments
+          .map((seg) => {
+            const pct = Math.max(0.6, (seg.durationMs / sumMs) * 100);
+            const cls = seg.kind === 'flag' ? 'seg-flag' : seg.kind === 'thinking' ? 'seg-think' : 'seg-type';
+            return `<span class="tk-tl-seg ${cls}" style="width:${pct.toFixed(2)}%" title="${seg.kind}: ${formatDurationHuman(seg.durationMs)}"></span>`;
+          })
+          .join('');
+      }
+    }
+
+    // Pause Log
+    const pauseLogEl = document.getElementById('tk-pause-log');
+    if (pauseLogEl) {
+      if (!logPauses.length) {
+        pauseLogEl.innerHTML = `
+          <div class="tk-pause-empty">
+            <strong>Zero Long Pauses (&gt;= 8s) Detected</strong>
+            <p>Tumne bina kisi lambe silent freeze ke flow maintain kiya.</p>
+          </div>`;
+      } else {
+        pauseLogEl.innerHTML = logPauses
+          .map((p) => {
+            const isCrit = p.durationMs >= AI_FLAG_PAUSE_MS;
+            const isWarn = p.durationMs >= WARN_PAUSE_MS && !isCrit;
+            const badgeCls = isCrit ? 'p-crit' : isWarn ? 'p-warn' : 'p-mild';
+            const badgeTxt = isCrit ? '30s+ AI-FLAG RISK' : isWarn ? '15–29s HESITATION' : '8–14s THINK GAP';
+            return `
+              <div class="tk-pause-row">
+                <div class="tk-pause-top">
+                  <span class="tk-pause-badge ${badgeCls}">${badgeTxt}</span>
+                  <strong>${(p.durationMs / 1000).toFixed(1)}s pause</strong>
+                  <span class="tk-pause-at">@ ${formatMMSS(p.atSec)} · Line ${p.lineNum}</span>
+                </div>
+                <code>${escapeHtml(p.kind)}: ${escapeHtml(p.linePreview)}</code>
+              </div>`;
+          })
+          .join('');
+      }
+    }
+
+    // Static syntax check
+    const syntaxEl = document.getElementById('tk-syntax-checks');
+    if (syntaxEl) {
+      const checks = runStaticRawSyntaxCheck(code, lang);
+      syntaxEl.innerHTML = checks
+        .map(
+          (c) => `
+          <div class="tk-syn-item syn-${c.status}">
+            <strong>${c.status === 'pass' ? '✓' : '⚠'} ${escapeHtml(c.title)}</strong>
+            <p>${escapeHtml(c.detail)}</p>
+          </div>`
+        )
+        .join('');
+    }
+
+    // Raw code replay
+    const linesCount = code.trim() ? code.split('\n').length : 0;
+    setTxt('tk-rep-lines', `${linesCount} lines · ${code.length} chars`);
+    const repCodeEl = document.getElementById('tk-rep-code');
+    if (repCodeEl) {
+      repCodeEl.textContent = code.trim()
+        ? code
+            .split('\n')
+            .map((ln, idx) => `${String(idx + 1).padStart(2, '0')} | ${ln}`)
+            .join('\n')
+        : '// [Empty submission]';
+    }
+  }
+
+  document.getElementById('tk-submit-btn')?.addEventListener('click', () => {
+    if (!sessionActive || !notepad) return;
+    const now = Date.now();
+    const tailGap = Math.max(0, now - lastActivityTs);
+
+    if (tailGap > THINK_GAP_MS) {
+      thinkingMs += tailGap;
+      if (tailGap >= LOG_PAUSE_MS) {
+        const ctx = getLineContext(notepad.value, notepad.selectionStart || 0);
+        pauses.push({
+          atSec: Math.max(0, Math.round((lastActivityTs - sessionStartTs) / 1000)),
+          durationMs: tailGap,
+          lineNum: ctx.lineNum,
+          linePreview: ctx.preview,
+          kind: tailGap >= AI_FLAG_PAUSE_MS ? '30s+ Pre-Submit Freeze' : 'Final Check Pause',
+        });
+      }
+      segments.push({
+        kind: tailGap >= AI_FLAG_PAUSE_MS ? 'flag' : 'thinking',
+        durationMs: tailGap,
+      });
+    } else if (tailGap > 0) {
+      activeTypingMs += tailGap;
+      segments.push({ kind: 'typing', durationMs: tailGap });
+    }
+
+    sessionActive = false;
+    window.clearInterval(tickInterval);
+    setFullscreen(false);
+
+    const totalMs = activeTypingMs + thinkingMs;
+    finalSnapshot = {
+      problem: (problemIn?.value || '').trim(),
+      lang: langSelect?.value || 'C++',
+      code: notepad.value,
+      totalMs,
+      typingMs: activeTypingMs,
+      thinkingMs,
+      pauses: [...pauses],
+      backspaces,
+      totalKeysPressed,
+      pasteAttempts,
+    };
+
+    if (wsEl) wsEl.hidden = true;
+    if (repEl) repEl.hidden = false;
+    const aiResEl = document.getElementById('tk-ai-result');
+    const aiErrEl = document.getElementById('tk-ai-error');
+    if (aiResEl) aiResEl.hidden = true;
+    if (aiErrEl) aiErrEl.hidden = true;
+
+    renderTelemetryReport();
+
+    // Auto-run Gemini Raw Audit only if user saved a key
+    const apiKey = (keyIn?.value || '').trim();
+    if (apiKey && finalSnapshot.code.trim()) {
+      runGeminiRawAudit();
+    }
+  });
+
+  document.getElementById('tk-retry-btn')?.addEventListener('click', () => {
+    window.clearInterval(tickInterval);
+    setFullscreen(false);
+    if (repEl) repEl.hidden = true;
+    if (setupEl) setupEl.hidden = false;
+  });
+
+  function buildRawAuditPrompt(): string {
+    if (!finalSnapshot) return '';
+    const { problem, lang, code, totalMs, typingMs, thinkingMs, pauses: logPauses, backspaces: bs } = finalSnapshot;
+    const pauseSummary = logPauses.length
+      ? logPauses.map((p) => `- @ ${formatMMSS(p.atSec)}: ${(p.durationMs / 1000).toFixed(1)}s on Line ${p.lineNum} ("${p.linePreview}")`).join('\n')
+      : 'None >= 8s';
+
+    return `You are a strict Senior Software Engineer auditing a candidate's RAW NOTEPAD coding round (written with ZERO syntax highlighting, ZERO autocomplete, and ZERO auto-closing brackets).
+
+PROBLEM:
+${problem}
+
+TARGET LANGUAGE: ${lang}
+TELEMETRY:
+- Total Duration: ${formatMMSS(totalMs / 1000)}
+- Thinking Time: ${formatDurationHuman(thinkingMs)} | Active Typing Time: ${formatDurationHuman(typingMs)}
+- Backspaces/Edits: ${bs}
+- Long Pauses (>=8s):
+${pauseSummary}
+
+RAW SUBMITTED CODE:
+${code.trim() || '[BLANK SUBMISSION]'}
+
+Audit for:
+1. Real syntax mistakes a developer misses when syntax highlighting & autocomplete are turned off (typos, braces, types, imports, missing semicolons).
+2. Logic bugs, off-by-one errors, integer overflow, or missing edge cases.
+3. Why any pauses happened and how to practice smoothly on notepad/paper.
+
+RETURN ONLY VALID JSON:
+{
+  "verdict": "<short verdict like 'Hireable Raw Syntax' / 'Needs Syntax & Pause Drill'>",
+  "interviewReadiness": "<e.g. '8/10 Notepad Ready'>",
+  "summary": "<2 crisp sentences>",
+  "syntaxSlips": ["<exact line or typo caught, or 'Zero syntax errors'>"],
+  "logicGaps": ["<edge case or complexity note>"],
+  "nextStep": "<1 concrete daily drill advice>"
+}`;
+  }
+
+  const RAW_AUDIT_SCHEMA = {
+    type: 'object',
+    properties: {
+      verdict: { type: 'string' },
+      interviewReadiness: { type: 'string' },
+      summary: { type: 'string' },
+      syntaxSlips: { type: 'array', items: { type: 'string' } },
+      logicGaps: { type: 'array', items: { type: 'string' } },
+      nextStep: { type: 'string' },
+    },
+    required: ['verdict', 'interviewReadiness', 'summary', 'syntaxSlips', 'logicGaps', 'nextStep'],
+  };
+
+  function parseJsonText(raw: string) {
+    const cleaned = String(raw || '')
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/```$/i, '')
+      .trim();
+    return JSON.parse(cleaned);
+  }
+
+  function extractInteractionText(data: any): string {
+    if (typeof data?.output_text === 'string' && data.output_text.trim()) return data.output_text;
+    if (Array.isArray(data?.steps)) {
+      const modelSteps = data.steps.filter((s: any) => s?.type === 'model_output' && Array.isArray(s?.content));
+      for (let i = modelSteps.length - 1; i >= 0; i--) {
+        const joined = modelSteps[i].content
+          .filter((c: any) => c?.type === 'text' && typeof c?.text === 'string')
+          .map((c: any) => c.text)
+          .join('');
+        if (joined.trim()) return joined;
+      }
+    }
+    return '';
+  }
+
+  async function callGeminiAudit(apiKey: string, prompt: string) {
+    const models = ['gemini-helium', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+    const errs: string[] = [];
+
+    for (const model of models) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model,
+              input: prompt,
+              store: false,
+              generation_config: { temperature: 0.2 },
+              response_format: {
+                type: 'text',
+                mime_type: 'application/json',
+                schema: RAW_AUDIT_SCHEMA,
+              },
+            }),
+          }
+        );
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data?.error?.message || `HTTP ${res.status}`;
+          if (res.status === 401 || res.status === 403 || res.status === 429) throw new Error(msg);
+          throw new Error(msg);
+        }
+        return parseJsonText(extractInteractionText(data));
+      } catch (err: any) {
+        const msg = err instanceof Error ? err.message : String(err);
+        errs.push(`${model}: ${msg}`);
+        if (/api[_\s]?key.*invalid/i.test(msg)) throw err;
+        try {
+          const res2 = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.2, responseMimeType: 'application/json' },
+              }),
+            }
+          );
+          const data2 = await res2.json().catch(() => ({}));
+          if (!res2.ok) throw new Error(data2?.error?.message || `HTTP ${res2.status}`);
+          return parseJsonText(data2?.candidates?.[0]?.content?.parts?.[0]?.text || '');
+        } catch (err2: any) {
+          errs.push(err2 instanceof Error ? err2.message : String(err2));
+        }
+      }
+    }
+    throw new Error(errs.join(' | '));
+  }
+
+  async function runGeminiRawAudit() {
+    const loadEl = document.getElementById('tk-ai-loading');
+    const errEl = document.getElementById('tk-ai-error');
+    const resEl = document.getElementById('tk-ai-result');
+    const apiKey = (keyIn?.value || '').trim();
+
+    if (!apiKey) {
+      if (errEl) {
+        errEl.hidden = false;
+        errEl.textContent = 'Optional: Paste your free Gemini API key (Step 3 on Setup, or copy prompt to ChatGPT/Gemini app). Your pause & syntax telemetry above already ran locally!';
+      }
+      return;
+    }
+
+    if (errEl) errEl.hidden = true;
+    if (resEl) resEl.hidden = true;
+    if (loadEl) loadEl.hidden = false;
+
+    try {
+      const out = await callGeminiAudit(apiKey, buildRawAuditPrompt());
+      if (loadEl) loadEl.hidden = true;
+      if (resEl) resEl.hidden = false;
+
+      const vEl = document.getElementById('tk-ai-verdict');
+      const rEl = document.getElementById('tk-ai-readiness');
+      const sEl = document.getElementById('tk-ai-summary');
+      const synUl = document.getElementById('tk-ai-syntax-ul');
+      const logUl = document.getElementById('tk-ai-logic-ul');
+      const nextEl = document.getElementById('tk-ai-next');
+
+      if (vEl) vEl.textContent = String(out.verdict || 'Raw Code Audited');
+      if (rEl) rEl.textContent = String(out.interviewReadiness || '');
+      if (sEl) sEl.textContent = String(out.summary || '');
+      if (synUl) {
+        const list = Array.isArray(out.syntaxSlips) && out.syntaxSlips.length ? out.syntaxSlips : ['No major syntax errors'];
+        synUl.innerHTML = list.map((x: string) => `<li>${escapeHtml(x)}</li>`).join('');
+      }
+      if (logUl) {
+        const list = Array.isArray(out.logicGaps) && out.logicGaps.length ? out.logicGaps : ['Clean logic'];
+        logUl.innerHTML = list.map((x: string) => `<li>${escapeHtml(x)}</li>`).join('');
+      }
+      if (nextEl) nextEl.textContent = `Next Drill: ${String(out.nextStep || '')}`;
+    } catch (err) {
+      if (loadEl) loadEl.hidden = true;
+      if (errEl) {
+        errEl.hidden = false;
+        errEl.textContent = err instanceof Error ? err.message : 'Gemini request failed.';
+      }
+    }
+  }
+
+  document.getElementById('tk-run-ai-btn')?.addEventListener('click', runGeminiRawAudit);
+
+  document.getElementById('tk-copy-audit-btn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(buildRawAuditPrompt());
+      btn.textContent = 'Prompt Copied!';
+      setTimeout(() => {
+        btn.textContent = 'Copy Audit Prompt';
+      }, 1700);
+    } catch {
+      btn.textContent = 'Copy Failed';
+    }
+  });
+</script>
+
+<style>
+  .typekaro-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.45rem;
+    background: #fffef4;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+  }
+
+  .typekaro-brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .typekaro-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .typekaro-top h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.7rem 0 0.4rem;
+    font-size: clamp(1.55rem, 3vw, 2.08rem);
+    line-height: 1.15;
+  }
+
+  .typekaro-sub {
+    margin: 0 0 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 66ch;
+  }
+
+  .tk-stage[hidden],
+  .tk-ws-notice[hidden],
+  .tk-ai-loading[hidden],
+  .tk-ai-error[hidden],
+  .tk-ai-result[hidden] {
+    display: none;
+  }
+
+  .tk-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-preset-label {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .tk-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: #141413;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .tk-chip:hover {
+    border-color: #141413;
+    background: #fff;
+  }
+
+  .tk-chip.active {
+    background: var(--accent-lime);
+    border-color: #141413;
+  }
+
+  .tk-field {
+    display: grid;
+    gap: 0.42rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-field label {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #141413;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .tk-field-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tk-hint,
+  .tk-key-link,
+  .tk-mini-note {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--text-muted);
+  }
+
+  .tk-key-link {
+    color: #141413;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .tk-field textarea,
+  .tk-field input[type='password'],
+  .tk-field input[type='text'],
+  .tk-select {
+    width: 100%;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.68rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .tk-field textarea:focus,
+  .tk-field input:focus,
+  .tk-select:focus {
+    outline: none;
+    border-color: #141413;
+    background: #ffffff;
+  }
+
+  .tk-config-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 1rem;
+  }
+
+  .tk-key-row {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .tk-eye-btn,
+  .tk-abort-btn,
+  .tk-drawer-btn {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: #141413;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .tk-save-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans) !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+    font-size: 0.8rem !important;
+    color: var(--text-secondary) !important;
+    cursor: pointer;
+  }
+
+  .tk-rules-card {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .tk-rule-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+
+  .tk-rule-toggle input {
+    margin-top: 0.25rem;
+    width: 17px;
+    height: 17px;
+    accent-color: #141413;
+    flex-shrink: 0;
+  }
+
+  .tk-rule-toggle strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #141413;
+    margin-bottom: 0.18rem;
+  }
+
+  .tk-rule-toggle span {
+    display: block;
+    font-size: 0.81rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .tk-start-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .tk-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* Fullscreen Raw Notepad Mode */
+  :global(body.typekaro-active) {
+    overflow: hidden !important;
+  }
+
+  :global(body.typekaro-active .site-header),
+  :global(body.typekaro-active .progress-track),
+  :global(body.typekaro-active .breadcrumb),
+  :global(body.typekaro-active .article-header),
+  :global(body.typekaro-active .habit-jumpbar),
+  :global(body.typekaro-active .article-toc),
+  :global(body.typekaro-active #guide-prose),
+  :global(body.typekaro-active #comments),
+  :global(body.typekaro-active .article-endcap),
+  :global(body.typekaro-active .site-footer),
+  :global(body.typekaro-active .copy-toast),
+  :global(body.typekaro-active .typekaro-top) {
+    display: none !important;
+  }
+
+  .tk-workspace-fullscreen:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100vw;
+    height: 100dvh;
+    background: var(--bg-canvas);
+    padding: 0.75rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .tk-ws-bar {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tk-ws-left,
+  .tk-ws-right,
+  .tk-ws-telemetry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tk-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    background: var(--bg-surface);
+    border: 1px solid #141413;
+    border-radius: 999px;
+    padding: 0.28rem 0.72rem;
+    font-family: var(--font-mono);
+  }
+
+  .tk-stat-pill span {
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .tk-stat-pill strong {
+    font-size: 0.84rem;
+    color: #141413;
+  }
+
+  .tk-idle-pill.is-warn {
+    background: #fef9c3;
+    border-color: #854d0e;
+  }
+
+  .tk-idle-pill.is-warn strong {
+    color: #854d0e;
+  }
+
+  .tk-idle-pill.is-danger {
+    background: #fee2e2;
+    border-color: #9f1d1d;
+  }
+
+  .tk-idle-pill.is-danger strong {
+    color: #9f1d1d;
+  }
+
+  .tk-ws-notice {
+    flex-shrink: 0;
+    background: #141413;
+    color: var(--accent-lime);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.48rem 0.85rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.6rem;
+  }
+
+  .tk-ws-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
+    gap: 0.85rem;
+  }
+
+  .tk-ws-grid.is-prompt-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tk-prompt-pane {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .tk-pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tk-pane-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .tk-lang-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0.14rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #141413;
+  }
+
+  .tk-problem-body {
+    white-space: pre-wrap;
+    font-size: 0.91rem;
+    line-height: 1.56;
+    color: var(--text-primary);
+  }
+
+  .tk-coach-box {
+    margin-top: auto;
+    background: #fffef4;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem;
+    font-size: 0.81rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+  }
+
+  .tk-coach-box strong {
+    display: block;
+    color: #141413;
+    font-size: 0.76rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .tk-coach-box p {
+    margin: 0;
+  }
+
+  .tk-notepad-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .tk-notepad-chrome {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    background: #eeece5;
+    border-bottom: 1px solid var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--text-secondary);
+  }
+
+  /* Pure zero-highlight raw notepad look */
+  .tk-notepad-area {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    border: none;
+    background: #ffffff;
+    color: #141413;
+    padding: 1rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    tab-size: 4;
+    resize: none;
+  }
+
+  .tk-notepad-area:focus {
+    outline: none;
+  }
+
+  /* Report Stage */
+  .tk-verdict-banner {
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-verdict-banner.verdict-clean {
+    background: #f7fde8;
+  }
+
+  .tk-verdict-banner.verdict-warn {
+    background: #fefce8;
+  }
+
+  .tk-verdict-banner.verdict-danger {
+    background: #fef2f2;
+  }
+
+  .tk-verdict-headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.35rem 0 0.45rem;
+  }
+
+  .tk-verdict-headline strong {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    color: #141413;
+  }
+
+  .tk-verdict-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: #141413;
+    color: var(--accent-lime);
+  }
+
+  .tk-verdict-banner p {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .tk-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .tk-kpi-box {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.62rem 0.75rem;
+  }
+
+  .tk-kpi-box span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .tk-kpi-box strong {
+    display: block;
+    margin-top: 0.16rem;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: #141413;
+  }
+
+  .tk-split-card,
+  .tk-panel,
+  .tk-ai-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-split-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+  }
+
+  .tk-split-head span {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-split-bar {
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid #141413;
+    background: #eeece5;
+  }
+
+  .tk-split-typing {
+    background: #141413;
+    height: 100%;
+  }
+
+  .tk-split-thinking {
+    background: var(--accent-lime);
+    height: 100%;
+  }
+
+  .tk-split-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-split-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 0.35rem;
+  }
+
+  .dot-type { background: #141413; }
+  .dot-think { background: var(--accent-lime); border: 1px solid #141413; }
+  .dot-flag { background: #dc2626; }
+
+  .tk-timeline-strip {
+    margin-top: 0.75rem;
+    height: 18px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--border-strong);
+    background: #eeece5;
+  }
+
+  :global(.tk-tl-seg) {
+    display: block;
+    height: 100%;
+  }
+
+  :global(.tk-tl-seg.seg-type) {
+    background: #141413;
+  }
+
+  :global(.tk-tl-seg.seg-think) {
+    background: #fde047;
+  }
+
+  :global(.tk-tl-seg.seg-flag) {
+    background: #dc2626;
+  }
+
+  .tk-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .tk-panel-head h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.25rem 0 0.75rem;
+    font-size: 1.32rem;
+  }
+
+  .tk-pause-list,
+  .tk-syntax-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  :global(.tk-pause-row),
+  :global(.tk-syn-item),
+  :global(.tk-pause-empty) {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.78rem;
+  }
+
+  :global(.tk-pause-top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.28rem;
+    font-size: 0.84rem;
+  }
+
+  :global(.tk-pause-badge) {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.14rem 0.44rem;
+    border-radius: 4px;
+  }
+
+  :global(.tk-pause-badge.p-crit) {
+    background: #fee2e2;
+    color: #9f1d1d;
+    border: 1px solid #fca5a5;
+  }
+
+  :global(.tk-pause-badge.p-warn) {
+    background: #fef9c3;
+    color: #854d0e;
+    border: 1px solid #fde047;
+  }
+
+  :global(.tk-pause-badge.p-mild) {
+    background: #e5e7eb;
+    color: #1f2937;
+  }
+
+  :global(.tk-pause-at) {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  :global(.tk-pause-row code) {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    word-break: break-word;
+  }
+
+  :global(.tk-syn-item strong),
+  :global(.tk-pause-empty strong) {
+    display: block;
+    font-size: 0.84rem;
+    margin-bottom: 0.15rem;
+  }
+
+  :global(.tk-syn-item.syn-warn) {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+
+  :global(.tk-syn-item p),
+  :global(.tk-pause-empty p) {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .tk-raw-replay {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-raw-replay summary {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #141413;
+  }
+
+  .tk-raw-replay pre {
+    margin: 0.75rem 0 0;
+    padding: 0.85rem;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    color: #141413;
+  }
+
+  .tk-ai-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .tk-ai-head h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.2rem 0 0;
+    font-size: 1.25rem;
+  }
+
+  .tk-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tk-ai-loading {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .tk-spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid var(--border-strong);
+    border-top-color: #141413;
+    animation: tkSpin 0.8s linear infinite;
+  }
+
+  @keyframes tkSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .tk-ai-error {
+    margin-top: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-ai-result {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .tk-ai-score-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .tk-ai-score-row strong {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  .tk-ai-score-row span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--accent-lime);
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid #141413;
+  }
+
+  .tk-ai-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0.75rem 0;
+  }
+
+  .tk-ai-cols strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .tk-ai-cols ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-ai-next {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #141413;
+  }
+
+  .tk-closer-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+    gap: 1rem;
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+  }
+
+  .tk-closer-card h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.55rem 0 0.35rem;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .tk-closer-card p {
+    margin: 0 0 0.85rem;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-closer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tk-pad-pick {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: #fffef4;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+
+  .tk-pad-pick:hover {
+    border-color: #141413;
+    transform: translateY(-2px);
+  }
+
+  .tk-pad-pick img {
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .tk-pad-kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .tk-pad-pick strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #141413;
+    margin: 0.14rem 0;
+  }
+
+  .tk-pad-pick span:last-child {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.38;
+  }
+
+  @media (max-width: 860px) {
+    .typekaro-shell {
+      padding: 1.05rem;
+    }
+
+    .tk-config-grid,
+    .tk-detail-grid,
+    .tk-ai-cols,
+    .tk-closer-card,
+    .tk-kpi-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tk-ws-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .tk-prompt-pane {
+      max-height: 28dvh;
+    }
+  }
+</style>

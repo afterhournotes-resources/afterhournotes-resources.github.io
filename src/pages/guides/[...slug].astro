@@ -12,6 +12,7 @@ import WeeklyRejectionAuditCalculator from '../../components/WeeklyRejectionAudi
 import Patterns18Tracker from '../../components/Patterns18Tracker.astro';
 import BruteToOptimalBridge from '../../components/BruteToOptimalBridge.astro';
 import Mockaro from '../../components/Mockaro.astro';
+import TypeKaro from '../../components/TypeKaro.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -88,6 +89,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'raw-notepad-typekaro' && (
+              <a href="#typekaro-tool" class="jump-pill is-active">
+                ⌨ TypeKaro Raw Notepad
+              </a>
+            )}
             {guide.id === 'january-placement-mockaro-oa' && (
               <a href="#mockaro-tool" class="jump-pill is-active">
                 ⌘ MockKaro Tool
@@ -121,6 +127,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === 'raw-notepad-typekaro' && <TypeKaro />}
         {guide.id === 'january-placement-mockaro-oa' && <Mockaro />}
         {guide.id === 'brute-to-optimal-4-steps' && <BruteToOptimalBridge />}
         {guide.id === '18-interview-patterns-2-questions' && <Patterns18Tracker />}

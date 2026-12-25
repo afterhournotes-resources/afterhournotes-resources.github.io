@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MockKaroLogo from '../components/MockKaroLogo.astro';
+import TypeKaroLogo from '../components/TypeKaroLogo.astro';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 const latestGuide = guides[0];
@@ -59,38 +60,41 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           </div>
         </div>
 
-        <!-- Right Bento Cell: HIGHLIGHTED MockKaro Flagship Spotlight (5 cols) -->
-        <aside class="bento-mockkaro" aria-label="MockKaro Featured Mock OA Tool">
+        <!-- Right Bento Cell: HIGHLIGHTED TypeKaro Flagship Spotlight (5 cols) -->
+        <aside class="bento-mockkaro" aria-label="TypeKaro Raw Notepad Tool">
           <div class="bento-cell-bar mk-spotlight-bar">
-            <span class="mk-featured-tag">FEATURED TOOL · LATEST REEL</span>
+            <span class="mk-featured-tag">NEW TOOL · LATEST REEL</span>
             <span class="cell-index">FIG. 01</span>
           </div>
 
           <div class="mk-spotlight-brand">
-            <MockKaroLogo size="lg" />
+            <TypeKaroLogo size="lg" />
           </div>
 
           <p class="mk-spotlight-desc">
-            Free <strong>fullscreen, proctored Mock OA simulator</strong>. Paste your questions, set a real timer, and get instant Gemini AI scoring on your <strong>Strong &amp; Weak concepts</strong>.
+            Zero syntax highlighting, zero autocomplete raw coding notepad. Submit code and expose <strong>30s+ silent freezes (AI-flag risk), Thinking vs Typing time, &amp; backspaces</strong>.
           </p>
 
-          <div class="mk-spec-bento" aria-label="Strict OA Specs">
+          <div class="mk-spec-bento" aria-label="Raw Notepad Specs">
             <div class="mk-spec-cell">
-              <span>TIMER</span>
-              <strong>No Pause</strong>
+              <span>COLORS</span>
+              <strong>0% Highlight</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>PROCTOR</span>
-              <strong>3-Strike</strong>
+              <span>TRACKS</span>
+              <strong>30s+ Pauses</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>AUDIT</span>
-              <strong>Gemini AI</strong>
+              <span>SPLIT</span>
+              <strong>Think vs Type</strong>
             </div>
           </div>
 
-          <a href="/mockkaro" class="btn btn-primary mk-launch-btn">
-            Launch MockKaro Free OA →
+          <a href="/typekaro" class="btn btn-primary mk-launch-btn">
+            Open TypeKaro Free Tool →
+          </a>
+          <a href="/mockkaro" class="tk-companion-link">
+            Also free: ⌘ <strong>MockKaro</strong> Timed Mock OA Simulator →
           </a>
         </aside>
       </div>
@@ -135,7 +139,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           <input
             id="guide-search"
             type="search"
-            placeholder="Search (MockKaro, 18 Patterns, Derive, C++)..."
+            placeholder="Search (TypeKaro, MockKaro, 18 Patterns, C++)..."
             aria-label="Search Reel resources"
           />
         </div>
@@ -157,23 +161,31 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       <div class="bento-matrix" id="guides-grid">
         {
           guides.map((guide, index) => {
+            const isTypeKaro = guide.id === 'raw-notepad-typekaro';
             const isMockKaro = guide.id === 'january-placement-mockaro-oa';
+            const isFeaturedTool = isTypeKaro || isMockKaro;
             return (
               <a
                 href={`/guides/${guide.id}`}
-                class={`bento-card ${isMockKaro ? 'is-mockkaro-featured' : ''}`}
+                class={`bento-card ${isFeaturedTool ? 'is-mockkaro-featured' : ''} ${isTypeKaro ? 'is-tool-wide' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="bento-card-meta">
                   <div class="card-meta-left">
                     <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="card-pillar">{guide.data.pillarLabel}</span>
+                    {isTypeKaro && <span class="mk-inline-badge">TypeKaro Tool</span>}
                     {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
                   </div>
                   <span class="mono-meta">{guide.data.readingTime}</span>
                 </div>
 
+                {isTypeKaro && (
+                  <div class="bento-card-logo">
+                    <TypeKaroLogo size="sm" />
+                  </div>
+                )}
                 {isMockKaro && (
                   <div class="bento-card-logo">
                     <MockKaroLogo size="sm" />
@@ -185,8 +197,8 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
 
                 <div class="card-footer">
                   <span class="status-tag">{guide.data.updatedAt}</span>
-                  <span class={`read-arrow ${isMockKaro ? 'is-new' : ''}`}>
-                    {isMockKaro ? 'Open MockKaro →' : 'Read →'}
+                  <span class={`read-arrow ${isFeaturedTool ? 'is-new' : ''}`}>
+                    {isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
                   </span>
                 </div>
               </a>
@@ -449,6 +461,21 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     width: 100%;
   }
 
+  .tk-companion-link {
+    display: block;
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed rgba(20, 20, 18, 0.2);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-companion-link:hover {
+    color: #141413;
+  }
+
   /* Joined Swiss 3-Col Trust Bento Strip */
   .pillars-bento {
     display: grid;
@@ -601,10 +628,13 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
   }
 
   .bento-card.is-mockkaro-featured {
-    grid-column: span 2;
     background: #fffef4;
     border: 1.5px solid #141413;
     box-shadow: 0 3px 0 #141413, 0 12px 28px rgba(20, 20, 18, 0.07);
+  }
+
+  .bento-card.is-tool-wide {
+    grid-column: span 2;
   }
 
   .bento-card-meta {
@@ -725,7 +755,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .bento-card.is-mockkaro-featured {
+    .bento-card.is-tool-wide {
       grid-column: span 2;
     }
   }
@@ -769,7 +799,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .bento-card.is-mockkaro-featured {
+    .bento-card.is-tool-wide {
       grid-column: span 1;
     }
 
