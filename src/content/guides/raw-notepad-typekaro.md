@@ -1,6 +1,6 @@
 ---
-title: "TypeKaro: Raw Notepad Coding Tool (Zero Syntax Highlighting + Pause Telemetry)"
-subtitle: "Why LeetCode's colorful editor & autocomplete make students go blank on Notepad interviews—practice zero-highlight raw coding and audit every 30s silent pause, thinking time, and mistake."
+title: "TypeKaro: Raw Notepad + Micro 3-Second Decouple Voice Coach"
+subtitle: "Why speaking while typing triggers Verbal Overshadowing (and why dead silence looks like AI cheating)—practice zero-highlight raw coding + 3s-plan/15s-silent cycles with exact scoring."
 pillar: "typekaro"
 pillarLabel: "TypeKaro Raw"
 status: "live"
@@ -9,11 +9,31 @@ reelHook: "Latest Reel — Bio Link"
 tags: ["typekaro", "notepad-coding", "interview-prep", "syntax-highlighting", "ai-cheat-detection", "dry-run"]
 featured: true
 order: 1
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-26"
 ---
 
 <div class="callout callout-lead">
-  <strong>LeetCode Ka Color-Coding Tumhe Sabotage Kar Raha Hai:</strong> Interviewer jab bolta hai <em>"Notepad ya plain Google Doc kholo aur code likho"</em>, toh 800 questions solve karne wale students bhi <strong>30 seconds ke liye blank freeze</strong> ho jaate hain—aur interviewer us silent pause ko <strong>AI cheating</strong> samajh leta hai. Upar <strong>TypeKaro</strong> mein apna pehla zero-highlight raw drill submit karke dekho tum kahan freeze hote ho.
+  <strong>Talking While Coding Kills Working Memory (Verbal Overshadowing):</strong> Microsoft ke study mein same LeetCode question par <em>bolte hue code likhne</em> se <strong>61% students fail</strong> hue—aur chup rehne par interviewer 30s silent pause ko AI cheating samajhta hai. Upar <strong>TypeKaro</strong> mein mic ON karke apna <strong>Micro 3-Second Decouple Score (0–100)</strong> aur pause telemetry test karo.
+</div>
+
+---
+
+## The Micro 3-Second Decouple Method (Don't Talk & Type Together)
+
+<div class="callout callout-break">
+  <span class="callout-tag">WHY 61% CODERS FAIL THINK-ALOUD INTERVIEWS</span>
+  <p>Bolna aur code likhna brain ki <strong>ek hi working memory</strong> ke liye ladte hain—ise cognitive science mein <strong>Verbal Overshadowing</strong> kehte hain. Nonstop bolne par easy bugs chutte hain; nonstop chup rehne par interviewer AI lookup suspect karta hai. Solution: <strong>decouple karo!</strong></p>
+</div>
+
+<div class="interview-card">
+  <div class="interview-top">
+    <span class="pill pill-dark">EXACT 2-STEP DECOUPLE PROTOCOL · SCORED BY TYPEKARO</span>
+  </div>
+  <ol class="cheat-list">
+    <li><strong>Step 1 — Pre-Code Framing (Before touching keyboard):</strong> Sawal padhte hi pehle constraints, brute force bottleneck, aur final optimal invariant explain kar do — <em>zero keys pressed</em>.</li>
+    <li><strong>Step 2 — 3-Second Plan → 15-Second Silent Code:</strong> Code likhte waqt nonstop mat bolo. Bas <strong>3 seconds</strong> mein agle 5–8 lines ka plan bolo, fir <strong>15 seconds bilkul chup rehkar</strong> 100% focus sirf syntax likhne par lagao.</li>
+    <li><strong>Interview Truth:</strong> Interview mein nonstop bolne wala nahi, <strong>sahi time par chup rehne wala coder select hota hai.</strong></li>
+  </ol>
 </div>
 
 ---
@@ -39,7 +59,7 @@ updatedAt: "2026-12-25"
 1. **Daily 1 Question in Raw Notepad:** Setup mein apna question + target language pick karo *(sirf audit ke liye—typing window 100% colorless aur autocomplete-free rahegi)*.
 2. **Watch Your Silence Counter:** Agar `SILENCE` timer `15s` (amber) ya `30s+` (red AI-flag zone) hit kare, samajh jaao wahi exact line interview mein tumhe doubt ke ghere mein laati.
 3. **Read Your Telemetry Split:** Submit karte hi **Total Duration**, **Thinking vs Typing %**, **Long Pauses (`8s+` aur `30s+`)**, aur **Backspaces count** turant screen par aa jayega *(bina kisi API key ke)*.
-4. **Optional Gemini Raw Audit:** Apni free AI Studio key (`MockKaro` wali key automatic load hoti hai) se check karo kaunse syntax typos bina highlighter ke chhoot gaye.
+5. **Check Your Decouple Score (0–100):** Submit par TypeKaro check karta hai ki tumne Step 1 keyboard touch karne se pehle bola ya nahi, kitne `%` **Talk + Type Overlap** hua, aur kitni clean `3s Plan → 15s Silent` cycles hui.
 
 ---
 
