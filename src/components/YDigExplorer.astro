@@ -1,0 +1,804 @@
+---
+interface YDigCase {
+  num: string;
+  category: 'arrays' | 'search-stack' | 'graph-dp';
+  categoryLabel: string;
+  title: string;
+  interviewQs: string;
+  naiveTag: string;
+  optimalTag: string;
+  bottleneckLine: string;
+  why1: string;
+  why2: string;
+  patternName: string;
+  studyRule: string;
+  naiveCode: string;
+  optimalCode: string;
+}
+
+const cases: YDigCase[] = [
+  {
+    num: '01',
+    category: 'arrays',
+    categoryLabel: 'Arrays & Subarrays',
+    title: 'Subarray Sum from Index i to j (Reel Walkthrough)',
+    interviewQs: 'Subarray Sum Equals K · Range Sum Query · Continuous Subarray Sum',
+    naiveTag: 'O(N²)',
+    optimalTag: 'O(1) Query / O(N)',
+    bottleneckLine: 'sum += nums[j] inside nested i..j loops',
+    why1: 'Why is this O(N²)? → Because for every starting index i, we re-add the overlapping elements between i and j all over again.',
+    why2: 'Why can’t we get the sum from i to j in O(1) without looping?',
+    patternName: 'Prefix Sum (+ HashMap<pref, freq> when negatives exist)',
+    studyRule: 'If "Prefix Sum" clicked in 5 seconds, code it! If not, stop guessing for 2 hours and study Prefix Sum sums: pref[j] - pref[i - 1].',
+    naiveCode: `for (int i = 0; i < n; i++) {
+  int sum = 0;
+  for (int j = i; j < n; j++) { // BOTTLENECK: re-summing i..j
+    sum += nums[j];
+    if (sum == k) count++;
+  }
+}`,
+    optimalCode: `unordered_map<long long, int> freq = {{0, 1}};
+long long pref = 0;
+for (int x : nums) {
+  pref += x;                    // O(1) cumulative state
+  count += freq[pref - k];
+  freq[pref]++;
+}`,
+  },
+  {
+    num: '02',
+    category: 'arrays',
+    categoryLabel: 'Arrays & Hashing',
+    title: 'Finding Matching Pair / Complement Elements',
+    interviewQs: 'Two Sum · Longest Consecutive Sequence · 4Sum II',
+    naiveTag: 'O(N²)',
+    optimalTag: 'O(N) · HashMap',
+    bottleneckLine: 'inner loop j = i+1..n-1 scanning for target - nums[i]',
+    why1: 'Why is this O(N²)? → For every index i, we waste O(N) time linearly checking if target - nums[i] exists ahead.',
+    why2: 'Why can’t we check in O(1) whether the complement already appeared earlier?',
+    patternName: 'HashMap / HashSet Lookup Cache',
+    studyRule: 'No HashMap intuition? Revise HashMap frequency/index caching in /18patterns instead of brute-forcing loop tweaks.',
+    naiveCode: `for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) { // BOTTLENECK: unindexed scan
+    if (nums[i] + nums[j] == target) return {i, j};
+  }
+}`,
+    optimalCode: `unordered_map<int, int> seen;
+for (int i = 0; i < n; i++) {
+  int need = target - nums[i];      // O(1) lookup removes j-loop
+  if (seen.count(need)) return {seen[need], i};
+  seen[nums[i]] = i;
+}`,
+  },
+  {
+    num: '03',
+    category: 'arrays',
+    categoryLabel: 'Strings & Subarrays',
+    title: 'Longest / Shortest Contiguous Valid Window',
+    interviewQs: 'Longest Substring Without Repeating Chars · Min Window Substring',
+    naiveTag: 'O(N²)',
+    optimalTag: 'O(N) · Sliding Window',
+    bottleneckLine: 'restarting left pointer l & recounting frequency map on each shift',
+    why1: 'Why is this O(N²)? → Every time right pointer r advances, we rebuild counts for the whole substring from scratch.',
+    why2: 'Why throw away the counts of [l+1 .. r] when only 1 char entered at r?',
+    patternName: 'Sliding Window (Expand R, Shrink L)',
+    studyRule: 'Notice monotonicity: adding chars only breaks uniqueness; shrinking l restores it once—so l never moves backward.',
+    naiveCode: `for (int l = 0; l < n; l++) {
+  unordered_set<char> st;
+  for (int r = l; r < n; r++) {     // BOTTLENECK: rebuilds from l
+    if (st.count(s[r])) break;
+    st.insert(s[r]);
+    ans = max(ans, r - l + 1);
+  }
+}`,
+    optimalCode: `int freq[256] = {0}, l = 0, ans = 0;
+for (int r = 0; r < n; r++) {
+  freq[s[r]]++;
+  while (freq[s[r]] > 1) freq[s[l++]]--; // O(1) amortized shrink
+  ans = max(ans, r - l + 1);
+}`,
+  },
+  {
+    num: '04',
+    category: 'arrays',
+    categoryLabel: 'Sorted / Two-End',
+    title: 'Pair / Triplet / Max Area Between Boundaries',
+    interviewQs: '3Sum · Container With Most Water · Trapping Rain Water',
+    naiveTag: 'O(N²) / O(N³)',
+    optimalTag: 'O(N log N) / O(N) · Two Pointers',
+    bottleneckLine: 'testing all inner pairs (i, j) blindly without discarding dominated ones',
+    why1: 'Why O(N²)? → Even after sorting (or picking widest width), we still test every single partner j for index i.',
+    why2: 'When left + right > target, why bother testing smaller partners for right?',
+    patternName: 'Converging Two Pointers (Lo / Hi Elimination)',
+    studyRule: 'Every step permanently eliminates either the current row or column of pairs in O(1).',
+    naiveCode: `for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) { // BOTTLENECK: no pruning
+    ans = max(ans, (j - i) * min(h[i], h[j]));
+  }
+}`,
+    optimalCode: `int l = 0, r = n - 1, ans = 0;
+while (l < r) {
+  ans = max(ans, (r - l) * min(h[l], h[r]));
+  if (h[l] < h[r]) l++;             // discard weaker wall in O(1)
+  else r--;
+}`,
+  },
+  {
+    num: '05',
+    category: 'search-stack',
+    categoryLabel: 'Stack & Monotonic',
+    title: 'Next Greater / Warmer Day / Nearest Smaller Bar',
+    interviewQs: 'Daily Temperatures · Largest Rectangle in Histogram · Stock Span',
+    naiveTag: 'O(N²)',
+    optimalTag: 'O(N) · Monotonic Stack',
+    bottleneckLine: 'walking right j = i+1..n-1 repeatedly until hitting a bigger element',
+    why1: 'Why O(N²)? → Each index i walks right over valleys already beaten by taller elements in between.',
+    why2: 'Why keep scanning older days once today is strictly taller than yesterday?',
+    patternName: 'Monotonic Decreasing / Increasing Stack',
+    studyRule: 'If a bigger bar resolves older bars permanently, store unresolved indices on a stack and pop when beaten.',
+    naiveCode: `for (int i = 0; i < n; i++) {
+  for (int j = i + 1; j < n; j++) { // BOTTLENECK: re-scans valleys
+    if (T[j] > T[i]) { ans[i] = j - i; break; }
+  }
+}`,
+    optimalCode: `stack<int> st;
+for (int i = 0; i < n; i++) {
+  while (!st.empty() && T[i] > T[st.top()]) {
+    ans[st.top()] = i - st.top();   // each index popped once
+    st.pop();
+  }
+  st.push(i);
+}`,
+  },
+  {
+    num: '06',
+    category: 'search-stack',
+    categoryLabel: 'Binary Search',
+    title: 'Find Minimum Valid Speed / Capacity / Days',
+    interviewQs: 'Koko Eating Bananas · Ship Packages in D Days · Magnetic Force',
+    naiveTag: 'O(N · Max)',
+    optimalTag: 'O(N log Max) · BS on Answer',
+    bottleneckLine: 'outer linear loop testing candidate answers 1, 2, 3... Max',
+    why1: 'Why O(N · 10⁹)? → Calling canFinish(speed) linearly from speed = 1 upward tests billions of impossible speeds one by one.',
+    why2: 'If speed = 15 works, why test 16..10⁹ — or if 14 fails, why test 1..13?',
+    patternName: 'Binary Search on Monotonic Answer Space',
+    studyRule: 'Whenever an answer feasibility check flips FALSE → TRUE monotonically, halve [lo, hi] instead of brute-scanning.',
+    naiveCode: `for (int spd = 1; spd <= maxPile; spd++) { // BOTTLENECK: linear answer scan
+  if (canFinish(piles, spd, h)) return spd;
+}`,
+    optimalCode: `int lo = 1, hi = maxPile, ans = maxPile;
+while (lo <= hi) {                  // cuts 10^9 checks to ~30!
+  int mid = lo + (hi - lo) / 2;
+  if (canFinish(piles, mid, h)) { ans = mid; hi = mid - 1; }
+  else lo = mid + 1;
+}`,
+  },
+  {
+    num: '07',
+    category: 'search-stack',
+    categoryLabel: 'Heaps & Priority',
+    title: 'Dynamic K-th Largest / Frequent Minimum Extraction',
+    interviewQs: 'Kth Largest Element · Merge K Sorted Lists · Top K Frequent',
+    naiveTag: 'O(N² log N)',
+    optimalTag: 'O(N log K) · Min/Max Heap',
+    bottleneckLine: 're-sorting the entire collection every time a new item arrives',
+    why1: 'Why is it slow? → We waste O(N log N) sorting all N items even though we only ask for the single smallest or top-k boundary.',
+    why2: 'Why keep full sorted order of N items instead of keeping just a k-sized min/max root in O(log K)?',
+    patternName: 'Priority Queue / Fixed-Size K-Heap',
+    studyRule: 'Only need "next smallest" or "top K"? Stop re-sorting — maintain a Heap.',
+    naiveCode: `for (int x : stream) {
+  arr.push_back(x);
+  sort(arr.begin(), arr.end());     // BOTTLENECK: full re-sort per step
+}`,
+    optimalCode: `priority_queue<int, vector<int>, greater<int>> pq; // size <= k
+for (int x : stream) {
+  pq.push(x);
+  if (pq.size() > k) pq.pop();      // O(log K) boundary maintenance
+}`,
+  },
+  {
+    num: '08',
+    category: 'graph-dp',
+    categoryLabel: 'Graphs & Grids',
+    title: 'Shortest Steps / Minimum Time Spread on Unweighted Grid',
+    interviewQs: 'Rotting Oranges · Word Ladder · Shortest Path in Binary Matrix',
+    naiveTag: 'O(4^(MN))',
+    optimalTag: 'O(M · N) · Multi-Source BFS',
+    bottleneckLine: 'DFS exploring long winding branches before shorter paths finish',
+    why1: 'Why exponential TLE? → DFS dives 50 cells deep down one branch, only to revisit the same cells later from a shorter 2-step neighbor.',
+    why2: 'Why not expand layer-by-layer (distance 0 → 1 → 2) so the very first arrival is guaranteed shortest?',
+    patternName: 'Level-Order / Multi-Source BFS Queue (Mark Visited on Push)',
+    studyRule: 'Unweighted shortest steps = BFS. Always mark visited BEFORE pushing to queue to kill duplicates.',
+    naiveCode: `void dfs(int r, int c, int steps) { // BOTTLENECK: tries all exponential paths
+  best[r][c] = min(best[r][c], steps);
+  for (4 dirs) dfs(nr, nc, steps + 1);
+}`,
+    optimalCode: `queue<pair<int,int>> q; // push all t=0 sources first
+while (!q.empty()) {
+  auto [r, c] = q.front(); q.pop(); // first reach = minimum steps
+  for (auto [nr, nc] : dirs)
+    if (!vis[nr][nc]) { vis[nr][nc] = 1; q.push({nr, nc}); }
+}`,
+  },
+  {
+    num: '09',
+    category: 'graph-dp',
+    categoryLabel: 'Connectivity',
+    title: 'Dynamic Component Merging & Cycle Checks',
+    interviewQs: 'Redundant Connection · Accounts Merge · Number of Connected Components',
+    naiveTag: 'O(E · V)',
+    optimalTag: 'O(E · α(V)) · Union-Find (DSU)',
+    bottleneckLine: 're-running full DFS/BFS across graph after every edge to check connectivity',
+    why1: 'Why O(E · V)? → Every new edge triggers a fresh traversal over V nodes just to answer "are u and v already connected?"',
+    why2: 'Why traverse every intermediate node when storing each group’s root leader answers connectivity in O(1)?',
+    patternName: 'Disjoint Set Union (DSU) with Path Compression',
+    studyRule: 'Whenever edges keep uniting components & checking cycles dynamically, jump straight to find(u) == find(v).',
+    naiveCode: `for (auto& e : edges) {
+  if (dfsReachable(e[0], e[1])) return e; // BOTTLENECK: V-work per edge
+  adj[e[0]].push_back(e[1]);
+}`,
+    optimalCode: `for (auto& e : edges) {
+  int ru = findRoot(e[0]), rv = findRoot(e[1]);
+  if (ru == rv) return e;           // O(alpha(N)) ~ O(1) cycle check
+  parent[ru] = rv;
+}`,
+  },
+  {
+    num: '10',
+    category: 'graph-dp',
+    categoryLabel: 'Dynamic Programming',
+    title: 'Decision Tree Recomputing Same (index, remaining) States',
+    interviewQs: 'Coin Change · House Robber · Partition Equal Subset Sum',
+    naiveTag: 'O(2^N)',
+    optimalTag: 'O(N · Target) · Memo / DP',
+    bottleneckLine: 'recursive take/skip branching solving identical (idx, rem) subtrees',
+    why1: 'Why 2^N exponential TLE? → Different early choices reach the exact same (idx = 4, rem = 11) state thousands of times and re-solve it.',
+    why2: 'Why recompute f(idx, rem) twice if its output depends strictly on those two numbers?',
+    patternName: 'State Memoization / Tabulated 1D–2D DP',
+    studyRule: 'Draw the recursion tree for N=4. Spot repeated pairs? Cache memo[idx][rem] — zero guesswork.',
+    naiveCode: `int solve(int idx, int rem) {
+  if (rem == 0) return 0;
+  if (idx == n || rem < 0) return INF;
+  return min(1 + solve(idx, rem - c[idx]), solve(idx + 1, rem)); // O(2^N)
+}`,
+    optimalCode: `int solve(int idx, int rem) {
+  if (rem == 0) return 0;
+  if (idx == n || rem < 0) return INF;
+  if (dp[idx][rem] != -1) return dp[idx][rem]; // O(1) cached state
+  return dp[idx][rem] = min(1 + solve(idx, rem - c[idx]), solve(idx + 1, rem));
+}`,
+  },
+];
+---
+
+<section class="ydig-shell" id="ydig-explorer" aria-label="Top 10 Japanese Y-Dig Interview Examples">
+  <div class="ydig-head">
+    <div class="ydig-head-top">
+      <span class="pill pill-lime">JAPANESE Y-DIG METHOD · TOP 10 INTERVIEW EXAMPLES</span>
+      <span class="ydig-meta">2-MIN GUESS STOPPER · ZERO RATTABAZI</span>
+    </div>
+    <h2>Practice the 2-Question Y-Dig Filter Before Wasting 2 Hours</h2>
+    <p class="ydig-sub">
+      Har example mein pehle <strong>Naive Code + Y-Dig #1 + Y-Dig #2</strong> padho, 10 seconds khud socho ki pattern click hua ya nahi—fir <strong>"Reveal Pattern Check"</strong> dabao.
+    </p>
+
+    <div class="ydig-controls">
+      <div class="ydig-filters" role="tablist" aria-label="Filter Y-Dig examples">
+        <button type="button" class="ydig-fbtn active" data-filter="all">All 10 Examples</button>
+        <button type="button" class="ydig-fbtn" data-filter="arrays">01–04 Arrays &amp; Window</button>
+        <button type="button" class="ydig-fbtn" data-filter="search-stack">05–07 Stack, BS &amp; Heap</button>
+        <button type="button" class="ydig-fbtn" data-filter="graph-dp">08–10 Graphs &amp; DP</button>
+      </div>
+
+      <button type="button" class="ydig-expand-btn" id="ydig-toggle-all">
+        Expand All 10 Answers
+      </button>
+    </div>
+  </div>
+
+  <div class="ydig-grid" id="ydig-grid">
+    {
+      cases.map((c) => (
+        <article class="ydig-card" data-category={c.category}>
+          <header class="ydig-card-head">
+            <div class="ydig-card-title-row">
+              <span class="ydig-num">{c.num}</span>
+              <div>
+                <span class="ydig-cat">{c.categoryLabel}</span>
+                <h3>{c.title}</h3>
+              </div>
+            </div>
+            <div class="ydig-complexity">
+              <span class="tag-brute">{c.naiveTag}</span>
+              <span aria-hidden="true">→</span>
+              <span class="tag-opt">{c.optimalTag}</span>
+            </div>
+          </header>
+
+          <p class="ydig-qs">
+            <strong>Asked In:</strong> {c.interviewQs}
+          </p>
+
+          <div class="ydig-chain">
+            <div class="ydig-step ydig-step-bottleneck">
+              <span class="step-label">STEP 0 · BRUTE BOTTLENECK</span>
+              <code>{c.bottleneckLine}</code>
+            </div>
+            <div class="ydig-step">
+              <span class="step-label">Y-DIG #1 · WHY IS IT SLOW?</span>
+              <p>{c.why1}</p>
+            </div>
+            <div class="ydig-step ydig-step-q2">
+              <span class="step-label">Y-DIG #2 · THE DECIDING QUESTION</span>
+              <p>{c.why2}</p>
+            </div>
+          </div>
+
+          <div class="ydig-reveal-row">
+            <button type="button" class="btn btn-primary btn-sm ydig-reveal-btn" aria-expanded="false">
+              Did Pattern Click? Reveal Answer →
+            </button>
+          </div>
+
+          <div class="ydig-answer" hidden>
+            <div class="ydig-pattern-box">
+              <span class="step-label">EXACT PATTERN THAT SHOULD CLICK</span>
+              <strong>{c.patternName}</strong>
+              <p>{c.studyRule}</p>
+            </div>
+
+            <div class="ydig-code-pair">
+              <div>
+                <span class="code-lbl">Naive ({c.naiveTag})</span>
+                <pre><code>{c.naiveCode}</code></pre>
+              </div>
+              <div>
+                <span class="code-lbl code-lbl-opt">Optimal Fix ({c.optimalTag})</span>
+                <pre><code>{c.optimalCode}</code></pre>
+              </div>
+            </div>
+
+            <div class="ydig-self-check">
+              <span>Did this click before revealing?</span>
+              <div class="ydig-check-btns">
+                <button type="button" class="ydig-chk ydig-chk-yes">✓ Yes — Ready to Code</button>
+                <a href="/18patterns" class="ydig-chk ydig-chk-no">✕ No — Study Concept First ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.ydig-fbtn');
+  const cards = document.querySelectorAll<HTMLElement>('.ydig-card');
+  const toggleAllBtn = document.getElementById('ydig-toggle-all') as HTMLButtonElement | null;
+  let allExpanded = false;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter || 'all';
+      cards.forEach((card) => {
+        const show = f === 'all' || card.dataset.category === f;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.ydig-reveal-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.ydig-card');
+      const ans = card?.querySelector('.ydig-answer') as HTMLElement | null;
+      if (!ans) return;
+      const open = ans.hidden;
+      ans.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide Answer ↑' : 'Did Pattern Click? Reveal Answer →';
+    });
+  });
+
+  toggleAllBtn?.addEventListener('click', () => {
+    allExpanded = !allExpanded;
+    document.querySelectorAll<HTMLElement>('.ydig-card').forEach((card) => {
+      const ans = card.querySelector('.ydig-answer') as HTMLElement | null;
+      const btn = card.querySelector('.ydig-reveal-btn') as HTMLButtonElement | null;
+      if (ans && btn) {
+        ans.hidden = !allExpanded;
+        btn.setAttribute('aria-expanded', String(allExpanded));
+        btn.textContent = allExpanded ? 'Hide Answer ↑' : 'Did Pattern Click? Reveal Answer →';
+      }
+    });
+    toggleAllBtn.textContent = allExpanded ? 'Collapse All Answers' : 'Expand All 10 Answers';
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.ydig-chk-yes').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.ydig-card');
+      card?.classList.add('is-mastered');
+      btn.textContent = '✓ Concept Known — Solve Without Hints in TypeKaro';
+    });
+  });
+</script>
+
+<style>
+  .ydig-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.4rem;
+    background: #fffef4;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+  }
+
+  .ydig-head-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .ydig-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .ydig-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.7rem 0 0.4rem;
+    font-size: clamp(1.55rem, 3vw, 2.08rem);
+    line-height: 1.15;
+  }
+
+  .ydig-sub {
+    margin: 0 0 1.1rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    max-width: 66ch;
+  }
+
+  .ydig-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .ydig-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+
+  .ydig-fbtn,
+  .ydig-expand-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.36rem 0.76rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .ydig-fbtn:hover,
+  .ydig-expand-btn:hover {
+    border-color: #141413;
+    color: #141413;
+  }
+
+  .ydig-fbtn.active {
+    background: #141413;
+    border-color: #141413;
+    color: #ffffff;
+  }
+
+  .ydig-grid {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .ydig-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    transition: border-color 0.15s ease;
+  }
+
+  .ydig-card.is-mastered {
+    border-color: #16a34a;
+  }
+
+  .ydig-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .ydig-card-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.68rem;
+  }
+
+  .ydig-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: var(--accent-lime);
+    border: 1px solid #141413;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #141413;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .ydig-cat {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .ydig-card-title-row h3 {
+    margin: 0.14rem 0 0;
+    font-size: 1.06rem;
+    line-height: 1.28;
+    color: var(--text-primary);
+  }
+
+  .ydig-complexity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+  }
+
+  .tag-brute {
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: #fee2e2;
+    color: #9f1d1d;
+  }
+
+  .tag-opt {
+    padding: 0.16rem 0.48rem;
+    border-radius: 5px;
+    background: var(--accent-lime-dim);
+    border: 1px solid rgba(20, 20, 18, 0.25);
+    color: #141413;
+  }
+
+  .ydig-qs {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .ydig-chain {
+    display: grid;
+    gap: 0.48rem;
+  }
+
+  .ydig-step {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.62rem 0.8rem;
+  }
+
+  .ydig-step-q2 {
+    background: #fffef2;
+    border-color: rgba(20, 20, 18, 0.32);
+    border-left: 3px solid #141413;
+  }
+
+  .step-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .ydig-step code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #9f1d1d;
+    word-break: break-word;
+  }
+
+  .ydig-step p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--text-primary);
+    line-height: 1.48;
+  }
+
+  .ydig-answer[hidden] {
+    display: none;
+  }
+
+  .ydig-answer {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .ydig-pattern-box {
+    background: var(--accent-lime-dim);
+    border: 1px solid rgba(20, 20, 18, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem 0.85rem;
+  }
+
+  .ydig-pattern-box strong {
+    display: block;
+    font-size: 0.96rem;
+    color: #141413;
+    margin-bottom: 0.2rem;
+  }
+
+  .ydig-pattern-box p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .ydig-code-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .code-lbl {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.28rem;
+  }
+
+  .code-lbl-opt {
+    color: #141413;
+  }
+
+  .ydig-code-pair pre {
+    margin: 0;
+    padding: 0.72rem;
+    border-radius: var(--radius-sm);
+    background: #141413;
+    color: #f4f1ea;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    overflow-x: auto;
+  }
+
+  .ydig-self-check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .ydig-check-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .ydig-chk {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: #141413;
+    cursor: pointer;
+  }
+
+  .ydig-chk-yes:hover {
+    background: var(--accent-lime);
+    border-color: #141413;
+  }
+
+  .ydig-chk-no:hover {
+    border-color: #9f1d1d;
+    color: #9f1d1d;
+  }
+
+  /* Dark mode parity */
+  :global(html[data-theme='dark']) .ydig-shell {
+    background: #141413;
+    border-color: var(--accent-lime);
+    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  :global(html[data-theme='dark']) .ydig-fbtn.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .ydig-step-q2 {
+    background: #1b1a16;
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .ydig-step code {
+    color: #fca5a5;
+  }
+
+  :global(html[data-theme='dark']) .tag-brute {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fca5a5;
+  }
+
+  :global(html[data-theme='dark']) .tag-opt,
+  :global(html[data-theme='dark']) .ydig-pattern-box strong,
+  :global(html[data-theme='dark']) .code-lbl-opt {
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .ydig-pattern-box {
+    border-color: rgba(252, 232, 98, 0.4);
+  }
+
+  :global(html[data-theme='dark']) .ydig-chk {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .ydig-chk-yes:hover {
+    color: #141413;
+  }
+
+  @media (max-width: 760px) {
+    .ydig-shell {
+      padding: 1rem;
+    }
+
+    .ydig-code-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

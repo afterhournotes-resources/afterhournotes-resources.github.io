@@ -13,6 +13,7 @@ import Patterns18Tracker from '../../components/Patterns18Tracker.astro';
 import BruteToOptimalBridge from '../../components/BruteToOptimalBridge.astro';
 import Mockaro from '../../components/Mockaro.astro';
 import TypeKaro from '../../components/TypeKaro.astro';
+import YDigExplorer from '../../components/YDigExplorer.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -89,6 +90,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'japanese-ydig-10-interview-examples' && (
+              <a href="#ydig-explorer" class="jump-pill is-active">
+                🔍 Top 10 Y-Dig Examples
+              </a>
+            )}
             {guide.id === 'raw-notepad-typekaro' && (
               <a href="#typekaro-tool" class="jump-pill is-active">
                 ⌨ TypeKaro Raw Notepad
@@ -127,6 +133,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === 'japanese-ydig-10-interview-examples' && <YDigExplorer />}
         {guide.id === 'raw-notepad-typekaro' && <TypeKaro />}
         {guide.id === 'january-placement-mockaro-oa' && <Mockaro />}
         {guide.id === 'brute-to-optimal-4-steps' && <BruteToOptimalBridge />}

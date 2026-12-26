@@ -60,42 +60,45 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           </div>
         </div>
 
-        <!-- Right Bento Cell: HIGHLIGHTED TypeKaro Flagship Spotlight (5 cols) -->
-        <aside class="bento-mockkaro" aria-label="TypeKaro Raw Notepad Tool">
+        <!-- Right Bento Cell: HIGHLIGHTED Latest Reel Spotlight (5 cols) -->
+        <aside class="bento-mockkaro" aria-label="Latest Reel Resource Spotlight">
           <div class="bento-cell-bar mk-spotlight-bar">
-            <span class="mk-featured-tag">NEW TOOL · LATEST REEL</span>
+            <span class="mk-featured-tag">LATEST REEL · BIO GUIDE</span>
             <span class="cell-index">FIG. 01</span>
           </div>
 
-          <div class="mk-spotlight-brand">
-            <TypeKaroLogo size="lg" />
+          <div class="mk-spotlight-brand ydig-hero-title">
+            <span class="ydig-wordmark">Japanese <em>Y-Dig</em></span>
+            <span class="ydig-badge-pill">10 INTERVIEW CASES</span>
           </div>
 
           <p class="mk-spotlight-desc">
-            Zero-highlight raw notepad + <strong>Micro 3s Decouple Voice Coach</strong>. Practice speaking before typing, avoid <strong>Verbal Overshadowing</strong>, and get your exact Decouple Score + 30s pause audit.
+            Stop wasting 2 hours guessing hard DSA questions. Dig into the bottleneck with <strong>2 sharp Why-questions</strong>—spot the pattern in 2 minutes or study the missing concept directly.
           </p>
 
-          <div class="mk-spec-bento" aria-label="TypeKaro Specs">
+          <div class="mk-spec-bento" aria-label="Y-Dig Method Specs">
             <div class="mk-spec-cell">
-              <span>VOICE</span>
-              <strong>3s→15s Score</strong>
+              <span>CASES</span>
+              <strong>Top 10 DSA</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>COLORS</span>
-              <strong>0% Highlight</strong>
+              <span>METHOD</span>
+              <strong>2-Why Filter</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>PAUSES</span>
-              <strong>30s+ AI Flag</strong>
+              <span>INCLUDES</span>
+              <strong>Brute → Opt</strong>
             </div>
           </div>
 
-          <a href="/typekaro" class="btn btn-primary mk-launch-btn">
-            Open TypeKaro Free Tool →
+          <a href="/ydig" class="btn btn-primary mk-launch-btn">
+            Open Top 10 Y-Dig Examples →
           </a>
-          <a href="/mockkaro" class="tk-companion-link">
-            Also free: ⌘ <strong>MockKaro</strong> Timed Mock OA Simulator →
-          </a>
+          <div class="tk-companion-bar">
+            <a href="/typekaro" class="tk-companion-item">⌨ <strong>TypeKaro</strong> Raw Coach</a>
+            <span aria-hidden="true">·</span>
+            <a href="/mockkaro" class="tk-companion-item">⌘ <strong>MockKaro</strong> Timed OA</a>
+          </div>
         </aside>
       </div>
 
@@ -139,7 +142,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           <input
             id="guide-search"
             type="search"
-            placeholder="Search (TypeKaro, MockKaro, 18 Patterns, C++)..."
+            placeholder="Search (Y-Dig, TypeKaro, MockKaro, 18 Patterns)..."
             aria-label="Search Reel resources"
           />
         </div>
@@ -161,20 +164,22 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       <div class="bento-matrix" id="guides-grid">
         {
           guides.map((guide, index) => {
+            const isYDig = guide.id === 'japanese-ydig-10-interview-examples';
             const isTypeKaro = guide.id === 'raw-notepad-typekaro';
             const isMockKaro = guide.id === 'january-placement-mockaro-oa';
-            const isFeaturedTool = isTypeKaro || isMockKaro;
+            const isFeaturedTool = isYDig || isTypeKaro || isMockKaro;
             return (
               <a
                 href={`/guides/${guide.id}`}
-                class={`bento-card ${isFeaturedTool ? 'is-mockkaro-featured' : ''} ${isTypeKaro ? 'is-tool-wide' : ''}`}
+                class={`bento-card ${isFeaturedTool ? 'is-mockkaro-featured' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="bento-card-meta">
                   <div class="card-meta-left">
                     <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="card-pillar">{guide.data.pillarLabel}</span>
+                    {isYDig && <span class="mk-inline-badge">Latest Reel</span>}
                     {isTypeKaro && <span class="mk-inline-badge">TypeKaro Tool</span>}
                     {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
                   </div>
@@ -198,7 +203,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                 <div class="card-footer">
                   <span class="status-tag">{guide.data.updatedAt}</span>
                   <span class={`read-arrow ${isFeaturedTool ? 'is-new' : ''}`}>
-                    {isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
+                    {isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
                   </span>
                 </div>
               </a>
@@ -461,19 +466,57 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
     width: 100%;
   }
 
-  .tk-companion-link {
-    display: block;
+  .ydig-hero-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .ydig-wordmark {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.05;
+    color: var(--text-primary);
+  }
+
+  .ydig-wordmark em {
+    font-style: italic;
+    background: var(--accent-lime);
+    color: #141413;
+    padding: 0 0.28em;
+    border-radius: 5px;
+    border: 1px solid rgba(20, 20, 18, 0.28);
+  }
+
+  .ydig-badge-pill {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0.18rem 0.45rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--bg-canvas);
+  }
+
+  .tk-companion-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
     margin-top: 0.65rem;
     padding-top: 0.65rem;
     border-top: 1px dashed rgba(20, 20, 18, 0.2);
-    text-align: center;
     font-family: var(--font-mono);
     font-size: 0.74rem;
     color: var(--text-secondary);
   }
 
-  .tk-companion-link:hover {
-    color: #141413;
+  .tk-companion-item:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
   }
 
   /* Joined Swiss 3-Col Trust Bento Strip */

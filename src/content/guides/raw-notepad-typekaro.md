@@ -8,7 +8,7 @@ readingTime: "4 min read"
 reelHook: "Latest Reel — Bio Link"
 tags: ["typekaro", "notepad-coding", "interview-prep", "syntax-highlighting", "ai-cheat-detection", "dry-run"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-26"
 ---
 
