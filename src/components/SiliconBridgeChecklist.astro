@@ -1,0 +1,669 @@
+---
+interface ChecklistItem {
+  id: string;
+  phase: 'baremetal' | 'memory' | 'concurrency' | 'portfolio';
+  phaseLabel: string;
+  title: string;
+  whyTested: string;
+  companies: string;
+  codeSnippet?: string;
+}
+
+const checklistItems: ChecklistItem[] = [
+  {
+    id: 'sb-01',
+    phase: 'baremetal',
+    phaseLabel: 'No-STL Problem #01 · Allocators',
+    title: 'Implement aligned_malloc(size, alignment) & aligned_free(ptr)',
+    whyTested:
+      'DMA engines, GPU buffers & SIMD registers require 32/64/4096-byte alignment. Allocate extra bytes, bitmask upward using (addr + align - 1) & ~(align - 1), and hide the raw malloc pointer right before the aligned address.',
+    companies: 'NVIDIA · Marvell · AMD',
+    codeSnippet: `void* aligned_malloc(size_t size, size_t align) {
+  if (!align || (align & (align - 1))) return NULL;
+  void *raw = malloc(size + align + sizeof(void*));
+  if (!raw) return NULL;
+  uintptr_t addr = ((uintptr_t)raw + sizeof(void*) + align - 1) & ~(align - 1);
+  ((void**)addr)[-1] = raw; // stash original ptr for aligned_free
+  return (void*)addr;
+}`,
+  },
+  {
+    id: 'sb-02',
+    phase: 'baremetal',
+    phaseLabel: 'No-STL Problem #02 · Raw Buffers',
+    title: 'Overlap-Safe my_memmove(dest, src, n) Without Library Calls',
+    whyTested:
+      'Standard forward memcpy corrupts overlapping slices when dest > src && dest < src + n. Detect overlap via byte-pointer range comparison and copy backward from the tail.',
+    companies: 'Qualcomm · Marvell · Samsung',
+    codeSnippet: `void* my_memmove(void *dest, const void *src, size_t n) {
+  unsigned char *d = (unsigned char*)dest;
+  const unsigned char *s = (const unsigned char*)src;
+  if (d > s && d < s + n) {
+    d += n; s += n;
+    while (n--) *(--d) = *(--s);
+  } else {
+    while (n--) *d++ = *s++;
+  }
+  return dest;
+}`,
+  },
+  {
+    id: 'sb-03',
+    phase: 'baremetal',
+    phaseLabel: 'No-STL Problem #03 · Zero-Heap Queues',
+    title: 'Lock-Free Fixed Ring Buffer (Circular Queue) Using Power-of-2 Masking',
+    whyTested:
+      'Firmware & driver RX/TX queues never allocate heap inside loops. Wrap read/write cursors with (idx + 1) & (CAP - 1) instead of slow modulo and prevent full/empty aliasing.',
+    companies: 'NVIDIA · Qualcomm · Texas Instruments',
+    codeSnippet: `// CAP must be power of 2 (e.g. 64)
+typedef struct { uint32_t buf[64]; volatile size_t head, tail; } RingBuf;
+bool rb_push(RingBuf *q, uint32_t val) {
+  size_t next = (q->head + 1) & 63;
+  if (next == q->tail) return false; // full
+  q->buf[q->head] = val;
+  q->head = next;
+  return true;
+}`,
+  },
+  {
+    id: 'sb-04',
+    phase: 'baremetal',
+    phaseLabel: 'No-STL Problem #04 · Pointer Surgery',
+    title: 'Raw C Static Pool / Free-List Allocator (ISR-Safe, No malloc)',
+    whyTested:
+      'Calling malloc inside interrupts or real-time loops causes heap fragmentation and non-deterministic locks. Pre-allocate a fixed byte slab and thread freed blocks onto an intrusive O(1) free list.',
+    companies: 'Qualcomm · Broadcom · Embedded',
+    codeSnippet: `struct Block { struct Block *next; };
+static struct Block *free_list = NULL;
+void* pool_alloc(void) {
+  if (!free_list) return NULL;
+  struct Block *blk = free_list;
+  free_list = blk->next; // O(1) pop, zero heap lock
+  return blk;
+}`,
+  },
+  {
+    id: 'sb-05',
+    phase: 'baremetal',
+    phaseLabel: 'No-STL Problem #05 · Register Bits',
+    title: 'Hardware Bitfield Manipulation, Kernighan Popcount & Endian Swap',
+    whyTested:
+      'Device registers pack 4–8 hardware flags inside one uint32_t. Write extract_bits(reg, hi, lo), set_bit, n & (n - 1), and 32-bit network-to-host endian swaps without __builtin helpers.',
+    companies: 'NVIDIA · Qualcomm · Marvell',
+    codeSnippet: `uint32_t swap32(uint32_t x) {
+  return ((x & 0x000000FFU) << 24) | ((x & 0x0000FF00U) << 8) |
+         ((x & 0x00FF0000U) >> 8)  | ((x & 0xFF000000U) >> 24);
+}
+// Isolate bitfield [hi:lo]: (reg >> lo) & ((1U << (hi - lo + 1)) - 1U)`,
+  },
+  {
+    id: 'sb-06',
+    phase: 'memory',
+    phaseLabel: 'Hardware Trap #01 · C/C++ Layout',
+    title: 'Struct Padding & Alignment (Why char + uint32 + char = 12 Bytes)',
+    whyTested:
+      'Compilers insert silent padding bytes to align 4/8-byte members. Reordering fields largest-to-smallest shrinks struct Packet from 12 bytes to 8 bytes—avoid __attribute__((packed)) unless unaligned bus faults are safe.',
+    companies: 'All Chip / Systems OAs',
+    codeSnippet: `struct BadLayout  { char a; uint32_t b; char c; }; // sizeof = 12B (6B wasted!)
+struct GoodLayout { uint32_t b; char a; char c; }; // sizeof =  8B`,
+  },
+  {
+    id: 'sb-07',
+    phase: 'memory',
+    phaseLabel: 'Hardware Trap #02 · Compiler Optimization',
+    title: 'volatile != Atomic (MMIO, ISR Flags & const volatile Status Registers)',
+    whyTested:
+      'volatile stops the compiler from caching hardware register reads in CPU registers, but volatile count++ is still 3 non-atomic instructions and adds zero CPU memory barriers.',
+    companies: 'Qualcomm · NVIDIA · Firmware',
+    codeSnippet: `// Hardware writes to status reg, CPU only reads:
+const volatile uint32_t *HW_STATUS = (const volatile uint32_t *)0x40001000;
+// For shared multi-core counters, use _Atomic / std::atomic, NOT volatile!`,
+  },
+  {
+    id: 'sb-08',
+    phase: 'memory',
+    phaseLabel: 'Hardware Trap #03 · Multi-Core Cache',
+    title: 'False Sharing on 64-Byte Cache Lines (alignas(64) Fix)',
+    whyTested:
+      'Two threads incrementing adjacent variables a and b ping-pong the same 64-byte L1 cache line across cores under MESI, cutting multi-threaded throughput by 5–10x.',
+    companies: 'NVIDIA · Systems · HFT',
+    codeSnippet: `struct Counters {
+  alignas(64) std::atomic<long> core0_hits; // own 64B cache line
+  alignas(64) std::atomic<long> core1_hits; // zero MESI thrashing
+};`,
+  },
+  {
+    id: 'sb-09',
+    phase: 'memory',
+    phaseLabel: 'Hardware Trap #04 · Pointer & Signed UB',
+    title: 'Endianness Detection, Strict Aliasing & Signed Overflow UB',
+    whyTested:
+      'Casting uint8_t* packets straight to uint32_t* triggers strict-aliasing UB + unaligned faults. Use memcpy or unsigned char*; use unsigned uint32_t for wraparound math.',
+    companies: 'Marvell · Qualcomm · Networking',
+    codeSnippet: `uint32_t num = 1;
+bool isLittleEndian = (*(unsigned char *)&num == 1); // safe char* alias`,
+  },
+  {
+    id: 'sb-10',
+    phase: 'memory',
+    phaseLabel: 'Hardware Trap #05 · Stack & ABI',
+    title: 'Stack Overflow Guards, Static Linkage & vtable Overhead in C++',
+    whyTested:
+      'Know stack vs heap vs .bss/.data/.rodata segments, why static inside a function keeps state across calls, and why bare-metal C++ avoids RTTI, exceptions, and heavy virtual calls in hot paths.',
+    companies: 'NVIDIA · Embedded C++',
+  },
+  {
+    id: 'sb-11',
+    phase: 'concurrency',
+    phaseLabel: 'OS Concurrency #01 · Locking',
+    title: 'Spinlock vs. Mutex & Why Sleeping Inside an ISR Deadlocks the CPU',
+    whyTested:
+      'Spinlocks busy-wait (valid for short multi-core critical sections or ISRs); mutexes sleep via the OS scheduler. Never call mutex_lock() or malloc() inside an interrupt handler.',
+    companies: 'Qualcomm · NVIDIA Kernel/Drivers',
+  },
+  {
+    id: 'sb-12',
+    phase: 'concurrency',
+    phaseLabel: 'OS Concurrency #02 · Ordering',
+    title: 'Deadlock Coffman Conditions, Priority Inversion & Priority Inheritance',
+    whyTested:
+      'Classic RTOS failure (Mars Pathfinder bug): low-priority task holds lock needed by high-priority task while medium-priority task preempts. Fix with Priority Inheritance Mutex.',
+    companies: 'Qualcomm · RTOS · Automotive',
+  },
+  {
+    id: 'sb-13',
+    phase: 'concurrency',
+    phaseLabel: 'OS Concurrency #03 · Memory Model',
+    title: 'Compare-And-Swap (CAS) Loop, ABA Problem & Acquire/Release Barriers',
+    whyTested:
+      'Multi-core CPUs and compilers reorder loads/stores unless fenced with std::memory_order_acquire / release or hardware DMB instructions.',
+    companies: 'NVIDIA · Marvell · Kernel',
+  },
+  {
+    id: 'sb-14',
+    phase: 'concurrency',
+    phaseLabel: 'OS Concurrency #04 · Kernel / Virtual Mem',
+    title: 'Virtual Memory (TLB, Page Faults) & User-Space to Kernel Syscall Cost',
+    whyTested:
+      'Understand context switches, TLB shootdowns, DMA coherent buffers, and zero-copy I/O (mmap / ring descriptors) for NICs and GPUs.',
+    companies: 'NVIDIA · Marvell · Cloud Infra',
+  },
+  {
+    id: 'sb-15',
+    phase: 'portfolio',
+    phaseLabel: 'Bridge Project #01 · Replace CRUD',
+    title: 'Build a Raw C++ Custom Memory Arena / Slab Allocator (Benchmark vs malloc)',
+    whyTested:
+      'Replaces "e-commerce MERN clone" on resume instantly—shows pointer arithmetic, alignment, fragmentation stats, and cache locality.',
+    companies: 'Resume Shortlist Proof',
+  },
+  {
+    id: 'sb-16',
+    phase: 'portfolio',
+    phaseLabel: 'Bridge Project #02 · Replace CRUD',
+    title: 'Build a Multi-Threaded Lock-Free SPSC/MPSC Queue + False-Sharing Benchmark',
+    whyTested:
+      'Proves real OS concurrency & C++ atomics mastery with measurable latency numbers under contention.',
+    companies: 'Resume Shortlist Proof',
+  },
+  {
+    id: 'sb-17',
+    phase: 'portfolio',
+    phaseLabel: 'Bridge Project #03 · Replace CRUD',
+    title: 'Drill All 5 No-STL Problems Zero-Highlight in TypeKaro + Debug With GDB/Valgrind',
+    whyTested:
+      'Hardware OAs strip STL and IDE autocomplete—practice writing pointer-clean C without syntax highlights.',
+    companies: 'OA Execution Readiness',
+  },
+];
+---
+
+<section class="sb-shell" id="silicon-bridge" aria-label="Silicon Bridge Framework Topic Checklist">
+  <div class="sb-head">
+    <div class="sb-head-top">
+      <span class="pill pill-lime">SILICON BRIDGE FRAMEWORK · TOPIC-WISE CHECKLIST</span>
+      <span class="sb-progress-pill" id="sb-progress-pill">0 / {checklistItems.length} MASTERED</span>
+    </div>
+
+    <h2>5 No-STL C/C++ Problems + 5 Hardware Traps Checklist</h2>
+    <p class="sb-sub">
+      NVIDIA, Qualcomm aur Marvell OAs mein STL aur generic CRUD projects kaam nahi aate. Har topic par tick karo jaise hi tum code khud likhkar dry-run kar lo <strong>(progress browser mein save hoti hai)</strong>.
+    </p>
+
+    <div class="sb-bar-track" aria-hidden="true">
+      <div class="sb-bar-fill" id="sb-bar-fill" style="width: 0%"></div>
+    </div>
+
+    <div class="sb-controls">
+      <div class="sb-filters" role="tablist" aria-label="Filter checklist topics">
+        <button type="button" class="sb-fbtn active" data-phase="all">All 17 Topics</button>
+        <button type="button" class="sb-fbtn" data-phase="baremetal">5 No-STL Coding</button>
+        <button type="button" class="sb-fbtn" data-phase="memory">5 Hardware Traps</button>
+        <button type="button" class="sb-fbtn" data-phase="concurrency">OS Concurrency</button>
+        <button type="button" class="sb-fbtn" data-phase="portfolio">Resume Shift</button>
+      </div>
+      <button type="button" class="sb-reset-btn" id="sb-reset-btn">Reset Progress</button>
+    </div>
+  </div>
+
+  <div class="sb-list" id="sb-list">
+    {
+      checklistItems.map((item) => (
+        <article class="sb-item" data-phase={item.phase} data-id={item.id}>
+          <div class="sb-item-row">
+            <label class="sb-check-label">
+              <input type="checkbox" class="sb-checkbox" data-id={item.id} />
+              <span class="sb-checkmark" aria-hidden="true">✓</span>
+            </label>
+
+            <div class="sb-item-main">
+              <div class="sb-item-meta">
+                <span class="sb-phase-tag">{item.phaseLabel}</span>
+                <span class="sb-company-tag">{item.companies}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.whyTested}</p>
+
+              {item.codeSnippet && (
+                <div class="sb-code-toggle-wrap">
+                  <button type="button" class="sb-code-btn" aria-expanded="false">
+                    Show No-STL C/C++ Solution →
+                  </button>
+                  <pre class="sb-code-block" hidden><code>{item.codeSnippet}</code></pre>
+                </div>
+              )}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="sb-footer-cta">
+    <p>Ready to test these 5 No-STL functions without syntax colors or STL headers?</p>
+    <div class="sb-footer-btns">
+      <a href="/typekaro" class="btn btn-primary btn-sm">⌨ Drill in TypeKaro Raw Notepad →</a>
+      <a href="/mockkaro" class="btn btn-secondary btn-sm">⌘ Timed C++ MockKaro OA</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = 'ahn_silicon_bridge_v1';
+  const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.sb-checkbox'));
+  const progressPill = document.getElementById('sb-progress-pill');
+  const barFill = document.getElementById('sb-bar-fill') as HTMLElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.sb-item'));
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.sb-fbtn'));
+
+  function loadChecked(): Set<string> {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveChecked(set: Set<string>) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+    } catch {}
+  }
+
+  const checkedSet = loadChecked();
+
+  function refreshProgressUI() {
+    let done = 0;
+    checkboxes.forEach((cb) => {
+      const id = cb.dataset.id || '';
+      const isChecked = checkedSet.has(id);
+      cb.checked = isChecked;
+      cb.closest('.sb-item')?.classList.toggle('is-done', isChecked);
+      if (isChecked) done++;
+    });
+    const total = checkboxes.length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    if (progressPill) progressPill.textContent = `${done} / ${total} MASTERED (${pct}%)`;
+    if (barFill) barFill.style.width = `${pct}%`;
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.id || '';
+      if (cb.checked) checkedSet.add(id);
+      else checkedSet.delete(id);
+      saveChecked(checkedSet);
+      refreshProgressUI();
+    });
+  });
+
+  document.getElementById('sb-reset-btn')?.addEventListener('click', () => {
+    checkedSet.clear();
+    saveChecked(checkedSet);
+    refreshProgressUI();
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const phase = btn.dataset.phase || 'all';
+      items.forEach((item) => {
+        const show = phase === 'all' || item.dataset.phase === phase;
+        item.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.sb-code-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pre = btn.nextElementSibling as HTMLElement | null;
+      if (!pre) return;
+      const open = pre.hidden;
+      pre.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Hide C/C++ Solution ↑' : 'Show No-STL C/C++ Solution →';
+    });
+  });
+
+  refreshProgressUI();
+</script>
+
+<style>
+  .sb-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.4rem;
+    background: #fffef4;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+  }
+
+  .sb-head-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .sb-progress-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #141413;
+    color: var(--accent-lime);
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .sb-head h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.7rem 0 0.4rem;
+    font-size: clamp(1.55rem, 3vw, 2.08rem);
+    line-height: 1.15;
+  }
+
+  .sb-sub {
+    margin: 0 0 0.9rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    max-width: 68ch;
+  }
+
+  .sb-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .sb-bar-fill {
+    height: 100%;
+    background: #141413;
+    transition: width 0.2s ease;
+  }
+
+  .sb-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .sb-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sb-fbtn,
+  .sb-reset-btn,
+  .sb-code-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.36rem 0.76rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .sb-fbtn:hover,
+  .sb-reset-btn:hover,
+  .sb-code-btn:hover {
+    border-color: #141413;
+    color: #141413;
+  }
+
+  .sb-fbtn.active {
+    background: #141413;
+    border-color: #141413;
+    color: #ffffff;
+  }
+
+  .sb-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .sb-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.05rem;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .sb-item.is-done {
+    background: #f7fde8;
+    border-color: #16a34a;
+  }
+
+  .sb-item-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .sb-check-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    cursor: pointer;
+  }
+
+  .sb-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+  }
+
+  .sb-checkmark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid #141413;
+    background: var(--bg-canvas);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: transparent;
+    transition: all 0.12s ease;
+  }
+
+  .sb-checkbox:checked + .sb-checkmark {
+    background: var(--accent-lime);
+    color: #141413;
+  }
+
+  .sb-item-main {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sb-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .sb-phase-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .sb-company-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.14rem 0.46rem;
+    border-radius: 4px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .sb-item-main h3 {
+    margin: 0 0 0.32rem;
+    font-size: 1.01rem;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .sb-item-main p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.52;
+  }
+
+  .sb-code-toggle-wrap {
+    margin-top: 0.65rem;
+  }
+
+  .sb-code-block {
+    margin: 0.6rem 0 0;
+    padding: 0.78rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: #141413;
+    color: #f4f1ea;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.52;
+    overflow-x: auto;
+  }
+
+  .sb-code-block[hidden] {
+    display: none;
+  }
+
+  .sb-footer-cta {
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sb-footer-cta p {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .sb-footer-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Dark mode parity */
+  :global(html[data-theme='dark']) .sb-shell {
+    background: #141413;
+    border-color: var(--accent-lime);
+    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  :global(html[data-theme='dark']) .sb-bar-fill,
+  :global(html[data-theme='dark']) .sb-fbtn.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .sb-item.is-done {
+    background: rgba(252, 232, 98, 0.08);
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .sb-checkmark {
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .sb-checkbox:checked + .sb-checkmark {
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .sb-code-btn {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .sb-code-block {
+    background: #0b0b0a;
+    border: 1px solid var(--border-strong);
+  }
+
+  @media (max-width: 720px) {
+    .sb-shell {
+      padding: 1rem;
+    }
+  }
+</style>

@@ -63,41 +63,43 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <!-- Right Bento Cell: HIGHLIGHTED Latest Reel Spotlight (5 cols) -->
         <aside class="bento-mockkaro" aria-label="Latest Reel Resource Spotlight">
           <div class="bento-cell-bar mk-spotlight-bar">
-            <span class="mk-featured-tag">LATEST REEL · BIO GUIDE</span>
+            <span class="mk-featured-tag">LATEST REEL · BIO CHECKLIST</span>
             <span class="cell-index">FIG. 01</span>
           </div>
 
           <div class="mk-spotlight-brand ydig-hero-title">
-            <span class="ydig-wordmark">Japanese <em>Y-Dig</em></span>
-            <span class="ydig-badge-pill">10 INTERVIEW CASES</span>
+            <span class="ydig-wordmark">Silicon <em>Bridge</em></span>
+            <span class="ydig-badge-pill">NO-STL + TRAPS</span>
           </div>
 
           <p class="mk-spotlight-desc">
-            Stop wasting 2 hours guessing hard DSA questions. Dig into the bottleneck with <strong>2 sharp Why-questions</strong>—spot the pattern in 2 minutes or study the missing concept directly.
+            Shift from crowded CRUD clones to <strong>NVIDIA, Qualcomm &amp; Marvell</strong> systems OAs. Interactive <strong>17-topic bare-metal checklist</strong> covering 5 No-STL C/C++ problems + 5 hardware traps.
           </p>
 
-          <div class="mk-spec-bento" aria-label="Y-Dig Method Specs">
+          <div class="mk-spec-bento" aria-label="Silicon Bridge Specs">
             <div class="mk-spec-cell">
-              <span>CASES</span>
-              <strong>Top 10 DSA</strong>
+              <span>CODING</span>
+              <strong>5 No-STL</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>METHOD</span>
-              <strong>2-Why Filter</strong>
+              <span>METAL</span>
+              <strong>5 HW Traps</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>INCLUDES</span>
-              <strong>Brute → Opt</strong>
+              <span>FOCUS</span>
+              <strong>OS + Layout</strong>
             </div>
           </div>
 
-          <a href="/ydig" class="btn btn-primary mk-launch-btn">
-            Open Top 10 Y-Dig Examples →
+          <a href="/silicon" class="btn btn-primary mk-launch-btn">
+            Open Silicon Bridge Checklist →
           </a>
           <div class="tk-companion-bar">
-            <a href="/typekaro" class="tk-companion-item">⌨ <strong>TypeKaro</strong> Raw Coach</a>
+            <a href="/ydig" class="tk-companion-item">🔍 <strong>Y-Dig 10</strong></a>
             <span aria-hidden="true">·</span>
-            <a href="/mockkaro" class="tk-companion-item">⌘ <strong>MockKaro</strong> Timed OA</a>
+            <a href="/typekaro" class="tk-companion-item">⌨ <strong>TypeKaro</strong></a>
+            <span aria-hidden="true">·</span>
+            <a href="/mockkaro" class="tk-companion-item">⌘ <strong>MockKaro</strong></a>
           </div>
         </aside>
       </div>
@@ -142,7 +144,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           <input
             id="guide-search"
             type="search"
-            placeholder="Search (Y-Dig, TypeKaro, MockKaro, 18 Patterns)..."
+            placeholder="Search (Silicon Bridge, Y-Dig, TypeKaro, MockKaro, C++)..."
             aria-label="Search Reel resources"
           />
         </div>
@@ -164,22 +166,23 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       <div class="bento-matrix" id="guides-grid">
         {
           guides.map((guide, index) => {
+            const isSilicon = guide.id === 'silicon-bridge-framework';
             const isYDig = guide.id === 'japanese-ydig-10-interview-examples';
             const isTypeKaro = guide.id === 'raw-notepad-typekaro';
             const isMockKaro = guide.id === 'january-placement-mockaro-oa';
-            const isFeaturedTool = isYDig || isTypeKaro || isMockKaro;
+            const isFeaturedTool = isSilicon || isYDig || isTypeKaro || isMockKaro;
             return (
               <a
                 href={`/guides/${guide.id}`}
                 class={`bento-card ${isFeaturedTool ? 'is-mockkaro-featured' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="bento-card-meta">
                   <div class="card-meta-left">
                     <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="card-pillar">{guide.data.pillarLabel}</span>
-                    {isYDig && <span class="mk-inline-badge">Latest Reel</span>}
+                    {isSilicon && <span class="mk-inline-badge">Latest Reel</span>}
                     {isTypeKaro && <span class="mk-inline-badge">TypeKaro Tool</span>}
                     {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
                   </div>
@@ -203,7 +206,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                 <div class="card-footer">
                   <span class="status-tag">{guide.data.updatedAt}</span>
                   <span class={`read-arrow ${isFeaturedTool ? 'is-new' : ''}`}>
-                    {isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
+                    {isSilicon ? 'Open Checklist →' : isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
                   </span>
                 </div>
               </a>

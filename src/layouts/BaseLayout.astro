@@ -69,7 +69,8 @@ const trackApiUrl = (
         </a>
 
         <nav class="header-nav" aria-label="Primary">
-          <a href="/ydig" class="nav-mockkaro">🔍 Y-Dig 10</a>
+          <a href="/silicon" class="nav-mockkaro">⚡ Silicon Bridge</a>
+          <a href="/ydig" class="nav-link">🔍 Y-Dig 10</a>
           <a href="/typekaro" class="nav-link">⌨ TypeKaro</a>
           <a href="/mockkaro" class="nav-link">⌘ MockKaro</a>
           <a href="/#guides" class="nav-link">All Resources</a>
@@ -88,7 +89,8 @@ const trackApiUrl = (
       </div>
 
       <nav class="mobile-quickbar" aria-label="Mobile quick links">
-        <a href="/ydig" class="mq-pill mq-pill-lime">🔍 Y-Dig 10</a>
+        <a href="/silicon" class="mq-pill mq-pill-lime">⚡ Silicon Bridge</a>
+        <a href="/ydig" class="mq-pill">🔍 Y-Dig 10</a>
         <a href="/typekaro" class="mq-pill">⌨ TypeKaro</a>
         <a href="/mockkaro" class="mq-pill">⌘ MockKaro</a>
         <button type="button" class="mq-pill theme-toggle-btn-sm" id="mobile-theme-toggle">☾ Dark</button>
@@ -274,6 +276,7 @@ const trackApiUrl = (
           cta = '3-Level Study Lamp →';
           prod = 'study-lamp-postcopy';
         } else if (
+          path.includes('silicon-bridge-framework') ||
           path.includes('japanese-ydig-10-interview-examples') ||
           path.includes('raw-notepad-typekaro') ||
           path.includes('january-placement-mockaro-oa') ||
