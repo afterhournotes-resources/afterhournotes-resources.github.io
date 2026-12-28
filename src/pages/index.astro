@@ -63,41 +63,40 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <!-- Right Bento Cell: HIGHLIGHTED Latest Reel Spotlight (5 cols) -->
         <aside class="bento-mockkaro" aria-label="Latest Reel Resource Spotlight">
           <div class="bento-cell-bar mk-spotlight-bar">
-            <span class="mk-featured-tag">LATEST REEL · BIO CHECKLIST</span>
+            <span class="mk-featured-tag">LATEST REEL · BIO TOOL</span>
             <span class="cell-index">FIG. 01</span>
           </div>
 
-          <div class="mk-spotlight-brand ydig-hero-title">
-            <span class="ydig-wordmark">Silicon <em>Bridge</em></span>
-            <span class="ydig-badge-pill">NO-STL + TRAPS</span>
+          <div class="mk-spotlight-brand">
+            <TypeKaroLogo size="lg" />
           </div>
 
           <p class="mk-spotlight-desc">
-            Shift from crowded CRUD clones to <strong>NVIDIA, Qualcomm &amp; Marvell</strong> systems OAs. Interactive <strong>17-topic bare-metal checklist</strong> covering 5 No-STL C/C++ problems + 5 hardware traps.
+            Zero-highlight raw notepad + <strong>Keystroke False-Flag Audit</strong> &amp; <strong>MOSS Token Refiner</strong>. See why renaming variables fails MOSS, avoid 0-backspace silent flags, and score your coding style free.
           </p>
 
-          <div class="mk-spec-bento" aria-label="Silicon Bridge Specs">
+          <div class="mk-spec-bento" aria-label="TypeKaro Specs">
             <div class="mk-spec-cell">
-              <span>CODING</span>
-              <strong>5 No-STL</strong>
+              <span>PROCTOR</span>
+              <strong>0-BS + Pauses</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>METAL</span>
-              <strong>5 HW Traps</strong>
+              <span>MOSS AST</span>
+              <strong>Token Check</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>FOCUS</span>
-              <strong>OS + Layout</strong>
+              <span>VOICE</span>
+              <strong>3s→15s Score</strong>
             </div>
           </div>
 
-          <a href="/silicon" class="btn btn-primary mk-launch-btn">
-            Open Silicon Bridge Checklist →
+          <a href="/typekaro" class="btn btn-primary mk-launch-btn">
+            Open TypeKaro Free Tool →
           </a>
           <div class="tk-companion-bar">
-            <a href="/ydig" class="tk-companion-item">🔍 <strong>Y-Dig 10</strong></a>
+            <a href="/silicon" class="tk-companion-item">⚡ <strong>Silicon Bridge</strong></a>
             <span aria-hidden="true">·</span>
-            <a href="/typekaro" class="tk-companion-item">⌨ <strong>TypeKaro</strong></a>
+            <a href="/ydig" class="tk-companion-item">🔍 <strong>Y-Dig 10</strong></a>
             <span aria-hidden="true">·</span>
             <a href="/mockkaro" class="tk-companion-item">⌘ <strong>MockKaro</strong></a>
           </div>
@@ -182,8 +181,8 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                   <div class="card-meta-left">
                     <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="card-pillar">{guide.data.pillarLabel}</span>
-                    {isSilicon && <span class="mk-inline-badge">Latest Reel</span>}
-                    {isTypeKaro && <span class="mk-inline-badge">TypeKaro Tool</span>}
+                    {isTypeKaro && <span class="mk-inline-badge">Latest Reel · Tool</span>}
+                    {isSilicon && <span class="mk-inline-badge">Silicon Checklist</span>}
                     {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
                   </div>
                   <span class="mono-meta">{guide.data.readingTime}</span>

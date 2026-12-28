@@ -1,20 +1,43 @@
 ---
-title: "TypeKaro: Raw Notepad + Micro 3-Second Decouple Voice Coach"
-subtitle: "Why speaking while typing triggers Verbal Overshadowing (and why dead silence looks like AI cheating)—practice zero-highlight raw coding + 3s-plan/15s-silent cycles with exact scoring."
+title: "TypeKaro: Keystroke False-Flag Guard, MOSS Token Check & 3s Decouple Coach"
+subtitle: "Why online platforms silently reject zero-backspace straight typing & why renaming variables fails MOSS token analysis—audit your keystroke naturalness, 30s pauses, and structural coding style free."
 pillar: "typekaro"
 pillarLabel: "TypeKaro Raw"
 status: "live"
-readingTime: "4 min read"
-reelHook: "Latest Reel — Bio Link"
-tags: ["typekaro", "notepad-coding", "interview-prep", "syntax-highlighting", "ai-cheat-detection", "dry-run"]
+readingTime: "5 min read"
+reelHook: "Latest Reel — Bio Tool"
+tags: ["typekaro", "moss-plagiarism", "hackerrank-proctor", "keystroke-dynamics", "notepad-coding", "micro-decouple"]
 featured: true
-order: 3
-updatedAt: "2026-12-26"
+order: 1
+updatedAt: "2026-12-28"
 ---
 
 <div class="callout callout-lead">
-  <strong>Talking While Coding Kills Working Memory (Verbal Overshadowing):</strong> Microsoft ke study mein same LeetCode question par <em>bolte hue code likhne</em> se <strong>61% students fail</strong> hue—aur chup rehne par interviewer 30s silent pause ko AI cheating samajhta hai. Upar <strong>TypeKaro</strong> mein mic ON karke apna <strong>Micro 3-Second Decouple Score (0–100)</strong> aur pause telemetry test karo.
+  <strong>Zero Popup, Silent Background Rejection:</strong> 2026 mein HackerRank jaise OA platforms screen par koi warning dikhaye bina hi background mein reject flag laga dete hain—kyunki <strong>zero-backspace linear coding</strong>, <strong>mid-code silent pauses</strong>, aur <strong>MOSS AST token matching</strong> sab pakad lete hain. Upar <strong>TypeKaro (RAW.03)</strong> mein apni keystroke entropy, <strong>MOSS structural fingerprint</strong>, aur coding style free test karo.
 </div>
+
+---
+
+## Why Changing Variable Names Fails MOSS Token Analysis
+
+<div class="callout callout-break">
+  <span class="callout-tag">THE OVER-SMART STUDENT MYTH ("BHAI BAS VARIABLE NAMES CHANGE KAR DO")</span>
+  <p>MOSS (Measure Of Software Similarity) variable names padhta hi nahi hai. Woh tumhare poore code ke comments/spaces hata kar har identifier (`nums`, `seen`, `ans`) ko generic <code>ID</code> aur numbers ko <code>NUM</code> mein convert kar deta hai, fir structural k-grams compare karta hai. Matlab loop order aur structure same rakha toh variable names badalne par bhi <strong>95–100% match</strong> aata hai.</p>
+</div>
+
+| Hidden Proctor Signal | What Triggers a Silent Flag | How TypeKaro Trains Genuine Style |
+| :--- | :--- | :--- |
+| **Zero-Backspace Straight Dump** | `0–2%` backspaces writing top-to-bottom like reading AI off another tab | Write signature + edge-case guards *first*, then iteratively refine logic (`4–22%` edits) |
+| **Robotically Flat Cadence / Dead Pauses** | Constant speed (`CV < 0.28`) OR `30s+` dead freezes mid-syntax | Natural fast bursts on syntax + Micro 3s Decouple narrative pauses |
+| **MOSS Structural AST Clone** | Identical loops & monolithic function even after renaming `i → idx` | Extract named helper predicates (`canFinish`), early guard returns & clean modular layout |
+
+---
+
+## Build Unmistakably Original Coding Habits (Inside TypeKaro)
+
+1. **Test Your MOSS Structural Signature:** Submit par (ya direct **"MOSS Token & Style Analyzer Only"** dabakar) dekho kaise `ID` normalization variable renaming ko catch kar leta hai.
+2. **Adopt Skeleton-First Iterative Typing:** Pehle function signature aur `if (empty)` boundary guards type karo, fir helper/loop likho — isse keystrokes naturally human aur verifiable bante hain.
+3. **Keep Syntax Colors & Autocomplete OFF:** Taaki live Notepad rounds mein mid-line pause na aaye.
 
 ---
 

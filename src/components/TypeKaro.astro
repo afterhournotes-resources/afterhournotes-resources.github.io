@@ -95,7 +95,10 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
       <button type="button" class="btn btn-primary" id="tk-start-btn">
         Open Blank Raw Notepad &amp; Start Clock →
       </button>
-      <span class="tk-note">Keystrokes &amp; mic RMS run 100% locally in your browser. Zero audio leaves your device.</span>
+      <button type="button" class="btn btn-secondary" id="tk-open-moss-only">
+        MOSS Token &amp; Style Analyzer Only →
+      </button>
+      <span class="tk-note">Zero popups while typing. Audits silent background proctor signals (0-backspace dump, pauses, MOSS tokens) on submit.</span>
     </div>
   </div>
 
@@ -299,6 +302,83 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
       <pre id="tk-rep-code"></pre>
     </details>
 
+    <!-- Background Rejection & Keystroke Naturalness Audit (HackerRank 2026 Signal Check) -->
+    <div class="tk-flag-audit" id="tk-flag-audit">
+      <div class="tk-fa-head">
+        <div>
+          <span class="tk-pane-kicker">SILENT BACKGROUND REJECT AUDIT // KEYSTROKE DYNAMICS</span>
+          <h3>Will Background Proctors Flag This Session?</h3>
+        </div>
+        <span class="tk-fa-verdict" id="tk-fa-verdict">NATURAL HUMAN FLOW</span>
+      </div>
+      <div class="tk-fa-grid">
+        <div class="tk-kpi-box">
+          <span>BACKSPACE ENTROPY</span>
+          <strong id="tk-fa-bs">0% edits</strong>
+          <small id="tk-fa-bs-note"></small>
+        </div>
+        <div class="tk-kpi-box">
+          <span>KEYSTROKE VARIANCE (CV)</span>
+          <strong id="tk-fa-cv">--</strong>
+          <small id="tk-fa-cv-note"></small>
+        </div>
+        <div class="tk-kpi-box">
+          <span>DEAD PAUSE RISK</span>
+          <strong id="tk-fa-pause">0 flags</strong>
+          <small id="tk-fa-pause-note"></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOSS Structural Token Analyzer & Coding Style Refiner -->
+    <div class="tk-moss-panel" id="tk-moss-panel">
+      <div class="tk-moss-head">
+        <div>
+          <span class="tk-pane-kicker">MOSS AST / TOKEN FINGERPRINT // WHY VARIABLE RENAMING FAILS</span>
+          <h3>Inspect What MOSS Sees &amp; Modify Your Structural Style</h3>
+        </div>
+        <span class="tk-moss-tag" id="tk-moss-kgram-badge">0 structural k-grams</span>
+      </div>
+      <p class="tk-moss-sub">
+        MOSS ignores variable names (every identifier becomes <code>ID</code>) and compares <strong>control-flow token sequences</strong>. Paste your code (or a friend's/template snippet below) to test why renaming variables still scores ~100% match—and see structural ways to write unmistakably original code.
+      </p>
+
+      <div class="tk-moss-cols">
+        <div class="tk-moss-box">
+          <div class="tk-moss-box-head">
+            <span>YOUR CODE &amp; NORMALIZED MOSS TOKEN STREAM</span>
+            <button type="button" class="tk-mini-btn" id="tk-moss-copy-tokens">Copy Tokens</button>
+          </div>
+          <textarea
+            id="tk-moss-self-input"
+            rows="4"
+            spellcheck="false"
+            placeholder="Your submitted raw code appears here (or paste any snippet to inspect its MOSS tokens & style tips)..."
+          ></textarea>
+          <code class="tk-token-stream" id="tk-moss-tokens">Type or paste code to inspect normalized MOSS tokens...</code>
+        </div>
+
+        <div class="tk-moss-box">
+          <div class="tk-moss-box-head">
+            <span>COMPARE STRUCTURE (OPTIONAL REFERENCE / RENAMED CLONE)</span>
+            <button type="button" class="tk-mini-btn" id="tk-moss-simulate-rename">Test Variable Rename</button>
+          </div>
+          <textarea
+            id="tk-moss-ref-input"
+            rows="4"
+            spellcheck="false"
+            placeholder="Paste a friend's / reference snippet OR tap 'Test Variable Rename' above to prove why renaming variables still triggers a ~95%+ MOSS structural match..."
+          ></textarea>
+          <div class="tk-moss-sim-row">
+            <strong>Structural Match: <span id="tk-moss-sim-pct">--</span></strong>
+            <span id="tk-moss-sim-verdict">Tap Test Variable Rename or paste reference code</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tk-style-tips" id="tk-style-tips"></div>
+    </div>
+
     <!-- Optional Gemini Raw Code & Blind Mistake Audit -->
     <div class="tk-ai-panel">
       <div class="tk-ai-head">
@@ -474,6 +554,7 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
   let pasteAttempts = 0;
   let pauses: PauseEvent[] = [];
   let segments: ActivitySegment[] = [];
+  let keyIntervals: number[] = [];
 
   // Voice Decouple State
   let voiceEnabled = false;
@@ -856,6 +937,12 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
 
   function recordActivityGap(now: number, countAsEdit: boolean) {
     if (!sessionActive) return;
+    if (lastKeystrokeTs > 0) {
+      const interKey = now - lastKeystrokeTs;
+      if (interKey >= 20 && interKey <= 1800) {
+        keyIntervals.push(interKey);
+      }
+    }
     lastKeystrokeTs = now;
     if (lastEndedBurst && !lastEndedBurst.followedByTyping && now - lastEndedBurstTs <= 7000) {
       lastEndedBurst.followedByTyping = true;
@@ -944,6 +1031,7 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
     pasteAttempts = 0;
     pauses = [];
     segments = [];
+    keyIntervals = [];
     voiceEnabled = Boolean(voiceModeCheck?.checked ?? true);
     micReady = false;
     micStatusNote = '';
@@ -1455,7 +1543,7 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
             .join('');
         }
 
-        if (txBox && txEl) {
+    if (txBox && txEl) {
           if (finalSnapshot.transcript.trim()) {
             txBox.hidden = false;
             txEl.textContent = finalSnapshot.transcript.trim();
@@ -1465,7 +1553,309 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
         }
       }
     }
+
+    // Background Rejection & Keystroke Naturalness Audit
+    renderBackgroundFlagAudit();
+    // MOSS Token & Coding Style Refiner
+    renderMossAnalysis(code);
   }
+
+  // --- Keystroke Entropy & Silent Reject Signals ---
+  function renderBackgroundFlagAudit() {
+    if (!finalSnapshot) return;
+    const { code, backspaces: bsCount, totalKeysPressed: keyCount, pauses: logPauses } = finalSnapshot;
+    const verdictEl = document.getElementById('tk-fa-verdict');
+    const bsEl = document.getElementById('tk-fa-bs');
+    const bsNoteEl = document.getElementById('tk-fa-bs-note');
+    const cvEl = document.getElementById('tk-fa-cv');
+    const cvNoteEl = document.getElementById('tk-fa-cv-note');
+    const pEl = document.getElementById('tk-fa-pause');
+    const pNoteEl = document.getElementById('tk-fa-pause-note');
+
+    const editPct = keyCount > 0 ? Math.round((bsCount / keyCount) * 100) : 0;
+    const isLinearDump = code.trim().length >= 140 && editPct < 3;
+    const isHighThrash = editPct > 35;
+
+    if (bsEl) bsEl.textContent = `${editPct}% (${bsCount} edits)`;
+    if (bsNoteEl) {
+      bsNoteEl.textContent = !code.trim()
+        ? 'No code typed yet'
+        : isLinearDump
+          ? '⚠ Zero-backspace straight dump (<3% edits) looks copied — write edge guards first & iterate!'
+          : isHighThrash
+            ? 'Heavy rewrites (>35% edits) — outline on paper 30s before typing.'
+            : '✓ Natural human edit-and-refine ratio.';
+    }
+
+    let cvVal = 0;
+    let cvSuspicious = false;
+    if (keyIntervals.length >= 25) {
+      const mean = keyIntervals.reduce((a, b) => a + b, 0) / keyIntervals.length;
+      const variance = keyIntervals.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / keyIntervals.length;
+      cvVal = mean > 0 ? Math.sqrt(variance) / mean : 0;
+      cvSuspicious = cvVal < 0.28;
+    }
+
+    if (cvEl) cvEl.textContent = keyIntervals.length >= 25 ? `CV ${cvVal.toFixed(2)}` : 'Need 25+ keys';
+    if (cvNoteEl) {
+      cvNoteEl.textContent =
+        keyIntervals.length < 25
+          ? 'Short session — type full solution for cadence entropy check.'
+          : cvSuspicious
+            ? '⚠ Unnaturally flat speed — humans burst on boilerplate & pause slightly before logic.'
+            : '✓ Natural burst & deceleration cadence.';
+    }
+
+    const critPauses = logPauses.filter((p) => p.durationMs >= AI_FLAG_PAUSE_MS).length;
+    const midPauses = logPauses.filter((p) => p.durationMs >= WARN_PAUSE_MS && p.durationMs < AI_FLAG_PAUSE_MS).length;
+    if (pEl) pEl.textContent = `${critPauses} high · ${midPauses} warn`;
+    if (pNoteEl) {
+      pNoteEl.textContent =
+        critPauses > 0
+          ? '⚠ 30s+ mid-code silence triggers silent screen-lookup flags.'
+          : midPauses > 0
+            ? 'Short hesitation gaps; narrate your next 5 lines aloud before coding.'
+            : '✓ Zero suspicious dead freezes.';
+    }
+
+    if (verdictEl) {
+      verdictEl.classList.remove('fa-risk', 'fa-clean');
+      if (isLinearDump || cvSuspicious || critPauses > 0) {
+        verdictEl.classList.add('fa-risk');
+        verdictEl.textContent = '⚠ FALSE-FLAG / SILENT REJECT RISK';
+      } else {
+        verdictEl.classList.add('fa-clean');
+        verdictEl.textContent = '✓ LOW SILENT-REJECT RISK';
+      }
+    }
+  }
+
+  // --- MOSS-Style Lexical Token Normalizer & Winnowing k-Gram Fingerprinter ---
+  const CODE_KEYWORDS = new Set([
+    'for', 'while', 'do', 'if', 'else', 'switch', 'case', 'break', 'continue', 'return',
+    'class', 'struct', 'public', 'private', 'void', 'int', 'long', 'double', 'float', 'bool',
+    'char', 'auto', 'const', 'static', 'def', 'elif', 'in', 'not', 'and', 'or', 'True', 'False',
+    'None', 'function', 'let', 'var', 'new', 'using', 'namespace', 'try', 'catch', 'import',
+  ]);
+
+  function normalizeMossTokens(source: string): string[] {
+    const noComments = String(source || '')
+      .replace(/\/\*[\s\S]*?\*\//g, ' ')
+      .replace(/\/\/[^\n]*/g, ' ')
+      .replace(/#[^\n]*/g, ' ')
+      .replace(/"(?:\\.|[^"\\])*"/g, ' STR ')
+      .replace(/'(?:\\.|[^'\\])*'/g, ' STR ');
+
+    const rawTokens = noComments.match(/[A-Za-z_][A-Za-z0-9_]*|\d+|==|!=|<=|>=|&&|\|\||\+\+|--|->|::|[{}()[\];,.+\-*/%<>!=&|^~?:]/g) || [];
+    return rawTokens.map((tok) => {
+      if (CODE_KEYWORDS.has(tok)) return tok.toUpperCase();
+      if (/^\d+$/.test(tok)) return 'NUM';
+      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(tok)) return 'ID';
+      return tok;
+    });
+  }
+
+  function buildKGrams(tokens: string[], k = 5): Set<string> {
+    const grams = new Set<string>();
+    if (tokens.length < k) {
+      if (tokens.length > 0) grams.add(tokens.join(' '));
+      return grams;
+    }
+    for (let i = 0; i <= tokens.length - k; i++) {
+      grams.add(tokens.slice(i, i + k).join(' '));
+    }
+    return grams;
+  }
+
+  function jaccardSimilarity(a: Set<string>, b: Set<string>): number {
+    if (!a.size || !b.size) return 0;
+    let inter = 0;
+    a.forEach((g) => {
+      if (b.has(g)) inter++;
+    });
+    const union = a.size + b.size - inter;
+    return union > 0 ? Math.round((inter / union) * 100) : 0;
+  }
+
+  function renameVariablesOnly(source: string): string {
+    const map = new Map<string, string>();
+    let idx = 1;
+    const preserve = new Set([...CODE_KEYWORDS, 'main', 'size', 'length', 'push_back', 'append', 'std', 'vector', 'unordered_map', 'cout', 'print', 'len', 'range']);
+    return String(source || '').replace(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g, (m) => {
+      if (preserve.has(m)) return m;
+      if (!map.has(m)) map.set(m, `myVar_${idx++}`);
+      return map.get(m)!;
+    });
+  }
+
+  function computeStyleSuggestions(source: string): { title: string; tip: string }[] {
+    const tips: { title: string; tip: string }[] = [];
+    const text = source.trim();
+    const lines = text ? text.split('\n').length : 0;
+    const hasHelper = (text.match(/\b(def |bool |int |void |long |function )\b/g) || []).length >= 2;
+    const hasEarlyGuard = /\bif\s*\([^)]+\)\s*return\b|\bif\s+not\s+.*:\s*\n\s*return\b/.test(text);
+    const shortVarMatches = text.match(/\b[a-z]\b/g) || [];
+
+    if (!hasHelper && lines >= 10) {
+      tips.push({
+        title: '1. Decompose Into a Named Helper Function (Breaks Monolithic AST)',
+        tip: 'Instead of 1 long nested function, extract a clean predicate or helper (e.g. canFinish / isValidWindow) — improves readability AND makes your AST topology genuinely original.',
+      });
+    } else {
+      tips.push({
+        title: '✓ Modular Helper / Compact Footprint',
+        tip: 'Clean function boundaries help interviews and avoid matching pasted monolithic boilerplate.',
+      });
+    }
+
+    if (!hasEarlyGuard && text) {
+      tips.push({
+        title: '2. Lead With Explicit Guard Clauses & Boundary Checks',
+        tip: 'Start your function with edge-case guards (if (nums.empty()) return ...;) before the main loop rather than nesting deep if/else blocks inside loops.',
+      });
+    }
+
+    if (shortVarMatches.length >= 6) {
+      tips.push({
+        title: '3. Domain-Specific Naming + Iterative Typing Order',
+        tip: `Spotted ${shortVarMatches.length} single-letter names (a, b, m, x). Write descriptive names (windowStart, seenIdx) AND write signature -> guards -> loop skeleton -> inner condition instead of top-to-bottom linear typing.`,
+      });
+    } else {
+      tips.push({
+        title: '✓ Descriptive Identifier Discipline',
+        tip: 'Remember: renaming variables alone does NOT alter MOSS tokens — pair clean names with your own control flow and helper structure.',
+      });
+    }
+
+    return tips;
+  }
+
+  let currentCodeForMoss = '';
+
+  function updateMossComparison() {
+    const refInput = document.getElementById('tk-moss-ref-input') as HTMLTextAreaElement | null;
+    const simPctEl = document.getElementById('tk-moss-sim-pct');
+    const simVerdictEl = document.getElementById('tk-moss-sim-verdict');
+    if (!refInput || !simPctEl || !simVerdictEl) return;
+
+    const refText = refInput.value.trim();
+    if (!currentCodeForMoss.trim() || !refText) {
+      simPctEl.textContent = '--';
+      simVerdictEl.textContent = 'Paste reference code or click Test Variable Rename above';
+      return;
+    }
+
+    const baseGrams = buildKGrams(normalizeMossTokens(currentCodeForMoss), 5);
+    const refGrams = buildKGrams(normalizeMossTokens(refText), 5);
+    const pct = jaccardSimilarity(baseGrams, refGrams);
+
+    simPctEl.textContent = `${pct}%`;
+    if (pct >= 75) {
+      simVerdictEl.textContent = '⚠ FLAGGED BY MOSS — Identical AST / Token sequence even if names changed!';
+    } else if (pct >= 40) {
+      simVerdictEl.textContent = 'MODERATE OVERLAP — Refactor loop/helper structure & guard order.';
+    } else {
+      simVerdictEl.textContent = '✓ STRUCTURALLY DISTINCT — Unique control flow & decomposition.';
+    }
+  }
+
+  function renderMossAnalysis(code: string, syncInput = true) {
+    currentCodeForMoss = code;
+    const selfInput = document.getElementById('tk-moss-self-input') as HTMLTextAreaElement | null;
+    if (syncInput && selfInput) {
+      selfInput.value = code;
+    }
+    const tokens = normalizeMossTokens(code);
+    const kgrams = buildKGrams(tokens, 5);
+
+    setTxt('tk-moss-kgram-badge', `${kgrams.size} structural 5-grams · ${tokens.length} tokens`);
+    const tokenStreamEl = document.getElementById('tk-moss-tokens');
+    if (tokenStreamEl) {
+      tokenStreamEl.textContent = tokens.length
+        ? tokens.slice(0, 140).join(' ') + (tokens.length > 140 ? ' ...' : '')
+        : '// Empty snippet — paste or type code to inspect normalized MOSS token stream.';
+    }
+
+    const tipsEl = document.getElementById('tk-style-tips');
+    if (tipsEl) {
+      const tips = computeStyleSuggestions(code);
+      tipsEl.innerHTML = tips
+        .map(
+          (t) => `
+          <div class="tk-style-tip">
+            <strong>${escapeHtml(t.title)}</strong>
+            <p>${escapeHtml(t.tip)}</p>
+          </div>`
+        )
+        .join('');
+    }
+    updateMossComparison();
+  }
+
+  document.getElementById('tk-moss-self-input')?.addEventListener('input', (e) => {
+    const val = (e.currentTarget as HTMLTextAreaElement).value;
+    renderMossAnalysis(val, false);
+  });
+
+  document.getElementById('tk-moss-ref-input')?.addEventListener('input', updateMossComparison);
+
+  document.getElementById('tk-moss-simulate-rename')?.addEventListener('click', () => {
+    const refInput = document.getElementById('tk-moss-ref-input') as HTMLTextAreaElement | null;
+    if (!refInput) return;
+    if (!currentCodeForMoss.trim()) {
+      const sample = `vector<int> twoSum(vector<int>& nums, int target) {\n  unordered_map<int, int> seen;\n  for (int i = 0; i < nums.size(); i++) {\n    if (seen.count(target - nums[i])) return {seen[target - nums[i]], i};\n    seen[nums[i]] = i;\n  }\n  return {};\n}`;
+      renderMossAnalysis(sample);
+    }
+    refInput.value = renameVariablesOnly(currentCodeForMoss);
+    updateMossComparison();
+  });
+
+  document.getElementById('tk-moss-copy-tokens')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const text = normalizeMossTokens(currentCodeForMoss).join(' ');
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy Tokens'), 1400);
+    } catch {}
+  });
+
+  // Standalone MOSS Analyzer Launch from Setup
+  document.getElementById('tk-open-moss-only')?.addEventListener('click', () => {
+    const starterSample = `vector<int> twoSum(vector<int>& nums, int target) {\n  unordered_map<int, int> seen;\n  for (int i = 0; i < nums.size(); i++) {\n    if (seen.count(target - nums[i])) return {seen[target - nums[i]], i};\n    seen[nums[i]] = i;\n  }\n  return {};\n}`;
+    finalSnapshot = {
+      problem: (problemIn?.value || '').trim(),
+      lang: langSelect?.value || 'C++',
+      code: starterSample,
+      totalMs: 65000,
+      typingMs: 42000,
+      thinkingMs: 23000,
+      pauses: [],
+      backspaces: 9,
+      totalKeysPressed: 145,
+      pasteAttempts: 0,
+      voiceEnabled: false,
+      micReady: false,
+      micStatusNote: '',
+      preCodeSpeakMs: 0,
+      totalSpeakMs: 0,
+      overlapMs: 0,
+      cleanPlanSpeakMs: 0,
+      speakBursts: [],
+      voiceSegments: [],
+      transcript: '',
+    };
+    keyIntervals = [120, 290, 95, 410, 140, 220, 88, 350, 110, 195, 430, 130, 90, 260, 150, 310, 105, 240, 180, 380, 125, 95, 275, 160, 320, 115];
+    if (setupEl) setupEl.hidden = true;
+    if (repEl) repEl.hidden = false;
+    renderTelemetryReport();
+    const refInput = document.getElementById('tk-moss-ref-input') as HTMLTextAreaElement | null;
+    if (refInput) {
+      refInput.value = renameVariablesOnly(starterSample);
+      updateMossComparison();
+    }
+    document.getElementById('tk-moss-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   document.getElementById('tk-submit-btn')?.addEventListener('click', () => {
     if (!sessionActive || !notepad) return;
@@ -3101,5 +3491,213 @@ RETURN ONLY VALID JSON:
 
   :global(html[data-theme='dark'] .tk-tl-seg.seg-v-silent) {
     background: #27272a;
+  }
+
+  /* Silent Reject Audit + MOSS Token Refiner UI */
+  .tk-flag-audit,
+  .tk-moss-panel {
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-fa-head,
+  .tk-moss-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tk-fa-head h3,
+  .tk-moss-head h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.2rem 0 0;
+    font-size: 1.28rem;
+  }
+
+  .tk-fa-verdict,
+  .tk-moss-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid #141413;
+    background: var(--bg-elevated);
+    color: #141413;
+  }
+
+  .tk-fa-verdict.fa-clean {
+    background: var(--accent-lime);
+  }
+
+  .tk-fa-verdict.fa-risk {
+    background: #fee2e2;
+    border-color: #9f1d1d;
+    color: #9f1d1d;
+  }
+
+  .tk-fa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .tk-fa-grid .tk-kpi-box small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.74rem;
+    line-height: 1.38;
+    color: var(--text-secondary);
+  }
+
+  .tk-moss-sub {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-moss-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tk-moss-box {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tk-moss-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .tk-moss-box-head span {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .tk-mini-btn {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: #141413;
+    cursor: pointer;
+  }
+
+  .tk-mini-btn:hover {
+    background: var(--accent-lime);
+    border-color: #141413;
+  }
+
+  .tk-token-stream {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+    word-break: break-word;
+    max-height: 130px;
+    overflow-y: auto;
+  }
+
+  .tk-moss-box textarea {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-primary);
+  }
+
+  .tk-moss-sim-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .tk-moss-sim-row strong {
+    font-family: var(--font-mono);
+    color: #141413;
+  }
+
+  .tk-style-tips {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  :global(.tk-style-tip) {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+  }
+
+  :global(.tk-style-tip strong) {
+    display: block;
+    font-size: 0.84rem;
+    color: #141413;
+    margin-bottom: 0.16rem;
+  }
+
+  :global(.tk-style-tip p) {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 860px) {
+    .tk-fa-grid,
+    .tk-moss-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  :global(html[data-theme='dark']) .tk-flag-audit,
+  :global(html[data-theme='dark']) .tk-moss-panel {
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-fa-verdict.fa-clean,
+  :global(html[data-theme='dark']) .tk-moss-tag,
+  :global(html[data-theme='dark']) .tk-mini-btn:hover {
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .tk-mini-btn {
+    color: var(--text-primary);
+  }
+
+  :global(html[data-theme='dark']) .tk-moss-sim-row strong,
+  :global(html[data-theme='dark'] .tk-style-tip strong) {
+    color: var(--text-primary);
   }
 </style>

@@ -8,7 +8,7 @@ readingTime: "7 min read"
 reelHook: "Latest Reel — Bio Guide"
 tags: ["y-dig", "japanese-trick", "dsa-patterns", "interview-prep", "prefix-sum", "bottleneck-analysis"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-27"
 ---
 
