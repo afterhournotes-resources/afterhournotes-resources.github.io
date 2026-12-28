@@ -19,6 +19,47 @@ import TypeKaroLogo from './TypeKaroLogo.astro';
 
   <!-- STEP 1: SETUP SCREEN -->
   <div class="tk-stage" id="tk-setup">
+    <!-- Goal-Based Mode Selector & Instant How-To Guide -->
+    <div class="tk-goal-router" id="tk-goal-router">
+      <div class="tk-goal-head">
+        <span class="tk-preset-label">CHOOSE WHAT YOU WANT TO FIX TODAY (AUTO-CONFIGURES MODE):</span>
+        <a href="#goal-guide" class="tk-key-link">Full written guide ↓</a>
+      </div>
+      <div class="tk-goal-tabs" role="tablist" aria-label="TypeKaro Use Cases">
+        <button type="button" class="tk-goal-btn active" data-goal="reject">
+          <strong>1. Silent Reject Audit</strong>
+          <span>0-Backspace &amp; Cadence</span>
+        </button>
+        <button type="button" class="tk-goal-btn" data-goal="moss">
+          <strong>2. MOSS Token Check</strong>
+          <span>Fix Structure, Not Names</span>
+        </button>
+        <button type="button" class="tk-goal-btn" data-goal="decouple">
+          <strong>3. Micro 3s Decouple</strong>
+          <span>Voice + Coding Score</span>
+        </button>
+        <button type="button" class="tk-goal-btn" data-goal="notepad">
+          <strong>4. Zero-Highlight Drill</strong>
+          <span>30s Pause &amp; Syntax</span>
+        </button>
+      </div>
+
+      <div class="tk-goal-guide-box" id="tk-goal-guide-box">
+        <div class="tk-goal-copy">
+          <span class="tk-goal-badge" id="tk-goal-badge">GOAL 01 · HACKERRANK / OA BACKGROUND PROCTOR GUARD</span>
+          <h3 id="tk-goal-title">How to Pass Keystroke &amp; Pause Background Checks</h3>
+          <ol id="tk-goal-steps">
+            <li>Keep <strong>Strict Notepad Mode ON</strong> &amp; select any DSA problem below.</li>
+            <li>Write <strong>signature + edge guards first</strong>, then fill &amp; refine your core loop (natural <code>4–22%</code> edits beats robotic 0-backspace dumps).</li>
+            <li>Click <strong>Submit Raw Code</strong> to see your <strong>Background Reject Verdict</strong> (Backspace Entropy, Keystroke Variance CV, and 30s+ Dead Pauses).</li>
+          </ol>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="tk-goal-cta">
+          Start Silent-Reject Drill →
+        </button>
+      </div>
+    </div>
+
     <div class="tk-preset-bar">
       <span class="tk-preset-label">Pick a raw notepad drill or paste custom prompt:</span>
       <button type="button" class="tk-chip active" data-preset="twosum">Two Sum (Warmup)</button>
@@ -506,6 +547,75 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
   }
 
   const KEY_STORAGE = 'mockkaro_gemini_key';
+
+  // Goal-Based Quick Config & Instructions
+  const GOAL_MODES: Record<
+    string,
+    {
+      badge: string;
+      title: string;
+      steps: string[];
+      cta: string;
+      action: 'start' | 'moss';
+      strict: boolean;
+      voice: boolean;
+    }
+  > = {
+    reject: {
+      badge: 'GOAL 01 · SILENT BACKGROUND REJECT AUDIT',
+      title: 'Stop Zero-Backspace & Robotic Cadence Flags',
+      steps: [
+        'Strict Notepad Mode is ON (Voice auto-muted so you focus cleanly on natural typing flow).',
+        'Do NOT type line 1 to N blindly—write function signature &amp; edge guards first, then iteratively fill &amp; edit (target <code>4–22%</code> backspaces).',
+        'Hit <strong>Submit Raw Code</strong> to inspect <strong>Backspace Entropy</strong>, <strong>Keystroke Variance (CV)</strong>, and <strong>30s+ Dead Pause Risk</strong>.',
+      ],
+      cta: 'Start Silent-Reject Drill →',
+      action: 'start',
+      strict: true,
+      voice: false,
+    },
+    moss: {
+      badge: 'GOAL 02 · MOSS AST & STRUCTURAL STYLE REFINER',
+      title: 'Test Why Variable Renaming Fails & Refactor Code Structure',
+      steps: [
+        'Launch the standalone MOSS inspector directly—zero timed notepad required first.',
+        'Paste your code on the left and tap <strong>Test Variable Rename</strong> to see why changing names still matches <code>~100%</code>.',
+        'Apply the Style Tips (extract named helper predicate, lead with early guards) until structural similarity drops.',
+      ],
+      cta: 'Launch MOSS Analyzer Now →',
+      action: 'moss',
+      strict: true,
+      voice: false,
+    },
+    decouple: {
+      badge: 'GOAL 03 · MICRO 3-SECOND DECOUPLE (MIC COACH ON)',
+      title: 'Avoid the 61% Verbal Overshadowing Interview Failure',
+      steps: [
+        'Mic Voice Coach is turned <strong>ON</strong> (runs 100% locally in-browser via Web Audio RMS—zero audio stored).',
+        '<strong>Step 1:</strong> Read the problem and explain constraints, brute force &amp; approach aloud <em>before pressing key #1</em>.',
+        '<strong>Step 2:</strong> Speak a quick <strong>3s plan</strong> for your next 5–8 lines, then stay <strong>15s silent</strong> while coding for a <code>75+</code> Decouple Score.',
+      ],
+      cta: 'Start 3s Decouple Voice Drill →',
+      action: 'start',
+      strict: true,
+      voice: true,
+    },
+    notepad: {
+      badge: 'GOAL 04 · CURE LEETCODE COLOR & AUTOCOMPLETE ADDICTION',
+      title: 'Build Notepad Muscle Memory & Kill 30s AI-Suspicion Pauses',
+      steps: [
+        'Uses pure colorless monospace paper (toggle <code>☾ Dark</code> or <code>Hide Question</code> anytime inside).',
+        'Write full syntax by hand—no bracket auto-pair, no autocomplete, copy-paste blocked.',
+        'On Submit, catch every <code>8s+ / 30s+</code> freeze line + missing brackets/semicolons (plus optional Gemini syntax audit).',
+      ],
+      cta: 'Start Zero-Highlight Drill →',
+      action: 'start',
+      strict: true,
+      voice: false,
+    },
+  };
+
+  let activeGoalKey = 'reject';
   const THINK_GAP_MS = 2000;
   const LOG_PAUSE_MS = 8000;
   const WARN_PAUSE_MS = 15000;
@@ -628,6 +738,46 @@ Constraints: 2 <= nums.length <= 10^4, -10^9 <= nums[i] <= 10^9.</textarea>
   document.getElementById('tk-ws-theme-btn')?.addEventListener('click', toggleDarkMode);
   window.addEventListener('ahn-theme-change', syncTypeKaroThemeLabels);
   syncTypeKaroThemeLabels();
+
+  function applyGoalSelection(goalKey: string) {
+    const cfg = GOAL_MODES[goalKey];
+    if (!cfg) return;
+    activeGoalKey = goalKey;
+
+    document.querySelectorAll<HTMLButtonElement>('.tk-goal-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.goal === goalKey);
+    });
+
+    const badgeEl = document.getElementById('tk-goal-badge');
+    const titleEl = document.getElementById('tk-goal-title');
+    const stepsEl = document.getElementById('tk-goal-steps');
+    const ctaBtn = document.getElementById('tk-goal-cta');
+
+    if (badgeEl) badgeEl.textContent = cfg.badge;
+    if (titleEl) titleEl.textContent = cfg.title;
+    if (stepsEl) stepsEl.innerHTML = cfg.steps.map((s) => `<li>${s}</li>`).join('');
+    if (ctaBtn) ctaBtn.textContent = cfg.cta;
+
+    if (strictPasteCheck) strictPasteCheck.checked = cfg.strict;
+    if (voiceModeCheck) voiceModeCheck.checked = cfg.voice;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.tk-goal-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyGoalSelection(btn.dataset.goal || 'reject');
+    });
+  });
+
+  document.getElementById('tk-goal-cta')?.addEventListener('click', () => {
+    const cfg = GOAL_MODES[activeGoalKey];
+    if (cfg?.action === 'moss') {
+      document.getElementById('tk-open-moss-only')?.click();
+    } else {
+      document.getElementById('tk-start-btn')?.click();
+    }
+  });
+
+  applyGoalSelection('reject');
 
   // Load saved Gemini key if available
   try {
@@ -3699,5 +3849,141 @@ RETURN ONLY VALID JSON:
   :global(html[data-theme='dark']) .tk-moss-sim-row strong,
   :global(html[data-theme='dark'] .tk-style-tip strong) {
     color: var(--text-primary);
+  }
+
+  /* Goal-Based Mode Selector */
+  .tk-goal-router {
+    background: var(--bg-canvas);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .tk-goal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .tk-goal-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tk-goal-btn {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .tk-goal-btn strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--text-primary);
+    margin-bottom: 0.12rem;
+  }
+
+  .tk-goal-btn span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  .tk-goal-btn:hover {
+    border-color: #141413;
+  }
+
+  .tk-goal-btn.active {
+    background: var(--accent-lime);
+    border-color: #141413;
+    box-shadow: 0 2px 0 #141413;
+  }
+
+  .tk-goal-btn.active strong,
+  .tk-goal-btn.active span {
+    color: #141413;
+  }
+
+  .tk-goal-guide-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .tk-goal-copy {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .tk-goal-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.22rem;
+  }
+
+  .tk-goal-copy h3 {
+    margin: 0 0 0.42rem;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .tk-goal-copy ol {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.81rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+  }
+
+  .tk-goal-copy li + li {
+    margin-top: 0.22rem;
+  }
+
+  @media (max-width: 860px) {
+    .tk-goal-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .tk-goal-tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  :global(html[data-theme='dark']) .tk-goal-router {
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .tk-goal-btn:hover {
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .tk-goal-btn.active {
+    border-color: var(--accent-lime);
+    box-shadow: 0 2px 0 rgba(252, 232, 98, 0.35);
   }
 </style>
