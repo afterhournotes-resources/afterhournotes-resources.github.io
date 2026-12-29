@@ -15,6 +15,7 @@ import Mockaro from '../../components/Mockaro.astro';
 import TypeKaro from '../../components/TypeKaro.astro';
 import YDigExplorer from '../../components/YDigExplorer.astro';
 import SiliconBridgeChecklist from '../../components/SiliconBridgeChecklist.astro';
+import AiProductRoadmap from '../../components/AiProductRoadmap.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -91,6 +92,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'ai-product-engineer-2027-roadmap' && (
+              <a href="#ai-roadmap" class="jump-pill is-active">
+                🚀 2027 AI PE Roadmap
+              </a>
+            )}
             {guide.id === 'silicon-bridge-framework' && (
               <a href="#silicon-bridge" class="jump-pill is-active">
                 ⚡ 17-Topic Silicon Checklist
@@ -139,6 +145,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === 'ai-product-engineer-2027-roadmap' && <AiProductRoadmap />}
         {guide.id === 'silicon-bridge-framework' && <SiliconBridgeChecklist />}
         {guide.id === 'japanese-ydig-10-interview-examples' && <YDigExplorer />}
         {guide.id === 'raw-notepad-typekaro' && <TypeKaro />}

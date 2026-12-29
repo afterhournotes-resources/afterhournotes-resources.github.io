@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "Latest Reel — Bio Guide"
 tags: ["mockkaro", "mock-oa", "january-placements", "gemini-api", "interview-prep", "core-cs"]
 featured: true
-order: 4
+order: 5
 updatedAt: "2026-12-24"
 ---
 

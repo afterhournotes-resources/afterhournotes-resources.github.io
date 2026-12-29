@@ -63,38 +63,41 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <!-- Right Bento Cell: HIGHLIGHTED Latest Reel Spotlight (5 cols) -->
         <aside class="bento-mockkaro" aria-label="Latest Reel Resource Spotlight">
           <div class="bento-cell-bar mk-spotlight-bar">
-            <span class="mk-featured-tag">LATEST REEL · BIO TOOL</span>
+            <span class="mk-featured-tag">LATEST REEL · 2027 ROADMAP</span>
             <span class="cell-index">FIG. 01</span>
           </div>
 
-          <div class="mk-spotlight-brand">
-            <TypeKaroLogo size="lg" />
+          <div class="mk-spotlight-brand ydig-hero-title">
+            <span class="ydig-wordmark">AI Product <em>Engineer</em></span>
+            <span class="ydig-badge-pill">2027 ROADMAP</span>
           </div>
 
           <p class="mk-spotlight-desc">
-            Zero-highlight raw notepad + <strong>Keystroke False-Flag Audit</strong> &amp; <strong>MOSS Token Refiner</strong>. See why renaming variables fails MOSS, avoid 0-backspace silent flags, and score your coding style free.
+            Companies like Proton are ending siloed frontend/backend hiring. Master <strong>architecture-first specs, AI agent execution, security audits &amp; safe shipping</strong>—with 4 live AI bug traps.
           </p>
 
-          <div class="mk-spec-bento" aria-label="TypeKaro Specs">
+          <div class="mk-spec-bento" aria-label="2027 Roadmap Pillars">
             <div class="mk-spec-cell">
-              <span>PROCTOR</span>
-              <strong>0-BS + Pauses</strong>
+              <span>PLAN</span>
+              <strong>Architecture</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>MOSS AST</span>
-              <strong>Token Check</strong>
+              <span>CATCH</span>
+              <strong>Sec + Big-O</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>VOICE</span>
-              <strong>3s→15s Score</strong>
+              <span>DELIVER</span>
+              <strong>Ship Live</strong>
             </div>
           </div>
 
-          <a href="/typekaro" class="btn btn-primary mk-launch-btn">
-            Open TypeKaro Free Tool →
+          <a href="/roadmap" class="btn btn-primary mk-launch-btn">
+            Open 2027 AI Product Roadmap →
           </a>
           <div class="tk-companion-bar">
-            <a href="/silicon" class="tk-companion-item">⚡ <strong>Silicon Bridge</strong></a>
+            <a href="/typekaro" class="tk-companion-item">⌨ <strong>TypeKaro</strong></a>
+            <span aria-hidden="true">·</span>
+            <a href="/silicon" class="tk-companion-item">⚡ <strong>Silicon</strong></a>
             <span aria-hidden="true">·</span>
             <a href="/ydig" class="tk-companion-item">🔍 <strong>Y-Dig 10</strong></a>
             <span aria-hidden="true">·</span>
@@ -143,7 +146,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           <input
             id="guide-search"
             type="search"
-            placeholder="Search (Silicon Bridge, Y-Dig, TypeKaro, MockKaro, C++)..."
+            placeholder="Search (2027 Roadmap, TypeKaro, Silicon, Y-Dig, MockKaro)..."
             aria-label="Search Reel resources"
           />
         </div>
@@ -165,23 +168,25 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       <div class="bento-matrix" id="guides-grid">
         {
           guides.map((guide, index) => {
+            const isAiRoadmap = guide.id === 'ai-product-engineer-2027-roadmap';
             const isSilicon = guide.id === 'silicon-bridge-framework';
             const isYDig = guide.id === 'japanese-ydig-10-interview-examples';
             const isTypeKaro = guide.id === 'raw-notepad-typekaro';
             const isMockKaro = guide.id === 'january-placement-mockaro-oa';
-            const isFeaturedTool = isSilicon || isYDig || isTypeKaro || isMockKaro;
+            const isFeaturedTool = isAiRoadmap || isSilicon || isYDig || isTypeKaro || isMockKaro;
             return (
               <a
                 href={`/guides/${guide.id}`}
                 class={`bento-card ${isFeaturedTool ? 'is-mockkaro-featured' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isAiRoadmap ? '2027 roadmap ai product engineer proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="bento-card-meta">
                   <div class="card-meta-left">
                     <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="card-pillar">{guide.data.pillarLabel}</span>
-                    {isTypeKaro && <span class="mk-inline-badge">Latest Reel · Tool</span>}
+                    {isAiRoadmap && <span class="mk-inline-badge">Latest Reel</span>}
+                    {isTypeKaro && <span class="mk-inline-badge">TypeKaro Tool</span>}
                     {isSilicon && <span class="mk-inline-badge">Silicon Checklist</span>}
                     {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
                   </div>
@@ -205,7 +210,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                 <div class="card-footer">
                   <span class="status-tag">{guide.data.updatedAt}</span>
                   <span class={`read-arrow ${isFeaturedTool ? 'is-new' : ''}`}>
-                    {isSilicon ? 'Open Checklist →' : isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
+                    {isAiRoadmap ? 'Open 2027 Roadmap →' : isSilicon ? 'Open Checklist →' : isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
                   </span>
                 </div>
               </a>

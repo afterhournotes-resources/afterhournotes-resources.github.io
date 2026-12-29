@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "Latest Reel — Bio Tool"
 tags: ["typekaro", "moss-plagiarism", "hackerrank-proctor", "keystroke-dynamics", "notepad-coding", "micro-decouple"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-28"
 ---
 

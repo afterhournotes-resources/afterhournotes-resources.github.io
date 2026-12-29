@@ -8,7 +8,7 @@ readingTime: "8 min read"
 reelHook: "Latest Reel — Bio Checklist"
 tags: ["silicon-bridge", "nvidia", "qualcomm", "marvell", "c-cpp", "no-stl", "hardware-traps", "os-concurrency"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-28"
 ---
 

@@ -69,9 +69,9 @@ const trackApiUrl = (
         </a>
 
         <nav class="header-nav" aria-label="Primary">
-          <a href="/typekaro" class="nav-mockkaro">⌨ TypeKaro</a>
+          <a href="/roadmap" class="nav-mockkaro">🚀 2027 Roadmap</a>
+          <a href="/typekaro" class="nav-link">⌨ TypeKaro</a>
           <a href="/silicon" class="nav-link">⚡ Silicon</a>
-          <a href="/ydig" class="nav-link">🔍 Y-Dig 10</a>
           <a href="/mockkaro" class="nav-link">⌘ MockKaro</a>
           <a href="/#guides" class="nav-link">All Resources</a>
           <button type="button" class="theme-toggle-btn" id="site-theme-toggle" aria-label="Toggle dark mode">
@@ -89,9 +89,9 @@ const trackApiUrl = (
       </div>
 
       <nav class="mobile-quickbar" aria-label="Mobile quick links">
-        <a href="/typekaro" class="mq-pill mq-pill-lime">⌨ TypeKaro</a>
+        <a href="/roadmap" class="mq-pill mq-pill-lime">🚀 2027 Roadmap</a>
+        <a href="/typekaro" class="mq-pill">⌨ TypeKaro</a>
         <a href="/silicon" class="mq-pill">⚡ Silicon</a>
-        <a href="/ydig" class="mq-pill">🔍 Y-Dig 10</a>
         <a href="/mockkaro" class="mq-pill">⌘ MockKaro</a>
         <button type="button" class="mq-pill theme-toggle-btn-sm" id="mobile-theme-toggle">☾ Dark</button>
       </nav>
@@ -276,6 +276,7 @@ const trackApiUrl = (
           cta = '3-Level Study Lamp →';
           prod = 'study-lamp-postcopy';
         } else if (
+          path.includes('ai-product-engineer-2027-roadmap') ||
           path.includes('silicon-bridge-framework') ||
           path.includes('japanese-ydig-10-interview-examples') ||
           path.includes('raw-notepad-typekaro') ||
