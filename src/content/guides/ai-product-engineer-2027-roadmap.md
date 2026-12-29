@@ -1,72 +1,75 @@
 ---
-title: "2027 AI Product Engineer Roadmap: Architecture, Security & Real Engineering"
-subtitle: "Why companies like Proton are phasing out frontend-only & backend-only hiring—the exact 5-stage 2027 roadmap to stop tutorial full-stack, catch AI-generated security/complexity flaws, and ship safely."
+title: "2027 AI Career Roadmaps: 5 Pre-AI Roles Being Replaced & Exact Tracks"
+subtitle: "Frontend Dev → AI Product Engineer, Full Stack → Forward Deployed Engineer, App Dev → Agentic Workflow Architect, DevOps → AI Ops Engineer, Data Scientist → Applied AI Engineer."
 pillar: "ai-product"
-pillarLabel: "2027 AI Roadmap"
+pillarLabel: "2027 AI Roadmaps"
 status: "live"
-readingTime: "7 min read"
-reelHook: "Latest Reel — Bio Roadmap"
-tags: ["ai-product-engineer", "2027-roadmap", "proton", "application-security", "system-architecture", "ai-agents"]
+readingTime: "8 min read"
+reelHook: "Latest Reel — All 5 2027 Roadmaps"
+tags: ["2027-roadmap", "ai-product-engineer", "forward-deployed-engineer", "agentic-architect", "ai-ops", "applied-ai", "security"]
 featured: true
 order: 1
 updatedAt: "2026-12-29"
 ---
 
 <div class="callout callout-lead">
-  <strong>Traditional "Frontend-Only / Backend-Only" Hiring Khatam Ho Rahi Hai:</strong> Companies jaise <strong>Proton</strong> AI agents se boilerplate code, tests aur deployment karwa rahi hain—par AI jo product ship karta hai uske <strong>architecture, security vulnerabilities aur complexity bottlenecks</strong> ek real human <strong>AI Product Engineer</strong> sambhalta hai. Upar interactive <strong>12-Step Roadmap</strong> tick karo aur 4 live AI code traps khud pakad kar dekho.
+  <strong>2027 Mein Job Chahiye Toh Pre-AI Roadmaps Dekhna Band Karo:</strong> AI coding boilerplate likhne laga hai—isliye companies ab 5 pure pre-AI roles ki jagah <strong>5 AI-native engineering roles</strong> hire kar rahi hain. Upar interactive selector mein apna <strong>2027 Role Switch</strong> choose karo, step-by-step checkpoints tick karo, aur neeche <strong>4 live AI Security &amp; Complexity Traps</strong> pakad kar dekho.
 </div>
 
 ---
 
-## Why Tutorial Full-Stack Fails in 2027 (And What Replaces It)
+## The 5 Role Shifts Defining 2027 Placements & Hiring
+
+| Old Pre-AI Role (Replaced) | 2027 Replacement Role | What Changes Day-to-Day | Jump Directly to Track |
+| :--- | :--- | :--- | :--- |
+| ~~Frontend Developer~~ | **AI Product Engineer** | Drops static UI clones; owns user problem specs, streaming SSE UX, schema contracts, and catching AI security/Big-O bugs | [Open Track ↑](#ai-roadmap) |
+| ~~Full Stack Developer~~ | **Forward Deployed Engineer (FDE)** | Embeds with real users/clients; connects messy legacy SQL/APIs, enforces strict RBAC/tenant isolation & injection defense | [Open FDE Track ↑](?role=fde#ai-roadmap) |
+| ~~App Developer~~ | **Agentic Workflow Architect** | Moves past CRUD screens; builds directed LangGraph/MCP state machines, idempotent tool retries & Human-in-the-Loop gates | [Open Agentic Track ↑](?role=agentic#ai-roadmap) |
+| ~~DevOps Engineer~~ | **AI Ops Engineer** | Owns OpenTelemetry agent tracing, CI/CD automated eval gates, model routing, semantic Redis caching & vLLM inference | [Open AI Ops Track ↑](?role=aiops#ai-roadmap) |
+| ~~Data Scientist~~ | **Applied AI Engineer** | Leaves Jupyter `.fit()` notebooks; ships Hybrid RAG (BM25 + Vector) + rerankers, error-analysis evals & async FastAPI services | [Open Applied AI Track ↑](?role=applied#ai-roadmap) |
+
+---
+
+## Why Pre-AI Roadmaps Fail in 2027 (And What Gets You Hired)
 
 <div class="callout callout-break">
-  <span class="callout-tag">THE REAL DIFFERENCE: PROMPT KID VS AI PRODUCT ENGINEER</span>
-  <p>Ek casual user AI ko bolta hai <em>"Make an e-commerce app"</em> aur bugs + leaked API keys ke saath push kar deta hai. Ek <strong>AI Product Engineer</strong> pehle architecture lock karta hai, AI ko scoped contracts deta hai, har PR mein <strong>OWASP security + N+1 DB complexity</strong> pakadta hai, aur live users ke saamne zero-downtime delivery karta hai.</p>
+  <span class="callout-tag">PROMPT KID VS 2027 AI ENGINEER</span>
+  <p>Ek tutorial coder AI ko bolta hai <em>"Build a SaaS app"</em> aur IDOR, N+1 DB queries aur leaked keys ke saath push kar deta hai. Ek <strong>2027 Engineer</strong> chahe woh <strong>AI Product</strong>, <strong>Forward Deployed</strong>, <strong>Agentic Architect</strong>, <strong>AI Ops</strong> ya <strong>Applied AI</strong> track mein ho—pehle architecture + ownership rules lock karta hai, har commit par <strong>evals + security audit</strong> run karta hai, aur live users ke saamne measurable impact ship karta hai.</p>
 </div>
 
-| Old Tutorial Coder (Replaced by AI) | 2027 AI Product Engineer (Hired) |
-| :--- | :--- |
-| Follows 14-hour CRUD YouTube playlist | Picks **1 real unresolved user pain** & defines core workflow spec |
-| Writes syntax manually line-by-line | Locks DB schema + API contracts first, then **orchestrates AI execution** |
-| Vibe-checks `localhost:3000` happy path | Audits **IDOR, Race Conditions, SSRF, N+1 DB queries** & runs automated evals |
-| Keeps repo rotting in GitHub | Ships to **20+ real users** with rate limits, telemetry & latency budgets |
+### 4 Common Non-Negotiables Across All 5 Tracks
+
+1. **Pick a Real Problem (Zero Clones):** Solve an actual messy workflow in campus placements, ops, support, or dev tooling—no Netflix/Spotify clones or Kaggle Titanic notebooks.
+2. **Design Architecture & Guardrails Before Prompting:** Lock SQL schemas, user/org ownership keys, state machine nodes, and fallback paths yourself before asking an AI agent to implement.
+3. **Catch AI Security & Complexity Bombs:**
+   - **Security:** Broken Object Auth (`IDOR`), SQL/Prompt Injection, `SSRF` on `fetch(userUrl)`, double-spend race conditions, leaked client secrets.
+   - **Complexity & FinOps:** `await db.query(...)` inside `for` loops (**N+1 DB explosion**), unbounded agent token loops, missing upstream timeouts, zero caching.
+4. **Prove Quality With Code-Based Evals:** Replace *"I checked 2 prompts and it looked fine"* with automated 25–40 case regression scripts measuring JSON validity, faithfulness, refusal rate, and latency.
 
 ---
 
-## The 4 Non-Negotiable Engineering Steps Before 2027 Placements
-
-1. **Pick a Real Problem (Not a Clone):** Solve an actual friction point in college clubs, local businesses, placement prep, or internal workflows—no Netflix/Spotify UI clones.
-2. **Design Solid Architecture First:** Before prompting AI, lock your entity schema, auth model (`user_id` ownership rules), idempotency keys, and failure fallbacks.
-3. **Audit Every AI Diff for Security & Complexity:**
-   - **Security:** Broken Object Auth (`IDOR`), SQL/Command Injection, SSRF via unvalidated `fetch(url)`, double-spend race conditions, leaked client secrets.
-   - **Complexity:** Nested loops inside routes, `await db.query(...)` inside `for` loops (**N+1 explosion**), unbounded payloads without pagination or timeouts.
-4. **Ship to Live Users Safely:** Put it behind HTTPS, add basic rate limiting, structured error logging, and collect real usage metrics.
-
----
-
-## Master Prompt Template: Use AI Agents Like a Product Engineer
+## Master Prompt Template: Audit Any AI-Written Code Before Production
 
 <div class="interview-card">
   <div class="interview-top">
-    <span class="pill pill-dark">ARCHITECTURE + SECURITY AUDIT PROMPT FOR ANY PR</span>
+    <span class="pill pill-dark">STAFF ARCHITECTURE & SECURITY REVIEW PROMPT</span>
   </div>
-  <p>Naya feature AI se likhwane ke baad deploy karne se pehle yeh strict review prompt run karo:</p>
+  <p>Apne kisi bhi project ya internship PR ko ship karne se pehle yeh prompt run karo—chaiye tum Frontend -> AI Product track par ho ya Full Stack -> FDE par:</p>
 </div>
 
 ```text
 ROLE: Staff Security & Systems Reviewer auditing AI-generated code BEFORE production deploy.
 
 CONTEXT:
-- Stack & Runtime: [e.g. Next.js API / FastAPI + Postgres]
-- Ownership Model: [e.g. Every row belongs to auth user.id derived strictly from session token]
+- Stack & Runtime: [e.g. Next.js API / FastAPI + Postgres / LangGraph]
+- Ownership Model: [e.g. Every row belongs to auth user.id / org_id derived strictly from session token]
 - Diff / Code to Audit:
 [PASTE ONLY CHANGED ROUTE OR FUNCTION]
 
 CHECK STRICTLY FOR:
 1. Broken Auth / IDOR: Can user A read or mutate user B's resource by swapping an ID?
 2. Concurrency & Race Conditions: Can 5 parallel requests double-spend, bypass limits, or corrupt state?
-3. Complexity / N+1 Bombs: Any DB query inside loops, unbounded scans, or missing timeouts?
+3. Complexity / N+1 / Token Bombs: Any DB query inside loops, unbounded agent loops, or missing timeouts?
 4. Input & Secret Hygiene: SSRF on user URLs, prompt/SQL injection, or server keys exposed to client?
 
 RETURN: Severity rank + exact patched code ONLY for real flaws found.
@@ -76,12 +79,12 @@ RETURN: Severity rank + exact patched code ONLY for real flaws found.
 
 ## Combine This With Your Existing @after_hour.notes Stack
 
-- Learn production prompting rules (**Minimal Context Scoping, Output Schemas, Mini-Evals**) in **[Engineering-Grade Prompting Playbook →](/prompting)**
-- Want to verify your raw syntax & problem-solving fundamentals? Practice in **[⌨ TypeKaro Raw Notepad →](/typekaro)** and **[⌘ MockKaro OA →](/mockkaro)**
-- Shifting toward NVIDIA / Qualcomm / Marvell systems & silicon roles? Check **[⚡ Silicon Bridge Checklist →](/silicon)**
+- Learn production prompting contracts (**Minimal Context Scoping, Output Schemas, Mini-Evals**) in **[Engineering-Grade Prompting Playbook →](/prompting)**
+- Verify your raw coding fundamentals & interview communication without autocomplete crutches in **[⌨ TypeKaro Raw Notepad →](/typekaro)** and **[⌘ MockKaro OA →](/mockkaro)**
+- Preparing for hardware / low-level systems roles too? Check **[⚡ Silicon Bridge Checklist →](/silicon)**
 
 ---
 
-Agar tutorial full-stack ke loop se bahar nikalne ka time aa gaya hai, **toh like karke yeh 2027 Roadmap apne us dost ko zaroor share karna jo din-raat YouTube tutorials dekh kar clones bana raha hai!**
+Agar abhi bhi koi dost pure Frontend UI clones ya purane pre-AI roadmaps mein atka hua hai, **toh follow karke yeh 2027 5-Role Roadmap unhe zaroor share karo!**
 
 — **[@after_hour.notes](https://www.instagram.com/after_hour.notes/)**

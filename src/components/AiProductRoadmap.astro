@@ -1,11 +1,21 @@
 ---
-interface RoadmapStep {
+interface RoleCheckpoint {
   id: string;
-  stage: 'arch' | 'exec' | 'sec' | 'ship';
-  stageLabel: string;
+  phase: string;
   title: string;
   detail: string;
   deliverable: string;
+}
+
+interface RoleRoadmap {
+  key: 'product' | 'fde' | 'agentic' | 'aiops' | 'applied';
+  oldRole: string;
+  newRole: string;
+  tagline: string;
+  stack: string[];
+  flagshipProject: string;
+  interviewCheck: string;
+  steps: RoleCheckpoint[];
 }
 
 interface SecurityTrap {
@@ -20,104 +30,320 @@ interface SecurityTrap {
   fixSnippet: string;
 }
 
-const roadmapSteps: RoadmapStep[] = [
+const roles: RoleRoadmap[] = [
   {
-    id: 'ai-01',
-    stage: 'arch',
-    stageLabel: 'Phase 01 · Problem & Core CS',
-    title: 'Drop Tutorial Clones — Pick 1 Real Unsolved User Pain',
-    detail: 'Do not follow 14-hour CRUD YouTube tutorials. Talk to 5 students/founders and write a 1-page spec solving a real workflow bottleneck (scheduling, grading, invoice audit, placement prep).',
-    deliverable: 'Output: 1-page problem spec + core user flow diagram',
+    key: 'product',
+    oldRole: 'Frontend Developer',
+    newRole: 'AI Product Engineer',
+    tagline:
+      'Stop grinding CSS clones & static React forms. Companies like Proton let AI write UI boilerplate—they hire AI Product Engineers who design real specs, wire streaming AI UX, enforce backend contracts, and catch AI security/complexity bugs before shipping.',
+    stack: ['Next.js / TypeScript', 'Streaming SSE UX', 'Zod / Pydantic', 'SQL Indexing & Auth', 'OWASP + Playwright'],
+    flagshipProject:
+      'Build 1 vertical workflow tool for 20+ real users (e.g., invoice/resume/syllabus analyzer) with strict JSON outputs, optimistic streaming UI, rate limiting, and zero IDOR/N+1 bugs.',
+    interviewCheck:
+      '"How did you stop your AI feature from leaking another user’s data (IDOR), hallucinating UI crashes, or timing out under concurrent requests?"',
+    steps: [
+      {
+        id: 'pe-01',
+        phase: '01 · Problem & Core CS',
+        title: 'Drop UI Clones — Pick 1 Real User Bottleneck',
+        detail:
+          'Never build another Netflix/Amazon clone. Talk to 5 college peers or local founders and scope a 1-page spec that fixes an actual daily friction point end-to-end.',
+        deliverable: 'Output: 1-page user spec + latency/cost target',
+      },
+      {
+        id: 'pe-02',
+        phase: '02 · Architecture & UX',
+        title: 'Master Streaming UI, State Machines & DB Schema First',
+        detail:
+          'Before prompting Cursor/Claude, lock PostgreSQL tables, user ownership keys, loading/partial/error UI states, and Server-Sent Events (SSE) token streaming.',
+        deliverable: 'Output: Locked SQL schema + Zod response contracts',
+      },
+      {
+        id: 'pe-03',
+        phase: '03 · Probabilistic vs Code',
+        title: 'Split AI Language Tasks From Deterministic Math & Auth',
+        detail:
+          'Never let an LLM calculate prices, verify permissions, or enforce limits. Keep billing, auth, pagination, and state transitions 100% in strict TypeScript/Python code.',
+        deliverable: 'Output: Clean boundary between AI SDK & backend rules',
+      },
+      {
+        id: 'pe-04',
+        phase: '04 · Catching AI Diff Traps',
+        title: 'Hunt N+1 DB Queries, IDOR & Race Conditions in Every PR',
+        detail:
+          'AI loves `await db.find` inside `for` loops and `findUnique({ id })` without `userId`. Audit every AI-written route for ownership checks, atomic balance updates, and query count.',
+        deliverable: 'Output: Zero N+1 loops, IDOR, or SSRF flaws',
+      },
+      {
+        id: 'pe-05',
+        phase: '05 · Verification',
+        title: 'Replace Vibe Checks With E2E Tests + 20-Case Evals',
+        detail:
+          'AI edits silently break edge cases. Run Playwright happy/failure flows plus a 20-case JSON prompt regression script on every commit.',
+        deliverable: 'Output: Automated test + eval suite in CI',
+      },
+      {
+        id: 'pe-06',
+        phase: '06 · Ship Live',
+        title: 'Launch With Rate Limits, Timeouts & Real User Telemetry',
+        detail:
+          'Deploy publicly with IP/user token caps, 10s upstream LLM timeouts, fallback error states, and real retention/latency tracking from 20+ live users.',
+        deliverable: 'Output: Public app + p95 latency & user metrics',
+      },
+    ],
   },
   {
-    id: 'ai-02',
-    stage: 'arch',
-    stageLabel: 'Phase 01 · Problem & Core CS',
-    title: 'Master HTTP, Cookies/JWT, DB Indexing & Complexity Foundations',
-    detail: 'AI writes syntax, not system trade-offs. Know B+ Tree indexing, connection pooling, Big-O latency bottlenecks, and stateless vs stateful auth cold.',
-    deliverable: 'Output: Explain any endpoint latency budget in <60s',
+    key: 'fde',
+    oldRole: 'Full Stack Developer',
+    newRole: 'Forward Deployed Engineer',
+    tagline:
+      'Generic MERN CRUD stacks are table stakes. High-paying AI teams (Palantir, OpenAI, Anthropic, enterprise AI startups) hire Forward Deployed Engineers (FDEs) to walk into messy customer environments, untangle legacy APIs/DBs, build secure context harnesses, and ship production fixes fast.',
+    stack: ['Python / Node.js', 'SQL & Legacy ETL', 'IAM / OAuth2 / SAML', 'MCP & Context Wrappers', 'SOC2 / Injection Defense'],
+    flagshipProject:
+      'Build a multi-tenant Enterprise Support / Ops Integrator that ingests messy CSV/SQL + PDFs, enforces RBAC row-level access per org, defends against prompt injection, and logs every action for audit.',
+    interviewCheck:
+      '"A client has 40 messy legacy SQL tables and PII rules—how do you scope, isolate permissions, and ship an AI integration in 2 weeks without leaking cross-tenant data?"',
+    steps: [
+      {
+        id: 'fde-01',
+        phase: '01 · Field Scoping',
+        title: 'Translate Vague Business Chaos Into Technical Specs',
+        detail:
+          'Real clients say "automate our ops." Learn to audit their bottlenecks, define acceptance metrics (accuracy, SLA, fallback path), and cut scope down to an MVP that ships this week.',
+        deliverable: 'Output: Customer technical brief + measurable SLA',
+      },
+      {
+        id: 'fde-02',
+        phase: '02 · Legacy Integration',
+        title: 'Connect Messy SQL Schemas, Webhooks & Dirty Data Pipelines',
+        detail:
+          'Master SQL joins/views, idempotent webhooks, retries with exponential backoff, and schema normalization—because real enterprise data is never clean JSON.',
+        deliverable: 'Output: Fault-tolerant ingestion & sync worker',
+      },
+      {
+        id: 'fde-03',
+        phase: '03 · Context Harness',
+        title: 'Design Two-Stage Schema Selectors & MCP Connectors',
+        detail:
+          'Never dump 100 tables into a prompt. Build lightweight table/tool selectors + scoped Model Context Protocol (MCP) connectors so agents only touch relevant, authorized records.',
+        deliverable: 'Output: Scoped MCP / two-stage SQL selector',
+      },
+      {
+        id: 'fde-04',
+        phase: '04 · Identity & Isolation',
+        title: 'Enforce Strict Tenant RBAC, OAuth2 & Injection Guardrails',
+        detail:
+          'Treat retrieved documents and user text as untrusted input. Enforce read-only DB roles, server-side `org_id` row filtering, and never pass raw user strings into shell/SQL.',
+        deliverable: 'Output: Cross-tenant leak & injection defense',
+      },
+      {
+        id: 'fde-05',
+        phase: '05 · Hybrid Deploy',
+        title: 'Ship Deterministic Fallbacks & Audit Trails',
+        detail:
+          'Enterprise customers demand accountability: log every prompt, retrieved doc ID, tool call, latency, and allow instant deterministic bypass when confidence drops.',
+        deliverable: 'Output: Full request trace + safe human handoff',
+      },
+      {
+        id: 'fde-06',
+        phase: '06 · Customer Sign-Off',
+        title: 'Benchmark Accuracy Against Customer Ground Truth',
+        detail:
+          'Before declaring victory, evaluate your system against 30 real anonymized client tickets and prove time saved + error rate under 2%.',
+        deliverable: 'Output: Client sign-off benchmark scorecard',
+      },
+    ],
   },
   {
-    id: 'ai-03',
-    stage: 'arch',
-    stageLabel: 'Phase 02 · Architecture Before Code',
-    title: 'Design Schema, State Machines & Strict API Contracts First',
-    detail: 'Before prompting Cursor/Claude/Gemini, define SQL tables, TypeScript/Pydantic schemas, enum statuses, and error states yourself.',
-    deliverable: 'Output: Locked DB schema + Zod/Pydantic JSON contracts',
+    key: 'agentic',
+    oldRole: 'App Developer',
+    newRole: 'Agentic Workflow Architect',
+    tagline:
+      'Building basic screens wired to CRUD endpoints or single ChatGPT wrappers won’t cut it. Apps are becoming autonomous workflows—employers want architects who build stateful agent graphs, reliable tool execution, Human-in-the-Loop gates, and crash-proof state machines.',
+    stack: ['LangGraph / Workflows', 'Function Calling & MCP', 'Pydantic / JSON Schema', 'Durable State & Queues', 'HITL Approval Gates'],
+    flagshipProject:
+      'Build a multi-step Autonomous Research/Booking/PR-Review Workflow with persisted checkpoint state, explicit tool retries, a Human-in-the-Loop pause before destructive actions, and trace replay.',
+    interviewCheck:
+      '"How do you prevent an autonomous agent from getting stuck in an infinite tool-calling loop, burning \$50 in tokens, or executing a destructive write twice?"',
+    steps: [
+      {
+        id: 'ag-01',
+        phase: '01 · State Machines',
+        title: 'Model Workflows as Directed Graphs, Not Free-Form Loops',
+        detail:
+          'Drop "give AI 15 tools and hope." Map explicit nodes, conditional edges, max step budgets (`max_steps`), and terminal error/escalation states first.',
+        deliverable: 'Output: Explicit DAG / state machine diagram',
+      },
+      {
+        id: 'ag-02',
+        phase: '02 · Tool Contracts',
+        title: 'Write Strict Tool Schemas With Validation & Reasoning Fields',
+        detail:
+          'Use Pydantic/Zod schemas with `Literal` enums, tight parameter bounds, and a `reasoning` field before action selection so models self-check before firing tools.',
+        deliverable: 'Output: Zero-ambiguity tool contract definitions',
+      },
+      {
+        id: 'ag-03',
+        phase: '03 · Durable Execution',
+        title: 'Persist State Checkpoints, Timeouts & Idempotency Keys',
+        detail:
+          'API calls fail midway. Store intermediate agent state in Postgres/Redis so workflows resume cleanly without re-sending emails, payments, or duplicate DB writes.',
+        deliverable: 'Output: Crash-resumable workflow with idempotency',
+      },
+      {
+        id: 'ag-04',
+        phase: '04 · Human-in-the-Loop',
+        title: 'Gate High-Risk Actions Behind Explicit Human Approval',
+        detail:
+          'Classify tools into Read (auto-run) vs Write/External (pause + preview diff + require user click). Never give an unattended agent `DELETE` or outbound money authority.',
+        deliverable: 'Output: Tiered Read/Write HITL approval gate',
+      },
+      {
+        id: 'ag-05',
+        phase: '05 · Memory & Context',
+        title: 'Prune Rolling Context & Isolate Sub-Agent Scopes',
+        detail:
+          'Long multi-turn loops rot context fast. Summarize completed tool logs, isolate heavy sub-tasks into scoped worker calls, and pass only compact verified summaries upward.',
+        deliverable: 'Output: Bounded-token memory compaction loop',
+      },
+      {
+        id: 'ag-06',
+        phase: '06 · Trajectory Evals',
+        title: 'Test Full Tool-Call Trajectories, Not Just Final Text',
+        detail:
+          'Grade your agent on 25 multi-step scenarios: did it pick the right tool order, recover from a mocked 500 API error, and stop cleanly when inputs were impossible?',
+        deliverable: 'Output: Pass-rate dashboard across trajectory tests',
+      },
+    ],
   },
   {
-    id: 'ai-04',
-    stage: 'arch',
-    stageLabel: 'Phase 02 · Architecture Before Code',
-    title: 'Separate Probabilistic AI Work From Deterministic Backend Math',
-    detail: 'Never let an LLM calculate prices, enforce permissions, or filter databases by prose. Keep money, auth, math, and state transitions 100% in code.',
-    deliverable: 'Output: Strict AI tool-calling boundary diagram',
+    key: 'aiops',
+    oldRole: 'DevOps Engineer',
+    newRole: 'AI Ops Engineer',
+    tagline:
+      'Pure YAML/CI/CD DevOps is getting automated away. AI Ops (LLMOps) engineers run the production nervous system: distributed tracing across agent hops, automated CI eval gates, vLLM open-weight GPU serving, model routing, semantic caching, and token FinOps.',
+    stack: ['OpenTelemetry / LangSmith', 'Promptfoo / DeepEval', 'vLLM / Docker / K8s', 'Model Router + Redis Cache', 'Rate Limits & Guardrails'],
+    flagshipProject:
+      'Build an LLM Gateway & Observability Stack: route simple queries to fast/cheap models, add Redis semantic caching, serve 1 quantized local model via vLLM/Ollama, and block deploys if CI eval score drops.',
+    interviewCheck:
+      '"Your company’s AI bill jumped 4x and p95 latency hit 9s after a prompt edit. How do you trace where tokens went, cut costs 60%, and catch regressions before prod?"',
+    steps: [
+      {
+        id: 'ops-01',
+        phase: '01 · Trace Everything',
+        title: 'Instrument Token, Latency & Cost Tracing Per Step',
+        detail:
+          'Set up OpenTelemetry / Arize Phoenix / LangSmith spans so every user request logs model version, input/output tokens, tool duration, cache hits, and failure codes.',
+        deliverable: 'Output: End-to-end trace waterfall dashboard',
+      },
+      {
+        id: 'ops-02',
+        phase: '02 · CI/CD Eval Gates',
+        title: 'Block Bad Prompt/Model Deploys With Automated Eval Pipelines',
+        detail:
+          'Treat prompts & model upgrades like code. Run DeepEval/Promptfoo in GitHub Actions on 30 golden cases—auto-fail merges if JSON validity, faithfulness, or refusal drops.',
+        deliverable: 'Output: Automated PR eval gate blocking regressions',
+      },
+      {
+        id: 'ops-03',
+        phase: '03 · Cost & Speed FinOps',
+        title: 'Implement Model Routing, Prompt Caching & Semantic Cache',
+        detail:
+          'Do not hit frontier reasoning models for intent classification. Route easy tasks to small/flash models, enable prefix prompt caching, and cache recurring embeddings in Redis.',
+        deliverable: 'Output: 50%+ cost & latency reduction benchmark',
+      },
+      {
+        id: 'ops-04',
+        phase: '04 · Self-Hosted Inference',
+        title: 'Serve & Quantize Open Weights With Docker + vLLM',
+        detail:
+          'Understand KV-cache memory math, batching, GGUF/AWQ quantization, and spin up an OpenAI-compatible vLLM endpoint inside containers for privacy-critical workloads.',
+        deliverable: 'Output: Containerized vLLM service + throughput test',
+      },
+      {
+        id: 'ops-05',
+        phase: '05 · Resilience & Fallbacks',
+        title: 'Add Circuit Breakers, Multi-Provider Failover & Quotas',
+        detail:
+          'External LLM APIs hit 429s and outages. Build token-bucket per-user rate limiters, circuit breakers, and seamless primary -> fallback model routing.',
+        deliverable: 'Output: Zero-downtime failover & abuse rate limiter',
+      },
+      {
+        id: 'ops-06',
+        phase: '06 · Red-Teaming',
+        title: 'Monitor PII Leaks, Jailbreaks & Drift in Production',
+        detail:
+          'Add fast pre/post input-output PII scrubbers and scheduled shadow evals on sampled prod traffic to detect silent model/data drift early.',
+        deliverable: 'Output: Live guardrail alerts + weekly drift report',
+      },
+    ],
   },
   {
-    id: 'ai-05',
-    stage: 'exec',
-    stageLabel: 'Phase 03 · AI-Orchestrated Execution',
-    title: 'Use Minimal Context Scoping & Refusal Contracts With Agents',
-    detail: 'Feed coding agents only exact target files + schema contracts instead of dumping the whole repo. Instruct them to ask on ambiguity.',
-    deliverable: 'Output: Structured prompting workflow (/prompting)',
-  },
-  {
-    id: 'ai-06',
-    stage: 'exec',
-    stageLabel: 'Phase 03 · AI-Orchestrated Execution',
-    title: 'Review Every AI Diff Line-by-Line for Complexity Traps',
-    detail: 'AI loves nested loops inside API handlers and N+1 ORM queries (`await db.find` in loops). Catch O(N^2) bottlenecks before committing.',
-    deliverable: 'Output: Zero N+1 queries / unbounded loops in PRs',
-  },
-  {
-    id: 'ai-07',
-    stage: 'exec',
-    stageLabel: 'Phase 03 · AI-Orchestrated Execution',
-    title: 'Write Automated Integration & Regression Evals (Zero Vibe Checks)',
-    detail: 'AI rewrites can silently break old edge cases. Maintain Playwright/Pytest tests + a 20-case JSON eval harness run on every edit.',
-    deliverable: 'Output: CI suite catching silent regressions automatically',
-  },
-  {
-    id: 'ai-08',
-    stage: 'sec',
-    stageLabel: 'Phase 04 · Catching AI Security Bugs',
-    title: 'Audit Every Route for IDOR & Missing Ownership Checks',
-    detail: 'AI generates clean `GET /orders/:id` routes that check login (`req.user`) but forget `order.userId === req.user.id`—letting any user read everyone’s data.',
-    deliverable: 'Output: Server-derived tenant/user scoping on all queries',
-  },
-  {
-    id: 'ai-09',
-    stage: 'sec',
-    stageLabel: 'Phase 04 · Catching AI Security Bugs',
-    title: 'Lock Race Conditions, Double-Spend & Idempotency Keys',
-    detail: 'AI writes `if (bal >= amt) deduct()`. Concurrent requests bypass it in 2ms. Enforce atomic SQL updates / SELECT FOR UPDATE / idempotency keys.',
-    deliverable: 'Output: Atomic transactions on payments, seats & quotas',
-  },
-  {
-    id: 'ai-10',
-    stage: 'sec',
-    stageLabel: 'Phase 04 · Catching AI Security Bugs',
-    title: 'Block Prompt Injection, SSRF, XSS & Secret Leaks in Client Bundles',
-    detail: 'Never trust user-supplied URLs (`fetch(userUrl)` -> SSRF), never leak keys via `PUBLIC_`/`VITE_` env vars, and isolate untrusted user text in LLM calls.',
-    deliverable: 'Output: OWASP + AI threat checklist passed before launch',
-  },
-  {
-    id: 'ai-11',
-    stage: 'ship',
-    stageLabel: 'Phase 05 · Ship Safely to Live Users',
-    title: 'Deploy With Rate Limiting, Structured Logs & Error Monitoring',
-    detail: 'Production ≠ localhost. Add IP/token rate limits, timeouts on external LLM/API calls, fallback states, and real error alerts.',
-    deliverable: 'Output: Live public URL + telemetry dashboard',
-  },
-  {
-    id: 'ai-12',
-    stage: 'ship',
-    stageLabel: 'Phase 05 · Ship Safely to Live Users',
-    title: 'Ship to 20+ Real Users & Iterate From Failure Logs',
-    detail: 'Real product engineers measure drop-offs, latency percentiles, and user friction—proving business impact, not lines of code written.',
-    deliverable: 'Output: Case study with real latency, cost & user metrics',
+    key: 'applied',
+    oldRole: 'Data Scientist',
+    newRole: 'Applied AI Engineer',
+    tagline:
+      'Companies stopped hiring notebook-only Data Scientists who just run `.fit()` on clean CSVs. Applied AI Engineers turn raw messy knowledge into production systems: Hybrid RAG + reranking, systematic error analysis, LLM-as-a-Judge evals, targeted fine-tuning/LoRA, and fast async APIs.',
+    stack: ['Python Async / FastAPI', 'Hybrid Search (BM25 + Vector)', 'Rerankers & Embeddings', 'Evals & LLM-as-Judge', 'LoRA Fine-Tuning'],
+    flagshipProject:
+      'Build a Production Domain Q&A / Extraction Engine comparing Naive Vector RAG vs Hybrid Search + Cross-Encoder Reranker + Refusal Contract across a 40-question evaluation benchmark table.',
+    interviewCheck:
+      '"Your RAG system only gets 62% answer accuracy on technical docs. How do you systematically diagnose whether retrieval, chunking, or generation is failing—and when would you fine-tune vs stay with RAG?"',
+    steps: [
+      {
+        id: 'app-01',
+        phase: '01 · Retrieval Beyond Basics',
+        title: 'Build Hybrid Search (BM25 + Vector) + Reranking Pipelines',
+        detail:
+          'Pure cosine similarity fails on exact IDs, SKUs, and error codes. Combine keyword BM25 + dense vectors via Reciprocal Rank Fusion, then rerank top-25 down to top-5.',
+        deliverable: 'Output: Retrieval Recall@5 jump documented in metrics',
+      },
+      {
+        id: 'app-02',
+        phase: '02 · Document Parsing',
+        title: 'Engineer Structure-Aware Chunking & Metadata Filters',
+        detail:
+          'PDF tables & headings break under blind 500-char slicing. Preserve markdown hierarchy/tables, store section headers + timestamps as metadata, and pre-filter cleanly.',
+        deliverable: 'Output: Clean ingestion parser keeping tables intact',
+      },
+      {
+        id: 'app-03',
+        phase: '03 · Error Analysis First',
+        title: 'Build Golden Datasets & Separate Retrieval vs Generation Failures',
+        detail:
+          'Never guess why accuracy is low. Measure Retrieval Hit Rate separately from Faithfulness/Groundedness and Refusal Accuracy across 30+ adversarial questions.',
+        deliverable: 'Output: Baseline vs v2 ablation table in README',
+      },
+      {
+        id: 'app-04',
+        phase: '04 · Prompting vs Fine-Tuning',
+        title: 'Know Exactly When to Tune Embeddings / LoRA vs Prompt',
+        detail:
+          'Use RAG for fresh facts; use targeted LoRA/SFT or embedding fine-tuning ONLY after 500+ curated golden pairs prove style, latency, or domain-jargon bottlenecks.',
+        deliverable: 'Output: Data curation script + fine-tune trade-off memo',
+      },
+      {
+        id: 'app-05',
+        phase: '05 · Production Serving',
+        title: 'Wrap Pipelines in FastAPI Async APIs With Caching & Batching',
+        detail:
+          'Move out of Jupyter Notebooks. Ship typed async FastAPI endpoints with Pydantic schemas, batched embedding calls, connection pooling, and Docker builds.',
+        deliverable: 'Output: Dockerized FastAPI service under <2s latency',
+      },
+      {
+        id: 'app-06',
+        phase: '06 · Feedback Flywheel',
+        title: 'Capture User Corrections Into Regression Test Datasets',
+        detail:
+          'Every real-world failure becomes tomorrow’s permanent unit test. Log thumbs-down cases, inspect root cause weekly, and re-run evals automatically.',
+        deliverable: 'Output: Self-improving eval dataset loop',
+      },
+    ],
   },
 ];
+
+const totalStepsCount = roles.reduce((sum, r) => sum + r.steps.length, 0);
 
 const securityTraps: SecurityTrap[] = [
   {
@@ -203,53 +429,116 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
 ];
 ---
 
-<section class="pe-shell" id="ai-roadmap" aria-label="2027 AI Product Engineer Roadmap & Security Trap Simulator">
+<section class="pe-shell" id="ai-roadmap" aria-label="2027 All-5 AI Career Roadmaps & Security Trap Simulator">
   <div class="pe-head">
     <div class="pe-head-top">
-      <span class="pill pill-lime">2027 AI PRODUCT ENGINEER · STEP-BY-STEP ROADMAP</span>
-      <span class="pe-prog-pill" id="pe-prog-pill">0 / {roadmapSteps.length} COMPLETED</span>
+      <span class="pill pill-lime">2027 AI ROLES · ALL 5 ROADMAPS IN ONE PLACE</span>
+      <span class="pe-prog-pill" id="pe-total-pill">0 / {totalStepsCount} TOTAL CHECKPOINTS</span>
     </div>
 
-    <h2>Stop Learning Like a Tutorial Coder — Build Like an AI Product Engineer</h2>
+    <h2>Stop Following Pre-AI Roadmaps — Pick Your 2027 Role Shift</h2>
     <p class="pe-sub">
-      Companies AI se UI, APIs aur boilerplate likhwa rahi hain—humans ko hire kiya ja raha hai <strong>real problems, system architecture, complexity control aur AI-generated security bugs pakadne ke liye</strong>. Checkpoints tick karo aur neeche <strong>4 live AI Security Traps</strong> solve karo.
+      2027 mein pure Frontend, generic Full Stack, CRUD App Dev, bare DevOps aur notebook Data Science ki jagah <strong>5 naye AI-native engineering roles</strong> hire ho rahe hain. Apna target track choose karo, step-by-step checklist tick karo, aur neeche <strong>4 live AI Code Traps</strong> catch karo.
     </p>
 
-    <div class="pe-bar-track" aria-hidden="true">
-      <div class="pe-bar-fill" id="pe-bar-fill" style="width: 0%"></div>
-    </div>
-
-    <div class="pe-controls">
-      <div class="pe-filters" role="tablist" aria-label="Filter 2027 roadmap phases">
-        <button type="button" class="pe-fbtn active" data-stage="all">All 12 Checkpoints</button>
-        <button type="button" class="pe-fbtn" data-stage="arch">01 · Architecture</button>
-        <button type="button" class="pe-fbtn" data-stage="exec">02 · AI Execution</button>
-        <button type="button" class="pe-fbtn" data-stage="sec">03 · Security Traps</button>
-        <button type="button" class="pe-fbtn" data-stage="ship">04 · Ship Live</button>
-      </div>
-      <button type="button" class="pe-reset-btn" id="pe-reset-btn">Reset Progress</button>
+    <!-- 5-Role Shift Switcher Grid -->
+    <div class="role-switcher-grid" role="tablist" aria-label="Select 2027 AI Career Role Roadmap">
+      {
+        roles.map((r, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={`role-tab-btn ${idx === 0 ? 'active' : ''}`}
+            data-role-key={r.key}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            <div class="role-tab-top">
+              <span class="role-old">
+                <s>{r.oldRole}</s> →
+              </span>
+              <span class="role-mini-prog" data-role-prog={r.key}>
+                0/{r.steps.length}
+              </span>
+            </div>
+            <strong class="role-new">{r.newRole}</strong>
+          </button>
+        ))
+      }
     </div>
   </div>
 
-  <!-- Interactive Checklist -->
-  <div class="pe-list" id="pe-list">
+  <!-- Per-Role Panels -->
+  <div class="role-panels-wrap">
     {
-      roadmapSteps.map((step, idx) => (
-        <article class="pe-item" data-stage={step.stage} data-id={step.id}>
-          <label class="pe-check-wrap">
-            <input type="checkbox" class="pe-checkbox" data-id={step.id} />
-            <span class="pe-checkmark" aria-hidden="true">✓</span>
-          </label>
-          <div class="pe-item-body">
-            <div class="pe-item-meta">
-              <span class="pe-stage-tag">{step.stageLabel}</span>
-              <span class="pe-step-num">STEP {String(idx + 1).padStart(2, '0')}</span>
+      roles.map((r, idx) => (
+        <div
+          class="role-panel"
+          data-role-panel={r.key}
+          hidden={idx !== 0}
+        >
+          <div class="role-brief-card">
+            <div class="role-brief-head">
+              <div>
+                <span class="role-shift-badge">
+                  REPLACES: <s>{r.oldRole}</s> → 2027 TARGET
+                </span>
+                <h3 class="role-brief-title">{r.newRole} Roadmap</h3>
+              </div>
+              <div class="role-brief-actions">
+                <span class="pe-role-pill" data-role-pill={r.key}>0 / {r.steps.length} DONE</span>
+                <button type="button" class="pe-reset-btn" data-reset-role={r.key}>Reset Track</button>
+              </div>
             </div>
-            <h3>{step.title}</h3>
-            <p>{step.detail}</p>
-            <span class="pe-deliverable">{step.deliverable}</span>
+
+            <p class="role-brief-desc">{r.tagline}</p>
+
+            <div class="pe-bar-track" aria-hidden="true">
+              <div class="pe-bar-fill" data-role-bar={r.key} style="width: 0%"></div>
+            </div>
+
+            <div class="role-stack-row">
+              {r.stack.map((tech) => (
+                <span class="role-stack-chip">{tech}</span>
+              ))}
+            </div>
+
+            <div class="role-meta-grid">
+              <div class="role-meta-box">
+                <span class="role-meta-label">FLAGSHIP 2027 PROJECT TO BUILD</span>
+                <p>{r.flagshipProject}</p>
+              </div>
+              <div class="role-meta-box">
+                <span class="role-meta-label">REAL 2027 INTERVIEW CHECK</span>
+                <p>{r.interviewCheck}</p>
+              </div>
+            </div>
           </div>
-        </article>
+
+          <div class="pe-list">
+            {r.steps.map((step, sIdx) => (
+              <article class="pe-item" data-id={step.id} data-role-item={r.key}>
+                <label class="pe-check-wrap">
+                  <input
+                    type="checkbox"
+                    class="pe-checkbox"
+                    data-id={step.id}
+                    data-role={r.key}
+                  />
+                  <span class="pe-checkmark" aria-hidden="true">✓</span>
+                </label>
+                <div class="pe-item-body">
+                  <div class="pe-item-meta">
+                    <span class="pe-stage-tag">{step.phase}</span>
+                    <span class="pe-step-num">STEP {String(sIdx + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h4>{step.title}</h4>
+                  <p>{step.detail}</p>
+                  <span class="pe-deliverable">{step.deliverable}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       ))
     }
   </div>
@@ -258,7 +547,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   <div class="pe-traps-section" id="pe-security-audit">
     <div class="pe-traps-head">
       <div>
-        <span class="tk-pane-kicker">INTERACTIVE CODE AUDIT // WOULD YOU SHIP THIS AI PR?</span>
+        <span class="tk-pane-kicker">SHARED CORE SKILL ACROSS ALL 5 ROLES // WOULD YOU SHIP THIS AI PR?</span>
         <h3>Catch 4 Real Bugs AI Generates Silently</h3>
       </div>
       <span class="pe-trap-score" id="pe-trap-score">0 / 4 CAUGHT</span>
@@ -296,21 +585,46 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
 </section>
 
 <script>
-  const ROADMAP_KEY = 'ahn_ai_pe_roadmap_v1';
+  const ROADMAP_KEY = 'ahn_2027_5roles_v2';
+  const LEGACY_KEY = 'ahn_ai_pe_roadmap_v1';
   const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.pe-checkbox'));
-  const items = Array.from(document.querySelectorAll<HTMLElement>('.pe-item'));
-  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.pe-fbtn'));
-  const progPill = document.getElementById('pe-prog-pill');
-  const barFill = document.getElementById('pe-bar-fill') as HTMLElement | null;
+  const totalPill = document.getElementById('pe-total-pill');
+  const roleTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.role-tab-btn'));
+  const rolePanels = Array.from(document.querySelectorAll<HTMLElement>('.role-panel'));
+
+  // Map legacy single-role IDs cleanly to new pe-01..pe-06 ids if already ticked
+  const legacyMap: Record<string, string> = {
+    'ai-01': 'pe-01',
+    'ai-02': 'pe-01',
+    'ai-03': 'pe-02',
+    'ai-04': 'pe-03',
+    'ai-06': 'pe-04',
+    'ai-07': 'pe-05',
+    'ai-08': 'pe-04',
+    'ai-09': 'pe-04',
+    'ai-11': 'pe-06',
+    'ai-12': 'pe-06',
+  };
 
   function loadDone(): Set<string> {
+    const out = new Set<string>();
     try {
       const raw = localStorage.getItem(ROADMAP_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(parsed) ? parsed : []);
-    } catch {
-      return new Set();
-    }
+      if (Array.isArray(parsed)) parsed.forEach((x) => out.add(String(x)));
+
+      if (out.size === 0) {
+        const oldRaw = localStorage.getItem(LEGACY_KEY);
+        const oldParsed = oldRaw ? JSON.parse(oldRaw) : [];
+        if (Array.isArray(oldParsed)) {
+          oldParsed.forEach((oldId) => {
+            const mapped = legacyMap[String(oldId)];
+            if (mapped) out.add(mapped);
+          });
+        }
+      }
+    } catch {}
+    return out;
   }
 
   function saveDone(s: Set<string>) {
@@ -322,18 +636,74 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   const doneSet = loadDone();
 
   function refreshUI() {
-    let count = 0;
+    let totalDone = 0;
+    const perRoleTotal: Record<string, number> = {};
+    const perRoleDone: Record<string, number> = {};
+
     checkboxes.forEach((cb) => {
       const id = cb.dataset.id || '';
+      const role = cb.dataset.role || '';
       const checked = doneSet.has(id);
       cb.checked = checked;
       cb.closest('.pe-item')?.classList.toggle('is-done', checked);
-      if (checked) count++;
+
+      perRoleTotal[role] = (perRoleTotal[role] || 0) + 1;
+      if (checked) {
+        totalDone++;
+        perRoleDone[role] = (perRoleDone[role] || 0) + 1;
+      }
     });
-    const pct = checkboxes.length ? Math.round((count / checkboxes.length) * 100) : 0;
-    if (progPill) progPill.textContent = `${count} / ${checkboxes.length} COMPLETED (${pct}%)`;
-    if (barFill) barFill.style.width = `${pct}%`;
+
+    const totalPct = checkboxes.length ? Math.round((totalDone / checkboxes.length) * 100) : 0;
+    if (totalPill) totalPill.textContent = `${totalDone} / ${checkboxes.length} TOTAL (${totalPct}%)`;
+
+    Object.keys(perRoleTotal).forEach((role) => {
+      const done = perRoleDone[role] || 0;
+      const tot = perRoleTotal[role] || 6;
+      const pct = Math.round((done / tot) * 100);
+
+      document.querySelectorAll(`[data-role-prog="${role}"]`).forEach((el) => {
+        el.textContent = `${done}/${tot}`;
+      });
+      document.querySelectorAll(`[data-role-pill="${role}"]`).forEach((el) => {
+        el.textContent = `${done} / ${tot} DONE (${pct}%)`;
+      });
+      document.querySelectorAll<HTMLElement>(`[data-role-bar="${role}"]`).forEach((el) => {
+        el.style.width = `${pct}%`;
+      });
+    });
   }
+
+  function switchRole(roleKey: string) {
+    roleTabs.forEach((btn) => {
+      const active = btn.dataset.roleKey === roleKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    rolePanels.forEach((panel) => {
+      panel.hidden = panel.dataset.rolePanel !== roleKey;
+    });
+  }
+
+  roleTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.roleKey || 'product';
+      switchRole(key);
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('role', key);
+        window.history.replaceState({}, '', url.toString());
+      } catch {}
+    });
+  });
+
+  // Allow direct deep link like ?role=fde or ?role=agentic or ?role=aiops or ?role=applied
+  try {
+    const qp = new URLSearchParams(window.location.search).get('role');
+    if (qp && ['product', 'fde', 'agentic', 'aiops', 'applied'].includes(qp)) {
+      switchRole(qp);
+    }
+  } catch {}
 
   checkboxes.forEach((cb) => {
     cb.addEventListener('change', () => {
@@ -345,21 +715,14 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     });
   });
 
-  document.getElementById('pe-reset-btn')?.addEventListener('click', () => {
-    doneSet.clear();
-    saveDone(doneSet);
-    refreshUI();
-  });
-
-  filterBtns.forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-reset-role]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const st = btn.dataset.stage || 'all';
-      items.forEach((el) => {
-        const show = st === 'all' || el.dataset.stage === st;
-        el.style.display = show ? 'flex' : 'none';
-      });
+      const role = btn.dataset.resetRole || '';
+      checkboxes
+        .filter((cb) => cb.dataset.role === role)
+        .forEach((cb) => doneSet.delete(cb.dataset.id || ''));
+      saveDone(doneSet);
+      refreshUI();
     });
   });
 
@@ -416,7 +779,8 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-head-top,
-  .pe-traps-head {
+  .pe-traps-head,
+  .role-brief-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -425,6 +789,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-prog-pill,
+  .pe-role-pill,
   .pe-trap-score {
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -436,12 +801,18 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-head h2,
-  .pe-traps-head h3 {
+  .pe-traps-head h3,
+  .role-brief-title {
     font-family: var(--font-serif);
     font-weight: 400;
-    margin: 0.65rem 0 0.4rem;
-    font-size: clamp(1.5rem, 3vw, 2.05rem);
+    margin: 0.55rem 0 0.35rem;
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
     line-height: 1.15;
+  }
+
+  .role-brief-title {
+    margin: 0.2rem 0 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
   }
 
   .pe-traps-head h3 {
@@ -450,10 +821,130 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-sub {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1rem;
     color: var(--text-secondary);
     font-size: 0.94rem;
-    max-width: 68ch;
+    max-width: 70ch;
+  }
+
+  /* 5-Role Tab Grid */
+  .role-switcher-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .role-tab-btn {
+    text-align: left;
+    padding: 0.72rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+
+  .role-tab-btn:hover {
+    border-color: #141413;
+    transform: translateY(-1px);
+  }
+
+  .role-tab-btn.active {
+    background: #141413;
+    border-color: #141413;
+    color: #ffffff;
+    box-shadow: 0 3px 0 var(--accent-lime);
+  }
+
+  .role-tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+  }
+
+  .role-old {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+
+  .role-tab-btn.active .role-old {
+    color: #a8a69e;
+  }
+
+  .role-mini-prog {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 0.1rem 0.36rem;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+
+  .role-tab-btn.active .role-mini-prog {
+    background: var(--accent-lime);
+    color: #141413;
+  }
+
+  .role-new {
+    font-size: 0.84rem;
+    line-height: 1.24;
+    font-weight: 700;
+  }
+
+  /* Active Role Brief Card */
+  .role-panel[hidden] {
+    display: none;
+  }
+
+  .role-brief-card {
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1.05rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .role-shift-badge {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .role-brief-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pe-reset-btn {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .role-brief-desc {
+    margin: 0.55rem 0 0.75rem;
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
   }
 
   .pe-bar-track {
@@ -462,7 +953,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     overflow: hidden;
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
   }
 
   .pe-bar-fill {
@@ -471,44 +962,57 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     transition: width 0.2s ease;
   }
 
-  .pe-controls {
+  .role-stack-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-    margin-bottom: 1rem;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
   }
 
-  .pe-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .pe-fbtn,
-  .pe-reset-btn {
+  .role-stack-chip {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.67rem;
     font-weight: 700;
-    padding: 0.36rem 0.76rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
+    padding: 0.2rem 0.52rem;
+    border-radius: 5px;
     background: var(--bg-canvas);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.14s ease;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
   }
 
-  .pe-fbtn.active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
+  .role-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .role-meta-box {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem 0.85rem;
+  }
+
+  .role-meta-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.28rem;
+  }
+
+  .role-meta-box p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--text-primary);
   }
 
   .pe-list {
     display: grid;
-    gap: 0.72rem;
+    gap: 0.68rem;
     margin-bottom: 1.5rem;
   }
 
@@ -519,7 +1023,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 0.92rem 1.05rem;
+    padding: 0.9rem 1.02rem;
   }
 
   .pe-item.is-done {
@@ -574,7 +1078,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.45rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.22rem;
   }
 
   .pe-stage-tag,
@@ -591,14 +1095,14 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     text-transform: uppercase;
   }
 
-  .pe-item-body h3 {
-    margin: 0 0 0.28rem;
-    font-size: 1rem;
+  .pe-item-body h4 {
+    margin: 0 0 0.26rem;
+    font-size: 0.99rem;
     color: var(--text-primary);
   }
 
   .pe-item-body p {
-    margin: 0 0 0.42rem;
+    margin: 0 0 0.4rem;
     font-size: 0.85rem;
     color: var(--text-secondary);
     line-height: 1.5;
@@ -755,11 +1259,28 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
   }
 
-  :global(html[data-theme='dark']) .pe-bar-fill,
-  :global(html[data-theme='dark']) .pe-fbtn.active {
+  :global(html[data-theme='dark']) .role-tab-btn.active {
     background: var(--accent-lime);
     border-color: var(--accent-lime);
     color: #141413;
+    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.35);
+  }
+
+  :global(html[data-theme='dark']) .role-tab-btn.active .role-old {
+    color: #3a3a37;
+  }
+
+  :global(html[data-theme='dark']) .role-tab-btn.active .role-mini-prog {
+    background: #141413;
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .role-brief-card {
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .pe-bar-fill {
+    background: var(--accent-lime);
   }
 
   :global(html[data-theme='dark']) .pe-item.is-done {
@@ -786,12 +1307,25 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     color: #fca5a5;
   }
 
+  @media (max-width: 960px) {
+    .role-switcher-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 820px) {
     .pe-shell {
       padding: 1rem;
     }
 
+    .role-meta-grid,
     .pe-traps-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .role-switcher-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
