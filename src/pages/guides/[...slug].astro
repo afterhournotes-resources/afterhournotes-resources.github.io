@@ -55,33 +55,18 @@ const hasPdf = guide.data.pdfPath
           <span>{guide.data.pillarLabel}</span>
         </div>
 
-        <header class="article-header bento-article-head">
-          <div class="bento-head-main">
+        <header class="article-header clean-article-head">
+          <div class="article-meta-bar">
             <div class="article-badges">
-              <span class="pill pill-lime">
-                {guide.data.pillarLabel}
-              </span>
-              <span class="mono-meta">GUIDE // {String(guide.data.order).padStart(2, '0')}</span>
+              <span class="pill pill-lime">{guide.data.pillarLabel}</span>
+              <span class="mono-meta">{guide.data.readingTime}</span>
+              <span class="mono-meta">Updated {guide.data.updatedAt}</span>
             </div>
 
-            <h1>{guide.data.title}</h1>
-            <p class="article-sub">{guide.data.subtitle}</p>
-          </div>
-
-          <div class="bento-head-specs">
-            <div class="spec-row">
-              <span>READ TIME</span>
-              <strong>{guide.data.readingTime}</strong>
-            </div>
-            <div class="spec-row">
-              <span>UPDATED</span>
-              <strong>{guide.data.updatedAt}</strong>
-            </div>
-            <div class="spec-actions">
+            <div class="head-inline-actions">
               <button type="button" class="btn btn-secondary btn-sm" id="share-guide-btn">
                 Copy Guide Link
               </button>
-
               {hasPdf && guide.data.pdfPath && (
                 <a href={guide.data.pdfPath} download class="btn btn-primary btn-sm">
                   Download PDF ↓
@@ -89,6 +74,9 @@ const hasPdf = guide.data.pdfPath
               )}
             </div>
           </div>
+
+          <h1>{guide.data.title}</h1>
+          <p class="article-sub">{guide.data.subtitle}</p>
         </header>
 
         {tocHeadings.length > 0 && (
@@ -326,18 +314,17 @@ const hasPdf = guide.data.pdfPath
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: #141413;
-    box-shadow: 0 1px 0 var(--accent-lime);
+    background: var(--accent-lime);
     transition: width 0.08s linear;
   }
 
   .article-shell {
-    padding: 2.2rem 0 1rem;
+    padding: 2rem 0 1rem;
   }
 
   .article-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-columns: minmax(0, 1fr) 235px;
     gap: 2.5rem;
     align-items: start;
   }
@@ -351,125 +338,80 @@ const hasPdf = guide.data.pdfPath
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: var(--text-muted);
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.2rem;
   }
 
   .breadcrumb a:hover {
-    color: #141413;
-    text-decoration: underline;
-    text-decoration-color: var(--accent-lime);
+    color: var(--accent-lime);
   }
 
-  .article-header.bento-article-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 235px;
-    gap: 1.25rem;
-    padding: 1.35rem 1.45rem;
-    margin-bottom: 1.25rem;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--tactile-shadow);
-    align-items: start;
+  .article-header.clean-article-head {
+    padding: 0 0 1.4rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .bento-head-main {
-    min-width: 0;
-  }
-
-  .bento-head-specs {
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-  }
-
-  .spec-row {
+  .article-meta-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.55rem 0.78rem;
-    border-bottom: 1px solid var(--border-subtle);
-    font-family: var(--font-mono);
-    font-size: 0.71rem;
-  }
-
-  .spec-row span {
-    color: var(--text-muted);
-  }
-
-  .spec-row strong {
-    color: #141413;
-  }
-
-  .spec-actions {
-    padding: 0.65rem 0.78rem;
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .spec-actions .btn {
-    width: 100%;
-  }
-
-  @media (max-width: 720px) {
-    .article-header.bento-article-head {
-      grid-template-columns: 1fr;
-      padding: 1.1rem;
-    }
+    gap: 0.75rem;
+    margin-bottom: 1rem;
   }
 
   .article-badges {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 1rem;
+    gap: 0.65rem;
+  }
+
+  .head-inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .mono-meta {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.73rem;
     color: var(--text-muted);
   }
 
   .article-header h1 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(2.05rem, 4vw, 2.85rem);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(1.85rem, 3.8vw, 2.65rem);
     line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0 0 0.85rem;
+    letter-spacing: -0.028em;
+    margin: 0 0 0.75rem;
+    color: var(--text-primary);
   }
 
   .article-sub {
-    font-size: 1.06rem;
+    font-size: 1.02rem;
     color: var(--text-secondary);
-    margin: 0 0 1.2rem;
-  }
-
-  .article-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
+    margin: 0;
+    max-width: 66ch;
+    line-height: 1.58;
   }
 
   .btn-sm {
-    padding: 0.52rem 0.95rem;
-    font-size: 0.85rem;
+    padding: 0.44rem 0.88rem;
+    font-size: 0.8rem;
   }
 
-  /* Quick Habit Jump Pills (Mobile + Desktop) */
+  /* Quick Habit Jump Pills */
   .habit-jumpbar {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     gap: 0.45rem;
-    padding: 0.55rem 0 1rem;
-    margin-bottom: 0.5rem;
+    padding: 0.35rem 0 0.9rem;
+    margin-bottom: 0.4rem;
     scrollbar-width: none;
   }
 
@@ -480,34 +422,32 @@ const hasPdf = guide.data.pdfPath
   .jump-pill {
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 0.73rem;
-    font-weight: 500;
-    padding: 0.34rem 0.72rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.34rem 0.75rem;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
     background: var(--bg-surface);
     color: var(--text-secondary);
-    transition: all 0.15s ease;
+    transition: all 0.14s ease;
   }
 
   .jump-pill:hover,
   .jump-pill.is-active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
   }
 
-  /* Sidebar TOC */
+  /* Quiet Minimal TOC */
   .article-toc {
     position: sticky;
-    top: 86px;
+    top: 84px;
   }
 
   .toc-box {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 1rem 1.1rem;
+    border-left: 1px solid var(--border-subtle);
+    padding: 0.25rem 0 0.25rem 1rem;
   }
 
   .toc-top-row {
@@ -519,18 +459,18 @@ const hasPdf = guide.data.pdfPath
 
   .toc-title {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
   }
 
   .toc-pct {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     background: var(--accent-lime);
-    color: #141413;
+    color: #0c0f0d;
     padding: 0.08rem 0.42rem;
     border-radius: 999px;
   }
@@ -540,46 +480,45 @@ const hasPdf = guide.data.pdfPath
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   .toc-link {
-    font-size: 0.84rem;
-    color: var(--text-secondary);
+    font-size: 0.82rem;
+    color: var(--text-muted);
     line-height: 1.35;
     display: block;
     padding-left: 0.55rem;
     border-left: 2px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.14s ease, border-color 0.14s ease;
   }
 
   .toc-link:hover,
   .toc-link.is-active {
-    color: #141413;
-    font-weight: 700;
-    border-left-color: #141413;
-    background: linear-gradient(90deg, rgba(252, 232, 98, 0.35), transparent);
+    color: var(--text-primary);
+    font-weight: 600;
+    border-left-color: var(--accent-lime);
   }
 
   .toc-comments-link {
     display: block;
     margin-top: 0.9rem;
     padding-top: 0.75rem;
-    border-top: 1px dashed var(--border-subtle);
+    border-top: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
   }
 
   .toc-comments-link:hover {
-    color: #141413;
+    color: var(--accent-lime);
   }
 
   .article-endcap {
     margin-top: 2.5rem;
-    padding: 1.35rem;
+    padding: 1.3rem;
     background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     display: flex;
     flex-wrap: wrap;

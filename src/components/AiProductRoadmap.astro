@@ -771,11 +771,11 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
 <style>
   .pe-shell {
     margin: 1.4rem 0 2.4rem;
-    padding: 1.4rem;
-    background: #fffef4;
-    border: 1.5px solid #141413;
+    padding: 1.45rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+    box-shadow: var(--tactile-shadow);
   }
 
   .pe-head-top,
@@ -792,73 +792,81 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   .pe-role-pill,
   .pe-trap-score {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     font-weight: 700;
-    background: #141413;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
     color: var(--accent-lime);
-    padding: 0.24rem 0.65rem;
+    padding: 0.22rem 0.62rem;
     border-radius: 999px;
+  }
+
+  :global(html[data-theme='light']) .pe-prog-pill,
+  :global(html[data-theme='light']) .pe-role-pill,
+  :global(html[data-theme='light']) .pe-trap-score {
+    background: #0c0f0d;
+    color: var(--accent-lime);
   }
 
   .pe-head h2,
   .pe-traps-head h3,
   .role-brief-title {
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
     margin: 0.55rem 0 0.35rem;
-    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    font-size: clamp(1.38rem, 2.8vw, 1.92rem);
     line-height: 1.15;
+    color: var(--text-primary);
   }
 
   .role-brief-title {
     margin: 0.2rem 0 0;
-    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   }
 
   .pe-traps-head h3 {
     margin-top: 0.25rem;
-    font-size: 1.42rem;
+    font-size: 1.32rem;
   }
 
   .pe-sub {
-    margin: 0 0 1rem;
+    margin: 0 0 1.05rem;
     color: var(--text-secondary);
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     max-width: 70ch;
   }
 
-  /* 5-Role Tab Grid */
+  /* 5-Role Tab Grid (Design-sheet precision red strike + Chartreuse active) */
   .role-switcher-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.55rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
   }
 
   .role-tab-btn {
     text-align: left;
-    padding: 0.72rem 0.75rem;
+    padding: 0.72rem 0.78rem;
     border-radius: var(--radius-md);
-    border: 1.5px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     background: var(--bg-canvas);
     color: var(--text-primary);
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    gap: 0.28rem;
-    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    gap: 0.3rem;
+    transition: border-color 0.14s ease, background 0.14s ease;
   }
 
   .role-tab-btn:hover {
-    border-color: #141413;
-    transform: translateY(-1px);
+    border-color: var(--accent-lime);
   }
 
   .role-tab-btn.active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
-    box-shadow: 0 3px 0 var(--accent-lime);
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
   }
 
   .role-tab-top {
@@ -875,13 +883,18 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     line-height: 1.2;
   }
 
+  .role-old s {
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 1.8px;
+  }
+
   .role-tab-btn.active .role-old {
-    color: #a8a69e;
+    color: #363d37;
   }
 
   .role-mini-prog {
     font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.63rem;
     font-weight: 700;
     padding: 0.1rem 0.36rem;
     border-radius: 999px;
@@ -891,8 +904,8 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .role-tab-btn.active .role-mini-prog {
-    background: var(--accent-lime);
-    color: #141413;
+    background: #0c0f0d;
+    color: var(--accent-lime);
   }
 
   .role-new {
@@ -907,8 +920,8 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .role-brief-card {
-    background: var(--bg-surface);
-    border: 1.5px solid #141413;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1.05rem;
     margin-bottom: 0.95rem;
@@ -920,6 +933,11 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     font-weight: 700;
     color: var(--text-muted);
     letter-spacing: 0.04em;
+  }
+
+  .role-shift-badge s {
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2px;
   }
 
   .role-brief-actions {
@@ -935,31 +953,34 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     padding: 0.28rem 0.65rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     color: var(--text-secondary);
     cursor: pointer;
   }
 
   .role-brief-desc {
     margin: 0.55rem 0 0.75rem;
-    font-size: 0.89rem;
+    font-size: 0.88rem;
     line-height: 1.55;
     color: var(--text-secondary);
   }
 
   .pe-bar-track {
-    height: 8px;
+    height: 6px;
     border-radius: 999px;
     background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
     overflow: hidden;
     margin-bottom: 0.8rem;
   }
 
   .pe-bar-fill {
     height: 100%;
-    background: #141413;
+    background: var(--accent-lime);
     transition: width 0.2s ease;
+  }
+
+  :global(html[data-theme='light']) .pe-bar-fill {
+    background: #0c0f0d;
   }
 
   .role-stack-row {
@@ -971,12 +992,12 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
 
   .role-stack-chip {
     font-family: var(--font-mono);
-    font-size: 0.67rem;
+    font-size: 0.66rem;
     font-weight: 700;
     padding: 0.2rem 0.52rem;
-    border-radius: 5px;
-    background: var(--bg-canvas);
-    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
     color: var(--text-primary);
   }
 
@@ -987,10 +1008,10 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .role-meta-box {
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 0.72rem 0.85rem;
+    padding: 0.75rem 0.85rem;
   }
 
   .role-meta-label {
@@ -1012,7 +1033,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
 
   .pe-list {
     display: grid;
-    gap: 0.68rem;
+    gap: 0.65rem;
     margin-bottom: 1.5rem;
   }
 
@@ -1020,15 +1041,15 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     display: flex;
     align-items: flex-start;
     gap: 0.85rem;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 0.9rem 1.02rem;
+    padding: 0.9rem 1rem;
   }
 
   .pe-item.is-done {
-    background: #f7fde8;
-    border-color: #16a34a;
+    background: rgba(34, 197, 94, 0.07);
+    border-color: var(--accent-green);
   }
 
   .pe-check-wrap {
@@ -1053,8 +1074,8 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     width: 22px;
     height: 22px;
     border-radius: 6px;
-    border: 1.5px solid #141413;
-    background: var(--bg-canvas);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1064,8 +1085,9 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-checkbox:checked + .pe-checkmark {
-    background: var(--accent-lime);
-    color: #141413;
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #0c0f0d;
   }
 
   .pe-item-body {
@@ -1085,7 +1107,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   .pe-step-num,
   .pe-deliverable {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 700;
   }
 
@@ -1097,7 +1119,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
 
   .pe-item-body h4 {
     margin: 0 0 0.26rem;
-    font-size: 0.99rem;
+    font-size: 0.98rem;
     color: var(--text-primary);
   }
 
@@ -1112,7 +1134,7 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     display: inline-block;
     padding: 0.14rem 0.48rem;
     border-radius: 5px;
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
   }
@@ -1120,12 +1142,12 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   /* Traps Quiz */
   .pe-traps-section {
     padding-top: 1.25rem;
-    border-top: 1.5px dashed var(--border-strong);
+    border-top: 1px solid var(--border-subtle);
   }
 
   .tk-pane-kicker {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 700;
     color: var(--text-muted);
     letter-spacing: 0.06em;
@@ -1139,8 +1161,8 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-trap-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1rem;
     display: flex;
@@ -1176,8 +1198,9 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     margin: 0;
     padding: 0.7rem;
     border-radius: var(--radius-sm);
-    background: #141413;
-    color: #f4f1ea;
+    background: #0c0f0d;
+    border: 1px solid var(--border-subtle);
+    color: #f7f8f3;
     font-family: var(--font-mono);
     font-size: 0.73rem;
     line-height: 1.48;
@@ -1203,27 +1226,27 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     padding: 0.5rem 0.7rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     color: var(--text-primary);
     cursor: pointer;
     transition: border-color 0.12s ease, background 0.12s ease;
   }
 
   .pe-opt-btn:hover {
-    border-color: #141413;
+    border-color: var(--accent-lime);
   }
 
   .pe-opt-btn.is-right {
     background: var(--accent-lime);
-    border-color: #141413;
-    color: #141413;
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
     font-weight: 700;
   }
 
   .pe-opt-btn.is-wrong {
-    background: #fee2e2;
-    border-color: #9f1d1d;
-    color: #9f1d1d;
+    background: var(--accent-red-dim);
+    border-color: var(--accent-red);
+    color: #ef4444;
   }
 
   .pe-trap-feedback[hidden] {
@@ -1231,15 +1254,15 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
   }
 
   .pe-trap-feedback {
-    padding: 0.7rem;
+    padding: 0.75rem;
     border-radius: var(--radius-sm);
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     font-size: 0.8rem;
   }
 
   .pe-trap-feedback.fb-pass {
-    border-color: #16a34a;
+    border-color: var(--accent-green);
   }
 
   .pe-trap-feedback.fb-miss {
@@ -1250,61 +1273,6 @@ UPDATE wallets SET balance = balance - $1 WHERE user_id = $2 AND balance >= $1;`
     margin: 0.3rem 0 0.5rem;
     color: var(--text-secondary);
     line-height: 1.45;
-  }
-
-  /* Dark mode parity */
-  :global(html[data-theme='dark']) .pe-shell {
-    background: #141413;
-    border-color: var(--accent-lime);
-    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
-  }
-
-  :global(html[data-theme='dark']) .role-tab-btn.active {
-    background: var(--accent-lime);
-    border-color: var(--accent-lime);
-    color: #141413;
-    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.35);
-  }
-
-  :global(html[data-theme='dark']) .role-tab-btn.active .role-old {
-    color: #3a3a37;
-  }
-
-  :global(html[data-theme='dark']) .role-tab-btn.active .role-mini-prog {
-    background: #141413;
-    color: var(--accent-lime);
-  }
-
-  :global(html[data-theme='dark']) .role-brief-card {
-    border-color: var(--border-strong);
-  }
-
-  :global(html[data-theme='dark']) .pe-bar-fill {
-    background: var(--accent-lime);
-  }
-
-  :global(html[data-theme='dark']) .pe-item.is-done {
-    background: rgba(252, 232, 98, 0.08);
-    border-color: var(--accent-lime);
-  }
-
-  :global(html[data-theme='dark']) .pe-checkmark {
-    border-color: var(--border-strong);
-  }
-
-  :global(html[data-theme='dark']) .pe-checkbox:checked + .pe-checkmark {
-    border-color: var(--accent-lime);
-  }
-
-  :global(html[data-theme='dark']) .pe-trap-code,
-  :global(html[data-theme='dark']) .pe-fix-code {
-    background: #0b0b0a;
-    border: 1px solid var(--border-strong);
-  }
-
-  :global(html[data-theme='dark']) .pe-opt-btn.is-wrong {
-    background: rgba(220, 38, 38, 0.18);
-    color: #fca5a5;
   }
 
   @media (max-width: 960px) {

@@ -509,14 +509,14 @@ const patterns: PatternItem[] = [
   }
 
   .pat-pill:hover {
-    border-color: #141413;
-    color: #141413;
+    border-color: var(--border-strong);
+    color: var(--text-primary);
   }
 
   .pat-pill.active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
   }
 
   .pat-search-wrap {
@@ -557,8 +557,8 @@ const patterns: PatternItem[] = [
   }
 
   .pat-card.is-mastered {
-    background: #fffef5;
-    border: 1px solid #141413;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid var(--accent-green);
   }
 
   .pat-card-head {
@@ -572,7 +572,7 @@ const patterns: PatternItem[] = [
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    color: #141413;
+    color: var(--text-primary);
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     padding: 0.12rem 0.45rem;
@@ -581,7 +581,8 @@ const patterns: PatternItem[] = [
 
   .pat-card.is-mastered .pat-num {
     background: var(--accent-lime);
-    border-color: #141413;
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
   }
 
   .pat-cat {
@@ -625,17 +626,17 @@ const patterns: PatternItem[] = [
   }
 
   .q-row:hover {
-    border-color: #141413;
+    border-color: var(--border-strong);
   }
 
   .q-row.is-done {
-    background: rgba(252, 232, 98, 0.25);
-    border-color: #141413;
+    background: rgba(212, 242, 106, 0.14);
+    border-color: var(--accent-lime);
   }
 
   .q-check {
     margin-top: 0.2rem;
-    accent-color: #141413;
+    accent-color: var(--accent-green);
     width: 15px;
     height: 15px;
     flex-shrink: 0;
@@ -672,7 +673,7 @@ const patterns: PatternItem[] = [
     font-family: var(--font-mono);
     font-size: 0.68rem;
     font-weight: 700;
-    color: #141413;
+    color: var(--text-primary);
     background: var(--bg-elevated);
     padding: 0.12rem 0.4rem;
     border-radius: 5px;

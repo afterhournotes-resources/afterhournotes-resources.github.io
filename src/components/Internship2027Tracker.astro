@@ -722,11 +722,11 @@ const hiringWaves: HiringWave[] = [
 <style>
   .ppo-shell {
     margin: 1.4rem 0 2.4rem;
-    padding: 1.4rem;
-    background: #fffef4;
-    border: 1.5px solid #141413;
+    padding: 1.45rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+    box-shadow: var(--tactile-shadow);
   }
 
   .ppo-top-meta,
@@ -743,27 +743,36 @@ const hiringWaves: HiringWave[] = [
   .ppo-updated-pill,
   .split-total-pill {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    padding: 0.24rem 0.65rem;
+    padding: 0.22rem 0.62rem;
     border-radius: 999px;
-    background: #141413;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .ppo-updated-pill,
+  :global(html[data-theme='light']) .split-total-pill {
+    background: #0c0f0d;
     color: var(--accent-lime);
   }
 
   .ppo-top h2 {
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.025em;
     margin: 0.6rem 0 0.35rem;
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-size: clamp(1.4rem, 2.8vw, 1.95rem);
     line-height: 1.15;
+    color: var(--text-primary);
   }
 
   .ppo-lead {
-    margin: 0 0 1rem;
-    font-size: 0.94rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.92rem;
     color: var(--text-secondary);
-    max-width: 72ch;
+    max-width: 70ch;
   }
 
   /* 2-Tab Navigation */
@@ -771,14 +780,14 @@ const hiringWaves: HiringWave[] = [
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.25rem;
   }
 
   .ppo-tab {
     text-align: left;
     padding: 0.85rem 1rem;
     border-radius: var(--radius-md);
-    border: 1.5px solid var(--border-strong);
+    border: 1px solid var(--border-strong);
     background: var(--bg-canvas);
     color: var(--text-primary);
     cursor: pointer;
@@ -789,14 +798,13 @@ const hiringWaves: HiringWave[] = [
   }
 
   .ppo-tab:hover {
-    border-color: #141413;
+    border-color: var(--accent-lime);
   }
 
   .ppo-tab.active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
-    box-shadow: 0 3px 0 var(--accent-lime);
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
   }
 
   .tab-kicker {
@@ -808,11 +816,11 @@ const hiringWaves: HiringWave[] = [
   }
 
   .ppo-tab.active .tab-kicker {
-    color: var(--accent-lime);
+    color: #313832;
   }
 
   .ppo-tab strong {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
   }
 
   .ppo-panel[hidden] {
@@ -821,8 +829,8 @@ const hiringWaves: HiringWave[] = [
 
   /* 30-App Portfolio Meter */
   .split-meter-card {
-    background: var(--bg-surface);
-    border: 1.5px solid #141413;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1rem;
     margin-bottom: 1rem;
@@ -838,8 +846,9 @@ const hiringWaves: HiringWave[] = [
 
   .split-meter-head h3 {
     margin: 0.18rem 0 0;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-family: var(--font-sans);
+    font-weight: 700;
   }
 
   .split-actions {
@@ -855,7 +864,7 @@ const hiringWaves: HiringWave[] = [
     padding: 0.28rem 0.6rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: var(--bg-canvas);
+    background: var(--bg-surface);
     color: var(--text-secondary);
     cursor: pointer;
   }
@@ -870,7 +879,7 @@ const hiringWaves: HiringWave[] = [
   .split-bucket-label {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     margin-bottom: 0.3rem;
     color: var(--text-secondary);
   }
@@ -881,17 +890,20 @@ const hiringWaves: HiringWave[] = [
   }
 
   .split-track {
-    height: 7px;
+    height: 6px;
     border-radius: 999px;
     background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
     overflow: hidden;
   }
 
   .split-fill {
     height: 100%;
-    background: #141413;
+    background: var(--accent-lime);
     transition: width 0.2s ease;
+  }
+
+  :global(html[data-theme='light']) .split-fill {
+    background: #0c0f0d;
   }
 
   /* Filters */
@@ -912,20 +924,20 @@ const hiringWaves: HiringWave[] = [
 
   .ppo-fbtn {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
     padding: 0.36rem 0.72rem;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     background: var(--bg-canvas);
     color: var(--text-secondary);
     cursor: pointer;
   }
 
   .ppo-fbtn.active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-canvas);
   }
 
   .ppo-search {
@@ -933,9 +945,9 @@ const hiringWaves: HiringWave[] = [
     flex: 1;
     max-width: 340px;
     padding: 0.48rem 0.78rem;
-    border-radius: 999px;
+    border-radius: 10px;
     border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
+    background: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
     font-size: 0.82rem;
@@ -949,18 +961,23 @@ const hiringWaves: HiringWave[] = [
   }
 
   .portal-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 0.95rem 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.48rem;
+    transition: border-color 0.14s ease;
+  }
+
+  .portal-card:hover {
+    border-color: var(--border-strong);
   }
 
   .portal-card.is-applied {
-    background: #f7fde8;
-    border-color: #16a34a;
+    border-color: var(--accent-green);
+    background: rgba(34, 197, 94, 0.06);
   }
 
   .portal-card-top {
@@ -988,9 +1005,9 @@ const hiringWaves: HiringWave[] = [
   .portal-check-box {
     width: 20px;
     height: 20px;
-    border-radius: 5px;
-    border: 1.5px solid #141413;
-    background: var(--bg-canvas);
+    border-radius: 6px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1000,8 +1017,9 @@ const hiringWaves: HiringWave[] = [
   }
 
   .portal-cb:checked + .portal-check-box {
-    background: var(--accent-lime);
-    color: #141413;
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #0c0f0d;
   }
 
   .portal-title-wrap {
@@ -1033,20 +1051,26 @@ const hiringWaves: HiringWave[] = [
   .portal-t2-tag {
     padding: 0.08rem 0.38rem;
     border-radius: 4px;
+    background: var(--accent-lime-dim);
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .portal-t2-tag {
     background: var(--accent-lime);
-    color: #141413;
+    color: #0c0f0d;
   }
 
   .portal-title-wrap h4 {
     margin: 0;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
+    font-weight: 700;
     color: var(--text-primary);
   }
 
   .portal-stipend {
     padding: 0.16rem 0.48rem;
     border-radius: 999px;
-    background: var(--bg-canvas);
+    background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
     white-space: nowrap;
@@ -1062,8 +1086,8 @@ const hiringWaves: HiringWave[] = [
 
   .portal-foot {
     margin-top: auto;
-    padding-top: 0.45rem;
-    border-top: 1px dashed var(--border-subtle);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .portal-domain {
@@ -1078,12 +1102,16 @@ const hiringWaves: HiringWave[] = [
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.32rem 0.68rem;
-    border-radius: 999px;
-    background: #141413;
-    color: var(--accent-lime);
+    padding: 0.34rem 0.72rem;
+    border-radius: 8px;
+    background: var(--accent-lime);
+    color: #0c0f0d;
     text-decoration: none;
     white-space: nowrap;
+  }
+
+  .portal-go-btn:hover {
+    opacity: 0.92;
   }
 
   /* TAB 02: Wave Calendar & Rules */
@@ -1095,8 +1123,8 @@ const hiringWaves: HiringWave[] = [
   }
 
   .wave-card {
-    background: var(--bg-surface);
-    border: 1.5px solid #141413;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1rem;
     display: flex;
@@ -1106,12 +1134,12 @@ const hiringWaves: HiringWave[] = [
 
   .wave-window {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    color: #141413;
+    color: #0c0f0d;
     background: var(--accent-lime);
-    padding: 0.16rem 0.5rem;
-    border-radius: 4px;
+    padding: 0.16rem 0.52rem;
+    border-radius: 5px;
   }
 
   .wave-stipend-pill {
@@ -1137,11 +1165,21 @@ const hiringWaves: HiringWave[] = [
     font-size: 0.7rem;
     font-weight: 700;
     padding: 0.38rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid #141413;
-    background: var(--bg-canvas);
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
     color: var(--text-primary);
     cursor: pointer;
+  }
+
+  .wave-jump-btn:hover {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .wave-jump-btn:hover {
+    background: #0c0f0d;
+    color: var(--accent-lime);
   }
 
   .gateway-split {
@@ -1152,22 +1190,22 @@ const hiringWaves: HiringWave[] = [
   }
 
   .gateway-box {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1rem;
   }
 
   .gateway-warn {
-    border-color: #d97706;
-    background: #fffbeb;
+    border-color: rgba(239, 68, 68, 0.38);
+    background: rgba(239, 68, 68, 0.06);
   }
 
   .gateway-box h3 {
     margin: 0.25rem 0 0.5rem;
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 1.25rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.05rem;
   }
 
   .gateway-list {
@@ -1197,7 +1235,7 @@ const hiringWaves: HiringWave[] = [
 
   .rule-card {
     background: var(--bg-canvas);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 0.9rem;
   }
@@ -1206,6 +1244,10 @@ const hiringWaves: HiringWave[] = [
     font-family: var(--font-mono);
     font-size: 0.64rem;
     font-weight: 700;
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .rule-num {
     color: var(--text-muted);
   }
 
@@ -1220,55 +1262,6 @@ const hiringWaves: HiringWave[] = [
     font-size: 0.8rem;
     color: var(--text-secondary);
     line-height: 1.48;
-  }
-
-  /* Dark Mode */
-  :global(html[data-theme='dark']) .ppo-shell {
-    background: #141413;
-    border-color: var(--accent-lime);
-    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
-  }
-
-  :global(html[data-theme='dark']) .ppo-tab.active {
-    background: var(--accent-lime);
-    border-color: var(--accent-lime);
-    color: #141413;
-  }
-
-  :global(html[data-theme='dark']) .ppo-tab.active .tab-kicker {
-    color: #3a3a37;
-  }
-
-  :global(html[data-theme='dark']) .split-meter-card,
-  :global(html[data-theme='dark']) .wave-card {
-    border-color: var(--border-strong);
-  }
-
-  :global(html[data-theme='dark']) .split-fill,
-  :global(html[data-theme='dark']) .ppo-fbtn.active {
-    background: var(--accent-lime);
-    border-color: var(--accent-lime);
-    color: #141413;
-  }
-
-  :global(html[data-theme='dark']) .portal-card.is-applied {
-    background: rgba(252, 232, 98, 0.08);
-    border-color: var(--accent-lime);
-  }
-
-  :global(html[data-theme='dark']) .portal-check-box {
-    border-color: var(--border-strong);
-  }
-
-  :global(html[data-theme='dark']) .portal-cb:checked + .portal-check-box,
-  :global(html[data-theme='dark']) .portal-go-btn {
-    background: var(--accent-lime);
-    color: #141413;
-  }
-
-  :global(html[data-theme='dark']) .gateway-warn {
-    background: rgba(217, 119, 6, 0.12);
-    border-color: #d97706;
   }
 
   @media (max-width: 860px) {

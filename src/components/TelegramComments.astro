@@ -338,8 +338,12 @@ const apiUrl =
 
   .form-hint {
     font-size: 0.82rem;
-    color: #141413;
+    color: var(--accent-lime);
     font-weight: 600;
+  }
+
+  :global(html[data-theme='light']) .form-hint {
+    color: #0c0f0d;
   }
 
   .btn-sm {

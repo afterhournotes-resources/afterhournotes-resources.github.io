@@ -1,38 +1,39 @@
 :root {
-  /* Tactile Editorial UI + Swiss Editorial Bento Palette */
-  --bg-canvas: #f4f1ea;
+  /* Crisp Minimal Light Mode (3-Canvas Focus System) */
+  --bg-canvas: #f7f8f3;
   --bg-surface: #ffffff;
-  --bg-elevated: #ece8de;
-  --bg-card-hover: #fcfbf8;
+  --bg-elevated: #edf0e7;
+  --bg-card-hover: #fcfdf9;
   --bg-paper: #ffffff;
-  --paper-ink: #141413;
-  --paper-muted: #6d695f;
+  --paper-ink: #0c0f0d;
+  --paper-muted: #5e665f;
 
-  --border-subtle: #ded9cc;
-  --border-strong: #c8c2b3;
+  --border-subtle: #e0e4da;
+  --border-strong: #c4cbbd;
 
-  --text-primary: #141413;
-  --text-secondary: #4a4740;
-  --text-muted: #787469;
+  --text-primary: #0c0f0d;
+  --text-secondary: #3f4740;
+  --text-muted: #6c756d;
 
-  /* Selective Highlighter Accent — reserved ONLY for MockKaro & key focal emphasis */
-  --accent-lime: #fce862;
-  --accent-lime-dim: rgba(252, 232, 98, 0.32);
-  --accent-red: #9f1d1d;
-  --accent-red-dim: #fdf5f5;
+  /* Acid Chartreuse Lime & Precision Red/Green from Design Sheet */
+  --accent-lime: #d4f26a;
+  --accent-lime-dim: rgba(212, 242, 106, 0.34);
+  --accent-red: #ef4444;
+  --accent-red-dim: rgba(239, 68, 68, 0.1);
+  --accent-green: #22c55e;
 
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Tactile Press & Hairline Bento Elevation */
-  --tactile-shadow: 0 1px 0 rgba(20, 20, 18, 0.08), 0 8px 22px rgba(20, 20, 18, 0.035);
-  --tactile-press: 0 2px 0 #141413;
+  /* Hairline Flat Elevation — zero cartoon shadows */
+  --tactile-shadow: 0 2px 12px rgba(12, 15, 13, 0.04);
+  --tactile-press: 0 1px 0 rgba(12, 15, 13, 0.25);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --max-width: 1080px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --max-width: 980px;
 }
 
 *,
@@ -54,10 +55,6 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
-  background-image:
-    linear-gradient(to right, rgba(20, 20, 18, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 18, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
   line-height: 1.65;
   overflow-x: clip;
 }
@@ -83,16 +80,10 @@ svg {
 /* Marker Highlighter Sweep — reserve for 1-2 key moments per screen */
 .hl,
 mark {
-  background: linear-gradient(
-    102deg,
-    rgba(252, 232, 98, 0) 0%,
-    rgba(252, 232, 98, 0.85) 2%,
-    rgba(252, 232, 98, 0.78) 97%,
-    rgba(252, 232, 98, 0) 100%
-  );
-  color: #141413;
-  padding: 0.02em 0.24em;
-  border-radius: 3px;
+  background: var(--accent-lime);
+  color: #0c0f0d;
+  padding: 0.04em 0.3em;
+  border-radius: 5px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -105,14 +96,14 @@ mark {
   box-shadow: var(--tactile-shadow);
 }
 
-/* Tactile Editorial Header */
+/* Clean Sticky Header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: rgba(244, 241, 234, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(247, 248, 243, 0.9);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -188,26 +179,25 @@ mark {
   background: var(--bg-elevated);
 }
 
-/* Highlighted MockKaro Header Pill (single primary header focal item) */
+/* Single Acid-Lime Header Focal CTA */
 .nav-mockkaro {
   display: inline-flex;
   align-items: center;
   gap: 0.36rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.36rem 0.78rem;
+  padding: 0.38rem 0.82rem;
   border-radius: 999px;
   background: var(--accent-lime);
-  border: 1px solid rgba(20, 20, 18, 0.32);
-  color: #141413;
-  box-shadow: 0 2px 0 rgba(20, 20, 18, 0.18);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border: 1px solid rgba(12, 15, 13, 0.16);
+  color: #0c0f0d;
+  transition: transform 0.12s ease, opacity 0.12s ease;
 }
 
 .nav-mockkaro:hover {
   transform: translateY(-1px);
-  box-shadow: 0 3px 0 #141413;
+  opacity: 0.94;
 }
 
 .nav-mockkaro:active {
@@ -1259,88 +1249,90 @@ mark {
 }
 
 /* ============================================================
-   DARK MODE (@after_hour.notes Pitch-Black + Lime Swiss UI)
+   OBSIDIAN DARK MODE (Primary @after_hour.notes Design Sheet)
+   Deep Forest Obsidian + Acid Chartreuse (#d4f26a) + Crisp White
    ============================================================ */
 :root[data-theme='dark'] {
-  --bg-canvas: #0b0b0a;
-  --bg-surface: #141413;
-  --bg-elevated: #1e1d1a;
-  --bg-card-hover: #1b1a17;
-  --bg-paper: #141413;
-  --paper-ink: #f4f1ea;
-  --paper-muted: #9d988c;
+  --bg-canvas: #0c0f0d;
+  --bg-surface: #121613;
+  --bg-elevated: #191f1a;
+  --bg-card-hover: #171c18;
+  --bg-paper: #121613;
+  --paper-ink: #f7f8f3;
+  --paper-muted: #8a948b;
 
-  --border-subtle: #2b2924;
-  --border-strong: #46433a;
+  --border-subtle: #232a24;
+  --border-strong: #343f36;
 
-  --text-primary: #f4f1ea;
-  --text-secondary: #bdb7a9;
-  --text-muted: #8a8477;
+  --text-primary: #f7f8f3;
+  --text-secondary: #adb6ae;
+  --text-muted: #768077;
 
-  --accent-lime: #fce862;
-  --accent-lime-dim: rgba(252, 232, 98, 0.2);
-  --accent-red: #f87171;
-  --accent-red-dim: rgba(248, 113, 113, 0.12);
+  --accent-lime: #d4f26a;
+  --accent-lime-dim: rgba(212, 242, 106, 0.15);
+  --accent-red: #ef4444;
+  --accent-red-dim: rgba(239, 68, 68, 0.12);
+  --accent-green: #22c55e;
 
-  --tactile-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 26px rgba(0, 0, 0, 0.45);
-  --tactile-press: 0 2px 0 #fce862;
+  --tactile-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --tactile-press: 0 1px 0 rgba(212, 242, 106, 0.35);
 }
 
 :root[data-theme='dark'] body {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-color: var(--bg-canvas);
+  background-image: none;
 }
 
 :root[data-theme='dark'] .site-header {
-  background: rgba(11, 11, 10, 0.9);
+  background: rgba(12, 15, 13, 0.88);
   border-bottom-color: var(--border-subtle);
 }
 
 :root[data-theme='dark'] .btn-primary {
   background: var(--accent-lime);
   border-color: var(--accent-lime);
-  color: #141413;
-  box-shadow: 0 3px 0 rgba(252, 232, 98, 0.28), 0 8px 20px rgba(0, 0, 0, 0.4);
+  color: #0c0f0d;
+  box-shadow: none;
 }
 
 :root[data-theme='dark'] .btn-primary:hover {
-  background: #fff38a;
-  color: #141413;
-  box-shadow: 0 3px 0 #ffffff, 0 10px 24px rgba(0, 0, 0, 0.5);
+  background: #e2fa85;
+  color: #0c0f0d;
+  box-shadow: 0 6px 22px rgba(212, 242, 106, 0.2);
 }
 
 :root[data-theme='dark'] .btn-secondary {
   background: var(--bg-elevated);
   border-color: var(--border-strong);
   color: var(--text-primary);
+  box-shadow: none;
 }
 
 :root[data-theme='dark'] .btn-secondary:hover {
   border-color: var(--accent-lime);
-  background: #262420;
+  background: #202721;
 }
 
 :root[data-theme='dark'] .pill-lime {
-  background: rgba(252, 232, 98, 0.16);
-  border-color: rgba(252, 232, 98, 0.42);
+  background: rgba(212, 242, 106, 0.14);
+  border-color: rgba(212, 242, 106, 0.36);
   color: var(--accent-lime);
 }
 
 :root[data-theme='dark'] .pill-red {
-  background: rgba(248, 113, 113, 0.14);
-  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
   color: #fca5a5;
 }
 
 :root[data-theme='dark'] .prose a {
   color: var(--accent-lime);
-  text-decoration-color: rgba(252, 232, 98, 0.42);
+  text-decoration-color: rgba(212, 242, 106, 0.38);
 }
 
 :root[data-theme='dark'] .prose a:hover {
   text-decoration-color: var(--accent-lime);
-  background: rgba(252, 232, 98, 0.14);
+  background: rgba(212, 242, 106, 0.12);
 }
 
 :root[data-theme='dark'] .prose blockquote {
@@ -1358,18 +1350,34 @@ mark {
   color: var(--text-primary);
 }
 
+:root[data-theme='dark'] .prose .callout-lead {
+  border-left-color: var(--accent-lime);
+}
+
 :root[data-theme='dark'] .prose th {
   background: var(--bg-elevated);
   color: var(--text-primary);
 }
 
 :root[data-theme='dark'] .prose .callout-break {
-  background: rgba(248, 113, 113, 0.08);
-  border-color: rgba(248, 113, 113, 0.32);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
 }
 
 :root[data-theme='dark'] .prose .callout-tag {
   color: #fca5a5;
+}
+
+:root[data-theme='dark'] .prose .cheat-list li {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+:root[data-theme='dark'] .prose .cheat-list strong {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--accent-lime);
 }
 
 :root[data-theme='dark'] .prose .desk-pick-link,
@@ -1388,15 +1396,15 @@ mark {
 :root[data-theme='dark'] .bento-card.is-mockkaro-featured,
 :root[data-theme='dark'] .typekaro-shell,
 :root[data-theme='dark'] .mockaro-shell {
-  background: #141413 !important;
-  border-color: var(--accent-lime) !important;
-  box-shadow: 0 3px 0 rgba(252, 232, 98, 0.4), 0 14px 32px rgba(0, 0, 0, 0.55) !important;
+  background: var(--bg-surface) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--tactile-shadow) !important;
 }
 
 :root[data-theme='dark'] .mk-spec-bento,
 :root[data-theme='dark'] .mk-spec-cell,
 :root[data-theme='dark'] .mk-spotlight-desc strong {
-  background: #1b1a17 !important;
+  background: var(--bg-elevated) !important;
   border-color: var(--border-subtle) !important;
   color: var(--text-primary) !important;
 }
@@ -1408,11 +1416,11 @@ mark {
 :root[data-theme='dark'] .filter-btn.active {
   background: var(--accent-lime);
   border-color: var(--accent-lime);
-  color: #141413;
+  color: #0c0f0d;
 }
 
 :root[data-theme='dark'] .mobile-quickbar {
-  background: rgba(11, 11, 10, 0.94);
+  background: rgba(12, 15, 13, 0.94);
   border-top-color: var(--border-subtle);
 }
 
@@ -1425,5 +1433,5 @@ mark {
 :root[data-theme='dark'] .mq-pill-lime {
   background: var(--accent-lime);
   border-color: var(--accent-lime);
-  color: #141413;
+  color: #0c0f0d;
 }

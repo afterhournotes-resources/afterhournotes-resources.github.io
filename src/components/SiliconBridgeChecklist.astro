@@ -375,10 +375,10 @@ bool isLittleEndian = (*(unsigned char *)&num == 1); // safe char* alias`,
   .sb-shell {
     margin: 1.4rem 0 2.4rem;
     padding: 1.4rem;
-    background: #fffef4;
-    border: 1.5px solid #141413;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+    box-shadow: var(--tactile-shadow);
   }
 
   .sb-head-top {
@@ -627,20 +627,20 @@ bool isLittleEndian = (*(unsigned char *)&num == 1); // safe char* alias`,
 
   /* Dark mode parity */
   :global(html[data-theme='dark']) .sb-shell {
-    background: #141413;
-    border-color: var(--accent-lime);
-    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--tactile-shadow);
   }
 
   :global(html[data-theme='dark']) .sb-bar-fill,
   :global(html[data-theme='dark']) .sb-fbtn.active {
     background: var(--accent-lime);
     border-color: var(--accent-lime);
-    color: #141413;
+    color: #0c0f0d;
   }
 
   :global(html[data-theme='dark']) .sb-item.is-done {
-    background: rgba(252, 232, 98, 0.08);
+    background: rgba(212, 242, 106, 0.08);
     border-color: var(--accent-lime);
   }
 

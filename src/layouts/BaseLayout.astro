@@ -38,7 +38,7 @@ const trackApiUrl = (
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="theme-color" content="#0c0f0d" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,10 +50,10 @@ const trackApiUrl = (
       (function () {
         try {
           var saved = localStorage.getItem('ahn_theme');
-          if (saved === 'dark' || saved === 'light') {
-            document.documentElement.dataset.theme = saved;
-          }
-        } catch (e) {}
+          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
       })();
     </script>
   </head>
@@ -65,17 +65,16 @@ const trackApiUrl = (
             <img src="/assets/brand-icon.jpg" alt="@after_hour.notes logo" />
           </span>
           <span>@after_hour.notes</span>
-          <span class="brand-tag">student-hub</span>
         </a>
 
         <nav class="header-nav" aria-label="Primary">
-          <a href="/ppo" class="nav-mockkaro">💼 2027 PPOs</a>
-          <a href="/roadmap" class="nav-link">🚀 2027 Roadmaps</a>
-          <a href="/typekaro" class="nav-link">⌨ TypeKaro</a>
-          <a href="/mockkaro" class="nav-link">⌘ MockKaro</a>
-          <a href="/#guides" class="nav-link">All Resources</a>
-          <button type="button" class="theme-toggle-btn" id="site-theme-toggle" aria-label="Toggle dark mode">
-            ☾ Dark
+          <a href="/ppo" class="nav-mockkaro">2027 PPOs</a>
+          <a href="/roadmap" class="nav-link">2027 Roadmaps</a>
+          <a href="/typekaro" class="nav-link">TypeKaro</a>
+          <a href="/mockkaro" class="nav-link">MockKaro</a>
+          <a href="/#guides" class="nav-link">Index</a>
+          <button type="button" class="theme-toggle-btn" id="site-theme-toggle" aria-label="Toggle light or dark mode">
+            ☀ Light
           </button>
           <a
             href="https://www.instagram.com/after_hour.notes/"
@@ -83,17 +82,17 @@ const trackApiUrl = (
             rel="noopener noreferrer"
             class="nav-cta"
           >
-            <span>Follow IG</span>
+            <span>Follow</span>
           </a>
         </nav>
       </div>
 
       <nav class="mobile-quickbar" aria-label="Mobile quick links">
-        <a href="/ppo" class="mq-pill mq-pill-lime">💼 2027 PPOs</a>
-        <a href="/roadmap" class="mq-pill">🚀 Roadmaps</a>
-        <a href="/typekaro" class="mq-pill">⌨ TypeKaro</a>
-        <a href="/mockkaro" class="mq-pill">⌘ MockKaro</a>
-        <button type="button" class="mq-pill theme-toggle-btn-sm" id="mobile-theme-toggle">☾ Dark</button>
+        <a href="/ppo" class="mq-pill mq-pill-lime">2027 PPOs</a>
+        <a href="/roadmap" class="mq-pill">Roadmaps</a>
+        <a href="/typekaro" class="mq-pill">TypeKaro</a>
+        <a href="/mockkaro" class="mq-pill">MockKaro</a>
+        <button type="button" class="mq-pill theme-toggle-btn-sm" id="mobile-theme-toggle">☀ Light</button>
       </nav>
     </header>
 

@@ -2297,10 +2297,10 @@ RETURN ONLY VALID JSON:
   .typekaro-shell {
     margin: 1.4rem 0 2.4rem;
     padding: 1.45rem;
-    background: #fffef4;
-    border: 1.5px solid #141413;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+    box-shadow: var(--tactile-shadow);
   }
 
   .typekaro-brand-row {
@@ -2693,7 +2693,7 @@ RETURN ONLY VALID JSON:
 
   .tk-coach-box {
     margin-top: auto;
-    background: #fffef4;
+    background: var(--bg-elevated);
     border: 1px dashed var(--border-strong);
     border-radius: var(--radius-sm);
     padding: 0.75rem 0.85rem;
@@ -2704,7 +2704,7 @@ RETURN ONLY VALID JSON:
 
   .tk-coach-box strong {
     display: block;
-    color: #141413;
+    color: var(--text-primary);
     font-size: 0.76rem;
     font-family: var(--font-mono);
     text-transform: uppercase;
@@ -3205,7 +3205,7 @@ RETURN ONLY VALID JSON:
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    background: #fffef4;
+    background: var(--bg-canvas);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     padding: 0.8rem;
@@ -3529,8 +3529,8 @@ RETURN ONLY VALID JSON:
   :global(.tk-tl-seg.seg-v-silent) { background: #d6d3c9; }
 
   .tk-decouple-card {
-    background: #fffef4;
-    border: 1.5px solid #141413;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     padding: 1.1rem;
     margin-bottom: 1rem;
@@ -3548,7 +3548,7 @@ RETURN ONLY VALID JSON:
     font-family: var(--font-serif);
     font-weight: 400;
     font-size: clamp(1.7rem, 3vw, 2.3rem);
-    color: #141413;
+    color: var(--text-primary);
   }
 
   .tk-dc-badge {
