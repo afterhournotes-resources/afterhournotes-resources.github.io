@@ -1,0 +1,1292 @@
+---
+interface PortalLink {
+  id: string;
+  company: string;
+  portalLabel: string;
+  url: string;
+  wave: 'jan-feb' | 'may-jun' | 'jul-aug' | 'sep-nov';
+  waveLabel: string;
+  bucket: 'product' | 'enterprise' | 'startup';
+  tier2Friendly?: boolean;
+  stipend: string;
+  roles: string;
+  note: string;
+}
+
+interface HiringWave {
+  id: string;
+  window: string;
+  badge: string;
+  companies: string;
+  stipend: string;
+  roles: string;
+  strategy: string;
+}
+
+const portals: PortalLink[] = [
+  // Challenge & Peak / Off-Campus Gateways
+  {
+    id: 'p-amazon-uta',
+    company: 'Amazon (University Talent)',
+    portalLabel: 'amazon.jobs · University Talent',
+    url: 'https://www.amazon.jobs/content/en/teams/amazon-university-talent-acquisition',
+    wave: 'jan-feb',
+    waveLabel: 'Jan–Feb & Jul–Aug 2027',
+    bucket: 'product',
+    tier2Friendly: true,
+    stipend: '₹80K–₹1.1L/mo',
+    roles: 'SDE Intern (6-mo & Summer), Applied Scientist',
+    note: 'Open off-campus requisitions close fast once OA caps fill—apply within 24–48 hrs.',
+  },
+  {
+    id: 'p-microsoft',
+    company: 'Microsoft',
+    portalLabel: 'careers.microsoft.com/students',
+    url: 'https://careers.microsoft.com/v2/global/en/students.html',
+    wave: 'jul-aug',
+    waveLabel: 'Jan–Feb & Jul–Aug 2027',
+    bucket: 'product',
+    stipend: '₹80K–₹1.25L/mo',
+    roles: 'SWE Intern, Data & Applied Scientist Intern',
+    note: 'Strong PPO conversion; keep Workday/Microsoft career profile alerts active.',
+  },
+  {
+    id: 'p-flipkart',
+    company: 'Flipkart Careers + GRiD 9.0',
+    portalLabel: 'flipkartcareers.com',
+    url: 'https://www.flipkartcareers.com',
+    wave: 'may-jun',
+    waveLabel: 'Jan–Feb & Jun 2027 (GRiD)',
+    bucket: 'product',
+    tier2Friendly: true,
+    stipend: '₹50K–₹1.0L/mo',
+    roles: 'SDE Intern, AI Engineering, Data Science',
+    note: 'GRiD is borderless across all India colleges (3rd-yr summer, 4th-yr winter/FTE).',
+  },
+  {
+    id: 'p-flipkart-grid-unstop',
+    company: 'Flipkart GRiD Registration Hub',
+    portalLabel: 'unstop.com · Flipkart GRiD',
+    url: 'https://unstop.com',
+    wave: 'may-jun',
+    waveLabel: 'May – Jun 2027 (Expected)',
+    bucket: 'product',
+    tier2Friendly: true,
+    stipend: 'Competitive Product Stipend + PPI',
+    roles: 'Software Dev, AI Engineering, Data Science Tracks',
+    note: 'Borderless engineering challenge—open to every B.Tech/M.Tech college across India.',
+  },
+  {
+    id: 'p-swiggy',
+    company: 'Swiggy',
+    portalLabel: 'careers.swiggy.in',
+    url: 'https://careers.swiggy.in',
+    wave: 'jan-feb',
+    waveLabel: 'Jan–Feb & Sep–Nov 2027',
+    bucket: 'product',
+    stipend: '₹35K–₹60K/mo',
+    roles: 'SDE Intern, Backend, Data Science, 6-mo Co-op',
+    note: 'Both summer interns and winter 6-month co-ops hire heavily via direct career listings.',
+  },
+  {
+    id: 'p-zomato',
+    company: 'Zomato (Eternal)',
+    portalLabel: 'zomato.com/careers',
+    url: 'https://www.zomato.com/careers',
+    wave: 'jan-feb',
+    waveLabel: 'Jan – Feb 2027',
+    bucket: 'product',
+    stipend: '₹40K–₹60K/mo',
+    roles: 'SDE, Backend, AI/GenAI Product Engineering',
+    note: 'Prioritizes deployed production builds & strong API/DB problem solving.',
+  },
+  {
+    id: 'p-razorpay',
+    company: 'Razorpay',
+    portalLabel: 'razorpay.com/jobs',
+    url: 'https://razorpay.com/jobs',
+    wave: 'jan-feb',
+    waveLabel: 'Jan – Feb 2027',
+    bucket: 'product',
+    stipend: '₹35K–₹55K/mo',
+    roles: 'Backend, SDE, Platform & Payments Intern',
+    note: 'Strong 6-month & summer PPO path; high weight on clean backend reliability.',
+  },
+  {
+    id: 'p-groww',
+    company: 'Groww',
+    portalLabel: 'groww.in/careers',
+    url: 'https://groww.in/careers',
+    wave: 'jan-feb',
+    waveLabel: 'Jan – Feb 2027',
+    bucket: 'product',
+    stipend: '₹35K–₹60K/mo',
+    roles: 'SDE, Backend, Data Engineering Intern',
+    note: 'Looks for ownership mindset, clean Concurrency/SQL basics, and real side projects.',
+  },
+  {
+    id: 'p-freshworks',
+    company: 'Freshworks',
+    portalLabel: 'freshworks.com/company/careers',
+    url: 'https://www.freshworks.com/company/careers',
+    wave: 'jan-feb',
+    waveLabel: 'Jan – Feb 2027 (Rolling)',
+    bucket: 'startup',
+    tier2Friendly: true,
+    stipend: '₹25K–₹45K/mo',
+    roles: 'Software Engineer, SaaS Backend, AI Workflows',
+    note: 'Actively hires off-campus across Tier-2/3 colleges with strong PPO conversion.',
+  },
+  {
+    id: 'p-phonepe',
+    company: 'PhonePe',
+    portalLabel: 'phonepe.com/careers',
+    url: 'https://www.phonepe.com/careers',
+    wave: 'jan-feb',
+    waveLabel: 'Jan – Feb 2027',
+    bucket: 'product',
+    stipend: '₹40K–₹65K/mo',
+    roles: 'SDE Intern, Distributed Backend, Data Engineering',
+    note: 'Requisitions close quickly after screening caps fill—apply directly within 24–48 hrs.',
+  },
+  {
+    id: 'p-meesho',
+    company: 'Meesho',
+    portalLabel: 'meesho.io/jobs',
+    url: 'https://www.meesho.io/jobs',
+    wave: 'jan-feb',
+    waveLabel: 'Jan – Feb 2027',
+    bucket: 'product',
+    stipend: '₹35K–₹55K/mo',
+    roles: 'SDE, ML/AI Intern, Data Analytics',
+    note: 'High-impact scale problems; strong PPO track for winter 6-month interns.',
+  },
+  // Jul–Aug Big Tech & Banks Wave
+  {
+    id: 'p-google',
+    company: 'Google (SWE & STEP)',
+    portalLabel: 'careers.google.com/students',
+    url: 'https://careers.google.com/students/',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027',
+    bucket: 'product',
+    stipend: '₹90K–₹1.25L/mo',
+    roles: 'SWE Intern, STEP Intern (2nd-yr), Data/ML',
+    note: 'Watch exact opening dates for India summer cohort; resume must list graduation month/year.',
+  },
+  {
+    id: 'p-goldman',
+    company: 'Goldman Sachs',
+    portalLabel: 'goldmansachs.com/careers/students',
+    url: 'https://www.goldmansachs.com/careers/students/',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027 (Engineering)',
+    bucket: 'enterprise',
+    tier2Friendly: true,
+    stipend: '₹75K–₹1.1L/mo',
+    roles: 'Summer Analyst (Engineering), Quant/Data',
+    note: 'Engineering Campus Hiring Program opens off-campus with high PPO rate.',
+  },
+  {
+    id: 'p-jpmorgan',
+    company: 'JPMorgan Chase',
+    portalLabel: 'jpmorganchase.com/careers/students',
+    url: 'https://www.jpmorganchase.com/careers/students',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027',
+    bucket: 'enterprise',
+    tier2Friendly: true,
+    stipend: '₹50K–₹85K/mo',
+    roles: 'Software Engineer Program (SEP) Intern, Code for Good',
+    note: 'Code for Good & SEP portals deliver direct summer/winter PPO pipelines.',
+  },
+  {
+    id: 'p-adobe',
+    company: 'Adobe',
+    portalLabel: 'adobe.com/careers/university.html',
+    url: 'https://www.adobe.com/careers/university.html',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027',
+    bucket: 'product',
+    stipend: '₹80K–₹1.1L/mo',
+    roles: 'Product Intern, GenAI Research, SWE Intern',
+    note: 'Apply directly via University Programs & SheCodes/hackathon gateways.',
+  },
+  {
+    id: 'p-uber',
+    company: 'Uber',
+    portalLabel: 'uber.com/careers/teams/emerging-talent',
+    url: 'https://www.uber.com/us/en/careers/teams/emerging-talent/',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027 (+ HackTag)',
+    bucket: 'product',
+    tier2Friendly: true,
+    stipend: '₹90K–₹1.2L/mo',
+    roles: 'SWE Intern, Backend Systems, Applied AI',
+    note: 'Combine direct Emerging Talent portal with Uber HackTag off-campus.',
+  },
+  {
+    id: 'p-linkedin',
+    company: 'LinkedIn',
+    portalLabel: 'careers.linkedin.com/students/Internships',
+    url: 'https://careers.linkedin.com/students/Internships',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027',
+    bucket: 'product',
+    stipend: '₹80K–₹1.15L/mo',
+    roles: 'SWE Intern, Systems, AI/ML Infrastructure',
+    note: 'Open windows are brief—set email alerts and apply in first 24 hours.',
+  },
+  {
+    id: 'p-walmart',
+    company: 'Walmart Global Tech',
+    portalLabel: 'careers.walmart.com/students',
+    url: 'https://careers.walmart.com/students',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027 (+ CodeHers)',
+    bucket: 'enterprise',
+    tier2Friendly: true,
+    stipend: '₹60K–₹90K/mo',
+    roles: 'SDE Intern, Data Engineering, AI Platform',
+    note: 'Active off-campus product recruiter across India engineering campuses.',
+  },
+  {
+    id: 'p-oracle',
+    company: 'Oracle',
+    portalLabel: 'oracle.com/corporate/careers/students',
+    url: 'https://www.oracle.com/corporate/careers/students/',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027',
+    bucket: 'enterprise',
+    stipend: '₹45K–₹75K/mo',
+    roles: 'OCI Cloud SWE Intern, Database & AI Systems',
+    note: 'Strong cloud infrastructure & backend internships for 2027 graduates.',
+  },
+  {
+    id: 'p-snowflake',
+    company: 'Snowflake',
+    portalLabel: 'careers.snowflake.com',
+    url: 'https://careers.snowflake.com/',
+    wave: 'jul-aug',
+    waveLabel: 'Jul – Aug 2027',
+    bucket: 'product',
+    stipend: '₹70K–₹1.2L/mo',
+    roles: 'SWE Intern, Core Data/SQL & AI Engineering',
+    note: 'Values systems fundamentals, distributed data structures, and clean C++/Java/Python.',
+  },
+  // Sep–Nov Unicorns, SaaS & Off-Campus PPO Gateways
+  {
+    id: 'p-atlassian',
+    company: 'Atlassian',
+    portalLabel: 'atlassian.com/company/careers/early-careers',
+    url: 'https://www.atlassian.com/company/careers/early-careers',
+    wave: 'sep-nov',
+    waveLabel: 'Sep – Nov 2027',
+    bucket: 'product',
+    stipend: '₹75K–₹1.1L/mo',
+    roles: 'SWE Intern, Cloud Platform & AI Product',
+    note: 'High PPO rate; emphasis on clean modular code & collaborative system design.',
+  },
+  {
+    id: 'p-cred',
+    company: 'CRED',
+    portalLabel: 'careers.cred.club',
+    url: 'https://careers.cred.club',
+    wave: 'sep-nov',
+    waveLabel: 'Sep – Nov 2027',
+    bucket: 'startup',
+    stipend: '₹45K–₹75K/mo',
+    roles: 'Backend, Frontend/AI Product, Winter 6-mo Co-op',
+    note: 'Loves high-craft shipped products without login walls in resume links.',
+  },
+  {
+    id: 'p-zoho',
+    company: 'Zoho Corp (Tier-2/3 Gateway)',
+    portalLabel: 'careers.zohocorp.com',
+    url: 'https://careers.zohocorp.com',
+    wave: 'sep-nov',
+    waveLabel: 'Rolling Off-Campus',
+    bucket: 'startup',
+    tier2Friendly: true,
+    stipend: '₹20K–₹35K/mo + High PPO',
+    roles: 'Software Developer, C/Java/Python Systems',
+    note: 'Top Tier-2/3 friendly product recruiter—values raw problem solving over college tag.',
+  },
+  {
+    id: 'p-hackwithinfy',
+    company: 'Infosys HackWithInfy',
+    portalLabel: 'infosys.com/careers/hackwithinfy.html',
+    url: 'https://www.infosys.com/careers/hackwithinfy.html',
+    wave: 'sep-nov',
+    waveLabel: 'Annual National Drive',
+    bucket: 'enterprise',
+    tier2Friendly: true,
+    stipend: 'SP / DSE PPI & PPO Track',
+    roles: 'Specialist Programmer (SP) & DSE Tracks',
+    note: 'Borderless national coding gateway independent of campus placement tier.',
+  },
+];
+
+const hiringWaves: HiringWave[] = [
+  {
+    id: 'jan-feb',
+    window: 'Jan – Feb 2027 · PEAK WAVE',
+    badge: '₹25K–₹60K/mo (Product) · ₹10K–₹40K/mo (Startups)',
+    companies:
+      'Amazon, Microsoft, Flipkart, Swiggy, Zomato, Razorpay, Groww, Freshworks, PhonePe, Meesho + funded startups',
+    stipend: '₹25K–₹60K/mo product · ₹10K–₹40K/mo startups',
+    roles: 'SDE, Backend, AI/GenAI, Data Engineering',
+    strategy: 'Largest volume of direct startup + product openings. Apply within 24–48 hours on official portals before screening caps fill.',
+  },
+  {
+    id: 'may-jun',
+    window: 'May – Jun 2027 · CHALLENGE WAVE',
+    badge: 'Borderless · All India Colleges',
+    companies: 'Flipkart GRiD 9.0 (expected June 2027 based on prior cycles) + National Hackathons',
+    stipend: 'Competitive product stipend + Direct PPI/PPO',
+    roles: 'Software Dev, AI Engineering, Data Science tracks (open to all colleges)',
+    strategy: 'Best equalizer for Tier-2/3 students: 3rd-year summer internships & 4th-year winter/FTE shortlists regardless of college placement cell.',
+  },
+  {
+    id: 'jul-aug',
+    window: 'Jul – Aug 2027 · BIG TECH & BANKS',
+    badge: '₹40K–₹1.2L/mo · Highest PPO Tier',
+    companies:
+      'Google (SWE & STEP), Microsoft, Amazon, Goldman Sachs, JPMorgan, Adobe, Uber, LinkedIn, Walmart Labs, Oracle, Snowflake',
+    stipend: '₹40K–₹1.2L/mo',
+    roles: 'Summer Analyst, SWE Intern, AI/ML & Data Intern',
+    strategy: 'Peak Big Tech & Investment Bank university portals open 6–8 months before joining. Keep 1–2 deployed builds + graduation year in header ready.',
+  },
+  {
+    id: 'sep-nov',
+    window: 'Sep – Nov 2027 · UNICORNS & 6-MO CO-OPS',
+    badge: '₹40K–₹75K+/mo · Winter Conversion',
+    companies: 'Atlassian, CRED, Swiggy + winter 6-month co-ops (plus rolling Zoho / Freshworks off-campus)',
+    stipend: '₹40K–₹75K+/mo',
+    roles: 'Winter / 6-month SDE & Product Engineering',
+    strategy: '6-month co-ops convert into full-time PPOs faster than short summer batches. Target funded AI/SaaS startups here if missed summer wave.',
+  },
+];
+---
+
+<section class="ppo-shell" id="ppo-tracker" aria-label="2027 Internship PPO Tracker & Hiring Wave Calendar">
+  <!-- Header + 2-Tab Navigation -->
+  <div class="ppo-top">
+    <div class="ppo-top-meta">
+      <span class="pill pill-lime">2027 INTERNSHIPS · OFFICIAL PORTALS ONLY</span>
+      <span class="ppo-updated-pill">NO 3RD-PARTY SPAM LINKS</span>
+    </div>
+    <h2>Apply Before Seats Close: 2027 PPO Portals &amp; Wave Calendar</h2>
+    <p class="ppo-lead">
+      Most 2027 internships open <strong>4 to 8 months before joining</strong> across predictable waves—Workday, Greenhouse aur Lever portals screening caps fill hote hi band ho jaate hain. Direct official career portals niche <strong>Tab 01</strong> mein hain aur monthly calendar + shortlist rules <strong>Tab 02</strong> mein.
+    </p>
+
+    <div class="ppo-tabs" role="tablist" aria-label="2027 Internship Tracker Views">
+      <button type="button" role="tab" class="ppo-tab active" data-tab="portals" aria-selected="true">
+        <span class="tab-kicker">TAB 01</span>
+        <strong>Live PPO Links – Updated Weekly</strong>
+      </button>
+      <button type="button" role="tab" class="ppo-tab" data-tab="calendar" aria-selected="false">
+        <span class="tab-kicker">TAB 02</span>
+        <strong>2027 Wave Calendar &amp; Rules</strong>
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 01: LIVE PPO LINKS + 30-APP PORTFOLIO TRACKER -->
+  <div class="ppo-panel" id="panel-portals" data-panel="portals">
+    <!-- 30-Application Portfolio Split Tracker -->
+    <div class="split-meter-card">
+      <div class="split-meter-head">
+        <div>
+          <span class="tk-pane-kicker">RULE #2 · 30-APPLICATION PORTFOLIO SPLIT TRACKER</span>
+          <h3>Tick Companies As You Apply Direct (Saved Locally)</h3>
+        </div>
+        <div class="split-actions">
+          <span class="split-total-pill" id="split-total-pill">0 / 30 TARGET APPLIED</span>
+          <button type="button" class="ppo-reset-btn" id="ppo-reset-btn">Reset Applied</button>
+        </div>
+      </div>
+
+      <div class="split-bars-grid">
+        <div class="split-bucket">
+          <div class="split-bucket-label">
+            <span>Product Companies (Goal: 8–12)</span>
+            <strong id="cnt-product">0 / 12</strong>
+          </div>
+          <div class="split-track"><div class="split-fill" id="bar-product" style="width:0%"></div></div>
+        </div>
+        <div class="split-bucket">
+          <div class="split-bucket-label">
+            <span>Enterprise / Banks / Drives (Goal: 5+)</span>
+            <strong id="cnt-enterprise">0 / 5</strong>
+          </div>
+          <div class="split-track"><div class="split-fill" id="bar-enterprise" style="width:0%"></div></div>
+        </div>
+        <div class="split-bucket">
+          <div class="split-bucket-label">
+            <span>Funded SaaS &amp; Startups (Goal: 10–15)</span>
+            <strong id="cnt-startup">0 / 10</strong>
+          </div>
+          <div class="split-track"><div class="split-fill" id="bar-startup" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="ppo-filters-bar">
+      <div class="ppo-chip-group" role="group" aria-label="Filter official portals">
+        <button type="button" class="ppo-fbtn active" data-filter="all">All ({portals.length})</button>
+        <button type="button" class="ppo-fbtn" data-filter="jan-feb">Jan–Feb Peak</button>
+        <button type="button" class="ppo-fbtn" data-filter="may-jun">May–Jun Challenge</button>
+        <button type="button" class="ppo-fbtn" data-filter="jul-aug">Jul–Aug Big Tech</button>
+        <button type="button" class="ppo-fbtn" data-filter="sep-nov">Sep–Nov Co-ops</button>
+        <button type="button" class="ppo-fbtn" data-filter="tier2">Tier-2/3 Off-Campus</button>
+      </div>
+      <input
+        type="search"
+        id="ppo-search"
+        class="ppo-search"
+        placeholder="Search company or role (e.g. Amazon, GRiD, AI, Zoho)..."
+        aria-label="Search official company portals"
+      />
+    </div>
+
+    <!-- Direct Official Links Grid -->
+    <div class="portal-grid" id="portal-grid">
+      {
+        portals.map((p) => (
+          <article
+            class="portal-card"
+            data-id={p.id}
+            data-wave={p.wave}
+            data-bucket={p.bucket}
+            data-tier2={p.tier2Friendly ? 'yes' : 'no'}
+            data-search={`${p.company} ${p.roles} ${p.waveLabel} ${p.note} ${p.portalLabel}`.toLowerCase()}
+          >
+            <div class="portal-card-top">
+              <label class="portal-check-wrap" title="Mark as Applied">
+                <input
+                  type="checkbox"
+                  class="portal-cb"
+                  data-id={p.id}
+                  data-bucket={p.bucket}
+                />
+                <span class="portal-check-box" aria-hidden="true">✓</span>
+              </label>
+
+              <div class="portal-title-wrap">
+                <div class="portal-badges">
+                  <span class="portal-wave-tag">{p.waveLabel}</span>
+                  {p.tier2Friendly && <span class="portal-t2-tag">TIER-2/3 FRIENDLY</span>}
+                </div>
+                <h4>{p.company}</h4>
+              </div>
+
+              <span class="portal-stipend">{p.stipend}</span>
+            </div>
+
+            <p class="portal-roles"><strong>Roles:</strong> {p.roles}</p>
+            <p class="portal-note">{p.note}</p>
+
+            <div class="portal-foot">
+              <span class="portal-domain">{p.portalLabel}</span>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portal-go-btn"
+              >
+                Apply Official ↗
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- TAB 02: 2027 WAVE CALENDAR + TIER-2/3 GATEWAYS + 3 SHORTLIST RULES -->
+  <div class="ppo-panel" id="panel-calendar" data-panel="calendar" hidden>
+    <div class="wave-grid">
+      {
+        hiringWaves.map((w) => (
+          <article class="wave-card">
+            <div class="wave-card-top">
+              <span class="wave-window">{w.window}</span>
+              <span class="wave-stipend-pill">{w.stipend}</span>
+            </div>
+            <p class="wave-companies"><strong>Companies Known for Strong PPOs:</strong> {w.companies}</p>
+            <p class="wave-roles"><strong>Target Roles:</strong> {w.roles}</p>
+            <p class="wave-strategy">{w.strategy}</p>
+            <button
+              type="button"
+              class="wave-jump-btn"
+              data-jump-wave={w.id}
+            >
+              Open Direct Portal Links for This Wave →
+            </button>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Tier-2/3 Friendly & What to Skip Split -->
+    <div class="gateway-split">
+      <div class="gateway-box">
+        <span class="tk-pane-kicker">OFF-CAMPUS &amp; TIER-2/3 FRIENDLY PPO GATEWAYS</span>
+        <h3>No Big Tech on Campus? Target These Directly</h3>
+        <ul class="gateway-list">
+          <li>
+            <strong>Borderless Engineering Challenges:</strong> <strong>Flipkart GRiD</strong> (open to every B.Tech/M.Tech college across India—shortlists 3rd-year students for summer internships and 4th-year students for winter internships/FTEs) &amp; <strong>Infosys HackWithInfy</strong>.
+          </li>
+          <li>
+            <strong>Off-Campus Product Recruiters:</strong> <strong>Zoho</strong>, <strong>Freshworks</strong>, <strong>Walmart Labs</strong>, <strong>Amazon University Talent Acquisition</strong>, and funded SaaS/AI startups (convert faster than legacy enterprises).
+          </li>
+        </ul>
+      </div>
+
+      <div class="gateway-box gateway-warn">
+        <span class="tk-pane-kicker">WARNING · WHAT TO SKIP FOR PPOS</span>
+        <h3>Avoid Low-PPO Summer Traps</h3>
+        <p>
+          Short <strong>4–8 week college-run summer batches</strong> and <strong>unpaid third-party training programs</strong> carry very low real PPO potential compared to <strong>8–16 week product summer internships</strong> or <strong>6-month final-year co-ops</strong>. Invest that time into building 1–2 deployed projects and applying inside the 4 official hiring waves above.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 Shortlist Rules -->
+    <div class="rules-three-grid">
+      <div class="rule-card">
+        <span class="rule-num">RULE 01</span>
+        <h4>Apply Within 24–48 Hours on Official Portals</h4>
+        <p>University requisitions on Workday, Greenhouse, and Lever close immediately when screening caps fill—never depend on third-party forwarding links.</p>
+      </div>
+      <div class="rule-card">
+        <span class="rule-num">RULE 02</span>
+        <h4>Use a 30-Application Portfolio Split</h4>
+        <p>Apply selectively across <strong>8–12 product companies</strong>, <strong>5+ service/enterprise drives</strong>, and <strong>10–15 funded startups</strong> instead of spamming 200 random forms.</p>
+      </div>
+      <div class="rule-card">
+        <span class="rule-num">RULE 03</span>
+        <h4>Lead With 1–2 Deployed Builds + Grad Year</h4>
+        <p>Put expected graduation month/year in your degree header and link live demos that open with zero sign-up walls—AI, RAG/Agentic &amp; data roles lead 2027 hiring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const APPLIED_KEY = 'ahn_2027_ppo_applied_v1';
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.ppo-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.ppo-panel'));
+  const portalCards = Array.from(document.querySelectorAll<HTMLElement>('.portal-card'));
+  const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.portal-cb'));
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.ppo-fbtn'));
+  const searchInput = document.getElementById('ppo-search') as HTMLInputElement | null;
+
+  let activeFilter = 'all';
+
+  function switchTab(tabKey: string) {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === tabKey;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach((p) => {
+      p.hidden = p.dataset.panel !== tabKey;
+    });
+  }
+
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => {
+      const key = t.dataset.tab || 'portals';
+      switchTab(key);
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('tab', key);
+        window.history.replaceState({}, '', u.toString());
+      } catch {}
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-jump-wave]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const w = btn.dataset.jumpWave || 'all';
+      switchTab('portals');
+      setFilter(w);
+      document.getElementById('ppo-tracker')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  try {
+    const qp = new URLSearchParams(window.location.search).get('tab');
+    if (qp === 'calendar' || qp === 'portals') switchTab(qp);
+  } catch {}
+
+  function setFilter(next: string) {
+    activeFilter = next;
+    filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === next));
+    applyPortalFilters();
+  }
+
+  function applyPortalFilters() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    portalCards.forEach((card) => {
+      const wave = card.dataset.wave || '';
+      const t2 = card.dataset.tier2 === 'yes';
+      const hay = card.dataset.search || '';
+
+      let matchCat = true;
+      if (activeFilter === 'tier2') matchCat = t2;
+      else if (activeFilter !== 'all') matchCat = wave === activeFilter;
+
+      const matchSearch = !q || hay.includes(q);
+      card.style.display = matchCat && matchSearch ? 'flex' : 'none';
+    });
+  }
+
+  filterBtns.forEach((b) => {
+    b.addEventListener('click', () => setFilter(b.dataset.filter || 'all'));
+  });
+  searchInput?.addEventListener('input', applyPortalFilters);
+
+  // Portfolio Split Tracker (localStorage)
+  function loadApplied(): Set<string> {
+    try {
+      const raw = localStorage.getItem(APPLIED_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveApplied(set: Set<string>) {
+    try {
+      localStorage.setItem(APPLIED_KEY, JSON.stringify(Array.from(set)));
+    } catch {}
+  }
+
+  const appliedSet = loadApplied();
+
+  function refreshPortfolioMeter() {
+    const counts: Record<string, number> = { product: 0, enterprise: 0, startup: 0 };
+    let total = 0;
+
+    checkboxes.forEach((cb) => {
+      const id = cb.dataset.id || '';
+      const b = cb.dataset.bucket || 'product';
+      const checked = appliedSet.has(id);
+      cb.checked = checked;
+      cb.closest('.portal-card')?.classList.toggle('is-applied', checked);
+      if (checked) {
+        total++;
+        counts[b] = (counts[b] || 0) + 1;
+      }
+    });
+
+    const totalEl = document.getElementById('split-total-pill');
+    if (totalEl) totalEl.textContent = `${total} / 30 TARGET APPLIED`;
+
+    const targets: Record<string, number> = { product: 12, enterprise: 5, startup: 10 };
+    (['product', 'enterprise', 'startup'] as const).forEach((k) => {
+      const cEl = document.getElementById(`cnt-${k}`);
+      const bEl = document.getElementById(`bar-${k}`) as HTMLElement | null;
+      const cur = counts[k] || 0;
+      const tgt = targets[k];
+      if (cEl) cEl.textContent = `${cur} / ${tgt}`;
+      if (bEl) bEl.style.width = `${Math.min(100, Math.round((cur / tgt) * 100))}%`;
+    });
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.id || '';
+      if (cb.checked) appliedSet.add(id);
+      else appliedSet.delete(id);
+      saveApplied(appliedSet);
+      refreshPortfolioMeter();
+    });
+  });
+
+  document.getElementById('ppo-reset-btn')?.addEventListener('click', () => {
+    appliedSet.clear();
+    saveApplied(appliedSet);
+    refreshPortfolioMeter();
+  });
+
+  refreshPortfolioMeter();
+</script>
+
+<style>
+  .ppo-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.4rem;
+    background: #fffef4;
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 3px 0 #141413, 0 14px 32px rgba(20, 20, 18, 0.06);
+  }
+
+  .ppo-top-meta,
+  .split-meter-head,
+  .wave-card-top,
+  .portal-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .ppo-updated-pill,
+  .split-total-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    background: #141413;
+    color: var(--accent-lime);
+  }
+
+  .ppo-top h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0.6rem 0 0.35rem;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.15;
+  }
+
+  .ppo-lead {
+    margin: 0 0 1rem;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+
+  /* 2-Tab Navigation */
+  .ppo-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .ppo-tab {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: all 0.14s ease;
+  }
+
+  .ppo-tab:hover {
+    border-color: #141413;
+  }
+
+  .ppo-tab.active {
+    background: #141413;
+    border-color: #141413;
+    color: #ffffff;
+    box-shadow: 0 3px 0 var(--accent-lime);
+  }
+
+  .tab-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .ppo-tab.active .tab-kicker {
+    color: var(--accent-lime);
+  }
+
+  .ppo-tab strong {
+    font-size: 0.96rem;
+  }
+
+  .ppo-panel[hidden] {
+    display: none;
+  }
+
+  /* 30-App Portfolio Meter */
+  .split-meter-card {
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .tk-pane-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .split-meter-head h3 {
+    margin: 0.18rem 0 0;
+    font-size: 1rem;
+    font-family: var(--font-sans);
+  }
+
+  .split-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ppo-reset-btn {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .split-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .split-bucket-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+    color: var(--text-secondary);
+  }
+
+  .split-bucket-label strong {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+
+  .split-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .split-fill {
+    height: 100%;
+    background: #141413;
+    transition: width 0.2s ease;
+  }
+
+  /* Filters */
+  .ppo-filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .ppo-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .ppo-fbtn {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.36rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .ppo-fbtn.active {
+    background: #141413;
+    border-color: #141413;
+    color: #ffffff;
+  }
+
+  .ppo-search {
+    min-width: 240px;
+    flex: 1;
+    max-width: 340px;
+    padding: 0.48rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+  }
+
+  /* Portal Cards */
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .portal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+  }
+
+  .portal-card.is-applied {
+    background: #f7fde8;
+    border-color: #16a34a;
+  }
+
+  .portal-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .portal-check-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-top: 0.12rem;
+    cursor: pointer;
+  }
+
+  .portal-cb {
+    position: absolute;
+    opacity: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .portal-check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid #141413;
+    background: var(--bg-canvas);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: transparent;
+  }
+
+  .portal-cb:checked + .portal-check-box {
+    background: var(--accent-lime);
+    color: #141413;
+  }
+
+  .portal-title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .portal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.22rem;
+  }
+
+  .portal-wave-tag,
+  .portal-t2-tag,
+  .portal-stipend,
+  .portal-domain {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .portal-wave-tag {
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .portal-t2-tag {
+    padding: 0.08rem 0.38rem;
+    border-radius: 4px;
+    background: var(--accent-lime);
+    color: #141413;
+  }
+
+  .portal-title-wrap h4 {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+  }
+
+  .portal-stipend {
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .portal-roles,
+  .portal-note {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .portal-foot {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border-subtle);
+  }
+
+  .portal-domain {
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 58%;
+  }
+
+  .portal-go-btn {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    background: #141413;
+    color: var(--accent-lime);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* TAB 02: Wave Calendar & Rules */
+  .wave-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .wave-card {
+    background: var(--bg-surface);
+    border: 1.5px solid #141413;
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .wave-window {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #141413;
+    background: var(--accent-lime);
+    padding: 0.16rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .wave-stipend-pill {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .wave-companies,
+  .wave-roles,
+  .wave-strategy {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: var(--text-secondary);
+  }
+
+  .wave-jump-btn {
+    margin-top: auto;
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.38rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid #141413;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .gateway-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .gateway-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+
+  .gateway-warn {
+    border-color: #d97706;
+    background: #fffbeb;
+  }
+
+  .gateway-box h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.25rem;
+  }
+
+  .gateway-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .gateway-list li + li {
+    margin-top: 0.45rem;
+  }
+
+  .gateway-warn p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .rules-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .rule-card {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.9rem;
+  }
+
+  .rule-num {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .rule-card h4 {
+    margin: 0.25rem 0 0.3rem;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+  }
+
+  .rule-card p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.48;
+  }
+
+  /* Dark Mode */
+  :global(html[data-theme='dark']) .ppo-shell {
+    background: #141413;
+    border-color: var(--accent-lime);
+    box-shadow: 0 3px 0 rgba(252, 232, 98, 0.38), 0 14px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  :global(html[data-theme='dark']) .ppo-tab.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .ppo-tab.active .tab-kicker {
+    color: #3a3a37;
+  }
+
+  :global(html[data-theme='dark']) .split-meter-card,
+  :global(html[data-theme='dark']) .wave-card {
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .split-fill,
+  :global(html[data-theme='dark']) .ppo-fbtn.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .portal-card.is-applied {
+    background: rgba(252, 232, 98, 0.08);
+    border-color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='dark']) .portal-check-box {
+    border-color: var(--border-strong);
+  }
+
+  :global(html[data-theme='dark']) .portal-cb:checked + .portal-check-box,
+  :global(html[data-theme='dark']) .portal-go-btn {
+    background: var(--accent-lime);
+    color: #141413;
+  }
+
+  :global(html[data-theme='dark']) .gateway-warn {
+    background: rgba(217, 119, 6, 0.12);
+    border-color: #d97706;
+  }
+
+  @media (max-width: 860px) {
+    .ppo-shell {
+      padding: 1rem;
+    }
+
+    .ppo-tabs,
+    .split-bars-grid,
+    .portal-grid,
+    .wave-grid,
+    .gateway-split,
+    .rules-three-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ppo-search {
+      max-width: 100%;
+    }
+  }
+</style>

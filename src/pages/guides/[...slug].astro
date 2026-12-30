@@ -16,6 +16,7 @@ import TypeKaro from '../../components/TypeKaro.astro';
 import YDigExplorer from '../../components/YDigExplorer.astro';
 import SiliconBridgeChecklist from '../../components/SiliconBridgeChecklist.astro';
 import AiProductRoadmap from '../../components/AiProductRoadmap.astro';
+import Internship2027Tracker from '../../components/Internship2027Tracker.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -92,6 +93,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === '2027-ppo-internship-tracker' && (
+              <a href="#ppo-tracker" class="jump-pill is-active">
+                💼 2027 PPO Portals & Waves
+              </a>
+            )}
             {guide.id === 'ai-product-engineer-2027-roadmap' && (
               <a href="#ai-roadmap" class="jump-pill is-active">
                 🚀 5 Role Roadmaps (2027)
@@ -145,6 +151,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === '2027-ppo-internship-tracker' && <Internship2027Tracker />}
         {guide.id === 'ai-product-engineer-2027-roadmap' && <AiProductRoadmap />}
         {guide.id === 'silicon-bridge-framework' && <SiliconBridgeChecklist />}
         {guide.id === 'japanese-ydig-10-interview-examples' && <YDigExplorer />}

@@ -63,43 +63,43 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <!-- Right Bento Cell: HIGHLIGHTED Latest Reel Spotlight (5 cols) -->
         <aside class="bento-mockkaro" aria-label="Latest Reel Resource Spotlight">
           <div class="bento-cell-bar mk-spotlight-bar">
-            <span class="mk-featured-tag">LATEST REEL · ALL 5 2027 ROADMAPS</span>
+            <span class="mk-featured-tag">LATEST REEL · 2027 PPO TRACKER</span>
             <span class="cell-index">FIG. 01</span>
           </div>
 
           <div class="mk-spotlight-brand ydig-hero-title">
-            <span class="ydig-wordmark">2027 AI <em>Roadmaps</em></span>
-            <span class="ydig-badge-pill">5 NEW ROLES</span>
+            <span class="ydig-wordmark">2027 PPO <em>Portals</em></span>
+            <span class="ydig-badge-pill">2-TAB TRACKER</span>
           </div>
 
           <p class="mk-spotlight-desc">
-            Stop pre-AI prep. Switch from <strong>Frontend → AI Product, Full Stack → FDE, App → Agentic Architect, DevOps → AI Ops &amp; Data → Applied AI</strong>—with checklists &amp; live AI bug traps.
+            Most 2027 internships open <strong>4–8 months early</strong> across 4 waves. Get <strong>Tab 01 (24 Verified Official Portals + 30-App Split)</strong> &amp; <strong>Tab 02 (Monthly Wave Calendar &amp; Tier-2/3 Gateways)</strong>.
           </p>
 
-          <div class="mk-spec-bento" aria-label="2027 Role Shifts">
+          <div class="mk-spec-bento" aria-label="2027 PPO Tracker Features">
             <div class="mk-spec-cell">
-              <span>FRONTEND / APP</span>
-              <strong>Product + Agentic</strong>
+              <span>TAB 01</span>
+              <strong>Official Links</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>FULL STACK / OPS</span>
-              <strong>FDE + AI Ops</strong>
+              <span>TAB 02</span>
+              <strong>Wave Calendar</strong>
             </div>
             <div class="mk-spec-cell">
-              <span>DATA / SECURITY</span>
-              <strong>Applied + Audits</strong>
+              <span>30-APP RULE</span>
+              <strong>Split Tracker</strong>
             </div>
           </div>
 
-          <a href="/roadmap" class="btn btn-primary mk-launch-btn">
-            Open All 5 2027 Roadmaps →
+          <a href="/ppo" class="btn btn-primary mk-launch-btn">
+            Open 2027 PPO Portals &amp; Calendar →
           </a>
           <div class="tk-companion-bar">
+            <a href="/roadmap" class="tk-companion-item">🚀 <strong>5 AI Roadmaps</strong></a>
+            <span aria-hidden="true">·</span>
             <a href="/typekaro" class="tk-companion-item">⌨ <strong>TypeKaro</strong></a>
             <span aria-hidden="true">·</span>
             <a href="/silicon" class="tk-companion-item">⚡ <strong>Silicon</strong></a>
-            <span aria-hidden="true">·</span>
-            <a href="/ydig" class="tk-companion-item">🔍 <strong>Y-Dig 10</strong></a>
             <span aria-hidden="true">·</span>
             <a href="/mockkaro" class="tk-companion-item">⌘ <strong>MockKaro</strong></a>
           </div>
@@ -146,7 +146,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
           <input
             id="guide-search"
             type="search"
-            placeholder="Search (2027 Roadmap, TypeKaro, Silicon, Y-Dig, MockKaro)..."
+            placeholder="Search (2027 PPOs, Roadmaps, TypeKaro, Silicon, MockKaro)..."
             aria-label="Search Reel resources"
           />
         </div>
@@ -168,24 +168,26 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
       <div class="bento-matrix" id="guides-grid">
         {
           guides.map((guide, index) => {
+            const isPpo = guide.id === '2027-ppo-internship-tracker';
             const isAiRoadmap = guide.id === 'ai-product-engineer-2027-roadmap';
             const isSilicon = guide.id === 'silicon-bridge-framework';
             const isYDig = guide.id === 'japanese-ydig-10-interview-examples';
             const isTypeKaro = guide.id === 'raw-notepad-typekaro';
             const isMockKaro = guide.id === 'january-placement-mockaro-oa';
-            const isFeaturedTool = isAiRoadmap || isSilicon || isYDig || isTypeKaro || isMockKaro;
+            const isFeaturedTool = isPpo || isAiRoadmap || isSilicon || isYDig || isTypeKaro || isMockKaro;
             return (
               <a
                 href={`/guides/${guide.id}`}
                 class={`bento-card ${isFeaturedTool ? 'is-mockkaro-featured' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isAiRoadmap ? '2027 roadmap ai product engineer proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isPpo ? '2027 ppo internship amazon google microsoft flipkart grid hackwithinfy zoho freshworks off-campus' : ''} ${isAiRoadmap ? '2027 roadmap ai product engineer proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="bento-card-meta">
                   <div class="card-meta-left">
                     <span class="card-num">{String(index + 1).padStart(2, '0')}</span>
                     <span class="card-pillar">{guide.data.pillarLabel}</span>
-                    {isAiRoadmap && <span class="mk-inline-badge">Latest Reel</span>}
+                    {isPpo && <span class="mk-inline-badge">Latest Reel</span>}
+                    {isAiRoadmap && <span class="mk-inline-badge">5 AI Roadmaps</span>}
                     {isTypeKaro && <span class="mk-inline-badge">TypeKaro Tool</span>}
                     {isSilicon && <span class="mk-inline-badge">Silicon Checklist</span>}
                     {isMockKaro && <span class="mk-inline-badge">MockKaro Tool</span>}
@@ -210,7 +212,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                 <div class="card-footer">
                   <span class="status-tag">{guide.data.updatedAt}</span>
                   <span class={`read-arrow ${isFeaturedTool ? 'is-new' : ''}`}>
-                    {isAiRoadmap ? 'Open 2027 Roadmap →' : isSilicon ? 'Open Checklist →' : isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
+                    {isPpo ? 'Open 2027 PPOs →' : isAiRoadmap ? 'Open 2027 Roadmaps →' : isSilicon ? 'Open Checklist →' : isYDig ? 'Open 10 Y-Digs →' : isTypeKaro ? 'Open TypeKaro →' : isMockKaro ? 'Open MockKaro →' : 'Read →'}
                   </span>
                 </div>
               </a>
