@@ -176,15 +176,35 @@ const patterns: PatternItem[] = [
 ---
 
 <section class="patterns-shell" id="patterns-18-sheet" aria-label="All 18 Interview Patterns Interactive Tracker">
+  <!-- 2027 Placement Reality Check Banner -->
+  <div class="p18-swap-strip" aria-label="2027 Placement Rules">
+    <div class="p18-swap-cell">
+      <s>1000 Random Qs</s>
+      <strong>1 Pattern Sheet</strong>
+    </div>
+    <div class="p18-swap-cell">
+      <s>Competitive Prog.</s>
+      <strong>Interview Patterns</strong>
+    </div>
+    <div class="p18-swap-cell">
+      <s>Daily Grinding</s>
+      <strong>Weekend Contests</strong>
+    </div>
+    <div class="p18-swap-cell">
+      <s>3 Sheets at Once</s>
+      <strong>Just 1 Sheet (36 Qs)</strong>
+    </div>
+  </div>
+
   <div class="patterns-top">
     <div>
       <span class="pill pill-lime">
         <span class="pill-icon">✓</span>
-        18 PATTERNS × 2 QUESTIONS = 36 TOTAL
+        2027 PLACEMENT · ALL 18 PATTERNS (1 SHEET)
       </span>
-      <h2>The Complete 18-Pattern × Exact 2-Question Checklist</h2>
+      <h2>All 18 Interview Patterns — Just 1 Focused Sheet</h2>
       <p class="patterns-sub">
-        Daily sirf <strong>1–2 new patterns</strong> pick karo aur har pattern ke neeche diye <strong>exact 2 questions</strong> solve karke tick karo—Q1 template lock karta hai, Q2 unseen twist prove karta hai. Progress automatically browser mein save hota hai.
+        CP aur 1000 random sawal chhodo. Hafte ke sirf weekend contests do, aur baaki time <strong>is ek sheet ke 18 patterns × 2 questions (36 total)</strong> tick karke complete karo. Progress automatically browser mein save hota hai.
       </p>
     </div>
 
@@ -367,13 +387,49 @@ const patterns: PatternItem[] = [
 </script>
 
 <style>
+  .p18-swap-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .p18-swap-cell {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.58rem 0.72rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+  }
+
+  .p18-swap-cell s {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 1.8px;
+  }
+
+  .p18-swap-cell strong {
+    font-size: 0.84rem;
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .p18-swap-cell strong {
+    color: #0c0f0d;
+  }
+
   .patterns-shell {
     margin: 1.4rem 0 2.3rem;
     padding: 1.35rem;
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    box-shadow: 0 10px 28px rgba(20, 20, 18, 0.045);
+    box-shadow: var(--tactile-shadow);
   }
 
   .patterns-top {
@@ -429,6 +485,7 @@ const patterns: PatternItem[] = [
   .prog-main strong {
     font-size: 1.2rem;
     background: var(--accent-lime);
+    color: #0c0f0d;
     padding: 0.04rem 0.35rem;
     border-radius: 5px;
   }
@@ -452,8 +509,12 @@ const patterns: PatternItem[] = [
   .prog-fill {
     height: 100%;
     width: 0%;
-    background: #141413;
+    background: var(--accent-lime);
     transition: width 0.2s ease;
+  }
+
+  :global(html[data-theme='light']) .prog-fill {
+    background: #0c0f0d;
   }
 
   .reset-btn {
@@ -692,6 +753,10 @@ const patterns: PatternItem[] = [
   @media (max-width: 720px) {
     .patterns-shell {
       padding: 1rem;
+    }
+
+    .p18-swap-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .patterns-progress-card {
