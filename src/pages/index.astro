@@ -55,34 +55,34 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <aside class="lime-stage" aria-label="Primary Featured Drop">
           <div class="dark-focus-card">
             <div class="focus-card-meta">
-              <span>LATEST REEL · 2027 PLACEMENT</span>
-              <span class="focus-badge-new">1 SHEET</span>
+              <span>LATEST REEL · CEILING TRAPS</span>
+              <span class="focus-badge-new">FREE SHEET</span>
             </div>
 
             <div class="focus-shift-line">
-              <span class="strike-old">1000 RANDOM Qs · DAILY CP · 3 SHEETS</span>
+              <span class="strike-old">"I DON'T KNOW" / WRONG BLUFF</span>
               <span aria-hidden="true">→</span>
             </div>
 
-            <h2 class="focus-card-title">ALL 18 INTERVIEW PATTERNS</h2>
+            <h2 class="focus-card-title">ESCAPE-TO-SELECT SCRIPT SHEET</h2>
             <p class="focus-card-desc">
-              No CP obsession. No 3-sheet hopping. Master just <strong>1 sheet (18 patterns × 2 questions = 36 total)</strong> + weekend contests only.
+              Stuck on an interviewer’s <strong>Ceiling Trap Question</strong> even after a hint? Use these exact 6-domain copy-paste scripts to turn blank moments into Hire signals.
             </p>
 
             <div class="focus-chips">
-              <span>18 PATTERNS</span>
-              <span>36 EXACT Qs</span>
-              <span>WEEKEND CONTESTS</span>
+              <span>1. PARTIAL TRUTH</span>
+              <span>2. HINT ASK</span>
+              <span>3. ESCAPE SCRIPT</span>
             </div>
 
-            <a href="/patterns" class="focus-primary-cta">
-              Open All 18 Interview Patterns →
+            <a href="/escape" class="focus-primary-cta">
+              Open Escape-to-Select Sheet →
             </a>
           </div>
 
-          <a href="/ppo" class="lime-secondary-bar">
-            <span>Also live: <strong>2027 PPO Portals</strong> &amp; <strong>5 AI Roadmaps</strong></span>
-            <strong>Open PPOs →</strong>
+          <a href="/patterns" class="lime-secondary-bar">
+            <span>Also live: <strong>18 Interview Patterns</strong> &amp; <strong>2027 PPOs</strong></span>
+            <strong>Open Patterns →</strong>
           </a>
         </aside>
       </div>
@@ -141,6 +141,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         {
           guides.map((guide, index) => {
             const isNewest = index === 0;
+            const isEscape = guide.id === 'escape-to-select-ceiling-traps';
             const isPpo = guide.id === '2027-ppo-internship-tracker';
             const isAiRoadmap = guide.id === 'ai-product-engineer-2027-roadmap';
             const isSilicon = guide.id === 'silicon-bridge-framework';
@@ -152,7 +153,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                 href={`/guides/${guide.id}`}
                 class={`index-card ${isNewest ? 'is-primary-drop' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isPpo ? '2027 ppo internship amazon google microsoft flipkart grid hackwithinfy zoho freshworks off-campus' : ''} ${isAiRoadmap ? '2027 roadmap ai product engineer fde agentic aiops applied ai proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isEscape ? 'escape to select ceiling trap i dont know blank interview script' : ''} ${isPpo ? '2027 ppo internship amazon google microsoft flipkart grid hackwithinfy zoho freshworks off-campus' : ''} ${isAiRoadmap ? '2027 roadmap ai product engineer fde agentic aiops applied ai proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="index-card-top">
                   <span class="index-kicker">

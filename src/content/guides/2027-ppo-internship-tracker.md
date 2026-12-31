@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "Latest Reel — 2027 PPO Tracker"
 tags: ["2027-internships", "ppo", "off-campus", "flipkart-grid", "hackwithinfy", "career-portals", "hiring-waves"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-30"
 ---
 

@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "Latest Reel — All 18 Interview Patterns"
 tags: ["18-patterns", "2027-placement", "dsa-sheet", "no-cp", "weekend-contests", "interview-patterns"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2026-12-30"
 ---
 

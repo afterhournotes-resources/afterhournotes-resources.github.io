@@ -8,7 +8,7 @@ readingTime: "8 min read"
 reelHook: "Latest Reel — All 5 2027 Roadmaps"
 tags: ["2027-roadmap", "ai-product-engineer", "forward-deployed-engineer", "agentic-architect", "ai-ops", "applied-ai", "security"]
 featured: true
-order: 3
+order: 4
 updatedAt: "2026-12-29"
 ---
 

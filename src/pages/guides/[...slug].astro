@@ -17,6 +17,7 @@ import YDigExplorer from '../../components/YDigExplorer.astro';
 import SiliconBridgeChecklist from '../../components/SiliconBridgeChecklist.astro';
 import AiProductRoadmap from '../../components/AiProductRoadmap.astro';
 import Internship2027Tracker from '../../components/Internship2027Tracker.astro';
+import EscapeToSelectSheet from '../../components/EscapeToSelectSheet.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -81,6 +82,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === 'escape-to-select-ceiling-traps' && (
+              <a href="#escape-sheet" class="jump-pill is-active">
+                🎯 Escape-to-Select Sheet
+              </a>
+            )}
             {guide.id === '2027-ppo-internship-tracker' && (
               <a href="#ppo-tracker" class="jump-pill is-active">
                 💼 2027 PPO Portals & Waves
@@ -139,6 +145,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === 'escape-to-select-ceiling-traps' && <EscapeToSelectSheet />}
         {guide.id === '2027-ppo-internship-tracker' && <Internship2027Tracker />}
         {guide.id === 'ai-product-engineer-2027-roadmap' && <AiProductRoadmap />}
         {guide.id === 'silicon-bridge-framework' && <SiliconBridgeChecklist />}

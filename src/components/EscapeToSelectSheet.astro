@@ -1,0 +1,744 @@
+---
+interface EscapeScenario {
+  id: string;
+  cat: 'dsa' | 'dbms' | 'os' | 'cn' | 'sys' | 'ai';
+  catLabel: string;
+  trapTitle: string;
+  interviewerQuestion: string;
+  dontSay: string;
+  step1PartialTruth: string;
+  step2HintAsk: string;
+  step3EscapeScript: string;
+  whyItWorks: string;
+}
+
+interface TrapDrill {
+  id: string;
+  prompt: string;
+  options: string[];
+  correctIdx: number;
+  explanation: string;
+}
+
+const scenarios: EscapeScenario[] = [
+  {
+    id: 'esc-dsa',
+    cat: 'dsa',
+    catLabel: 'DSA & Optimization',
+    trapTitle: 'Trap 01 · Stuck Optimization After Hint',
+    interviewerQuestion:
+      '"Your O(N log N) solution passes, and I gave you a hint about monotonic properties—how do you drop this to O(N) time and O(1) space right now?"',
+    dontSay: '"Sorry sir, O(N) logic click nahi ho raha... I don’t know the exact trick."',
+    step1PartialTruth:
+      '"I know my O(N log N) sorting step is the bottleneck, and since the monotonic hint implies each element enters and leaves once, we want an amortized linear pass without re-scanning backwards."',
+    step2HintAsk:
+      '"Just to confirm the invariant direction—should I maintain the candidate boundary from the left-to-right monotonic stack, or track a running two-pointer window?"',
+    step3EscapeScript:
+      '"Even after that hint, I haven’t locked the exact O(1)-space state transition yet—rather than guessing an off-by-one invariant, here is how I would isolate it cleanly: I’d trace a 4-element counterexample ([3, 1, 4, 2]), test which elements can never be the answer again, and verify against my verified O(N log N) brute oracle. Would you like me to trace that 4-element dry run out loud or stick with O(N) extra space first?"',
+    whyItWorks:
+      'Instead of going blank, you prove you understand amortization, state pruning, and oracle verification—and let the interviewer choose the next fork.',
+  },
+  {
+    id: 'esc-dbms',
+    cat: 'dbms',
+    catLabel: 'DBMS & SQL',
+    trapTitle: 'Trap 02 · Internal Locking / MVCC Deep Dive',
+    interviewerQuestion:
+      '"You mentioned PostgreSQL MVCC prevents read locks. Exactly which internal tuple header fields and snapshot visibility rules decide if Transaction B sees Transaction A’s uncommitted row?"',
+    dontSay: '"Uhh... MVCC versions maintain karta hai, exact PostgreSQL fields mujhe yaad nahi."',
+    step1PartialTruth:
+      '"At the isolation level, readers never block writers because each row keeps version metadata—specifically creation and deletion transaction IDs checked against the active transaction snapshot."',
+    step2HintAsk:
+      '"I know Postgres tracks xmin/xmax tuple headers—are you asking specifically about how snapshot Commit Log (CLOG) checks interact with subtransactions here?"',
+    step3EscapeScript:
+      '"I don’t want to misquote exact internal Postgres C-struct bitmask flags from memory. What I CAN state with certainty is the engineering contract: visibility hinges on transaction commit ordering vs. snapshot boundaries, and if I needed exact page-level behavior in prod—say debugging vacuum bloat or serialization failures—I’d inspect `pg_stat_activity`, `EXPLAIN (ANALYZE, BUFFERS)`, and the isolation test suite. Want me to walk through how I’d reproduce a write-skew anomaly at the SQL level instead?"',
+    whyItWorks:
+      'Separates memorized trivia from true database engineering—offering a concrete debugging workflow (`EXPLAIN BUFFERS` + anomaly reproduction) avoids bluffing.',
+  },
+  {
+    id: 'esc-os',
+    cat: 'os',
+    catLabel: 'OS & Concurrency',
+    trapTitle: 'Trap 03 · Kernel / Memory Page Ceiling',
+    interviewerQuestion:
+      '"Okay, TLB miss slows virtual memory down. Walk me through the exact CPU hardware exception & CR3 register steps inside Linux when a Copy-on-Write fork page faults."',
+    dontSay: '"Linux kernel registers ka itna deep pata nahi hai, I don’t know."',
+    step1PartialTruth:
+      '"During `fork()`, parent and child initially share read-only physical frames marked read-only in page tables so no RAM copies happen upfront; the first write triggers a hardware page fault into the kernel."',
+    step2HintAsk:
+      '"Between the MMU fault handler and allocating the new writable frame, do you want me to focus on the kernel reference-count decrement logic or the TLB shootdown step?"',
+    step3EscapeScript:
+      '"I don’t have every x86 CR2/CR3 Linux kernel helper function name memorized cold, and I’d rather not invent kernel symbol names. From first principles, the invariants that matter are: (1) trap safely to kernel mode, (2) verify whether the VMA allows writes (SEGV vs CoW), (3) allocate + copy if refcount > 1, and (4) update PTE permissions + invalidate the stale TLB entry. In practice, I verify page-fault spikes using `perf stat` / `/proc/pid/smaps`. Should I trace how CoW hurts Redis `BGSAVE` memory usage?"',
+    whyItWorks:
+      'Gives the exact 4-step OS invariant cleanly, refuses to hallucinate kernel symbols, and bridges immediately to a high-signal real system (`Redis BGSAVE`).',
+  },
+  {
+    id: 'esc-cn',
+    cat: 'cn',
+    catLabel: 'Computer Networks',
+    trapTitle: 'Trap 04 · Protocol RFC / Packet Flag Curveball',
+    interviewerQuestion:
+      '"If QUIC runs over UDP, name the exact header frame bytes and loss-recovery timer constants QUIC uses to beat TCP head-of-line blocking."',
+    dontSay: '"Byte offsets aur RFC timer values yaad nahi rehte... I don’t know."',
+    step1PartialTruth:
+      '"QUIC eliminates transport-level head-of-line blocking by multiplexing independent streams inside UDP packets, so losing one UDP datagram only pauses that specific stream rather than stalling every connection stream."',
+    step2HintAsk:
+      '"For the exact recovery math—are you checking how QUIC decouples packet numbers from stream offsets to remove TCP retransmission ambiguity?"',
+    step3EscapeScript:
+      '"I don’t carry the exact RFC 9000 byte offsets and default timer constants in my head without checking the spec. What I DO rely on is the design trade-off: monotonic packet numbers avoid Karn’s ambiguity, and independent stream frames isolate packet loss—which I inspect in production via Chrome NetLog or `ss`/`tcpdump` QUIC traces. Want me to compare when QUIC actually underperforms TCP behind restrictive corporate UDP firewalls?"',
+    whyItWorks:
+      'Refuses to guess magic RFC constants while proving mastery of *why* QUIC beats TCP (Karn’s ambiguity + stream multiplexing) and real debugging tools.',
+  },
+  {
+    id: 'esc-sys',
+    cat: 'sys',
+    catLabel: 'System Design',
+    trapTitle: 'Trap 05 · Sudden 100× Scale / Consensus Breakdown',
+    interviewerQuestion:
+      '"Cool, Redis works at 10k RPS. Now traffic spikes 100× during IPL finals and 2 shard primaries partition simultaneously—what exact Raft/gossip configuration stops split-brain zero-loss?"',
+    dontSay: '"Uh... Raft leader choose karta hai, split-brain ka exact config nahi pata."',
+    step1PartialTruth:
+      '"At 100× spike under network partition, any design that lets two primaries accept writes without a majority quorum guarantees conflicting state—so CAP forces us to pick strict quorum writes (CP) or explicit conflict resolution (AP)."',
+    step2HintAsk:
+      '"Before I pick specific cluster flags—does this IPL endpoint strictly require zero data loss on writes (CP/fail-closed), or higher availability with stale/eventual reads?"',
+    step3EscapeScript:
+      '"I don’t know this specific managed vendor’s exact CLI cluster flags off the top of my head, and a wrong timeout flag causes cascading outages. My escape rule in production design is explicit trade-off selection: define fencing tokens + majority quorum for money/inventory state, move non-critical counters to AP caches, and benchmark failover under chaos tests before load. Should we zoom into fencing tokens or hot-key sharding for this endpoint?"',
+    whyItWorks:
+      'Demonstrates staff-level CAP judgment: turns a vendor trivia trap into an explicit CP vs AP decision + fencing token trade-off.',
+  },
+  {
+    id: 'esc-ai',
+    cat: 'ai',
+    catLabel: 'AI / LLM Systems',
+    trapTitle: 'Trap 06 · AI Eval / Framework Internal Trap',
+    interviewerQuestion:
+      '"Your RAG uses hybrid search, yet multi-hop legal queries fail. Name the exact paper hyperparameters or LangGraph internal reducer method you’d configure to fix this."',
+    dontSay: '"Framework ki exact method name yaad nahi aa rahi, I don’t know."',
+    step1PartialTruth:
+      '"Single-shot top-k retrieval fails on multi-hop questions because Evidence B depends on discovering Entity A first—so tuning chunk size alone won’t retrieve both hops."',
+    step2HintAsk:
+      '"Should we tackle this as an iterative query-decomposition loop (step-by-step retrieval), or are you testing how I’d structure graph/entity edges upfront?"',
+    step3EscapeScript:
+      '"I don’t memorize fast-changing framework method signatures—they break every 3 months anyway. Instead, here is how I isolate & fix it in 30 minutes: measure Retrieval Recall@5 separately from Answer Faithfulness on 25 failing multi-hop queries; if hop-2 is missing from retrieved chunks, add query decomposition or a cross-encoder reranker—verified against regression evals before deploy. Would you like me to sketch that 2-hop retrieval pipeline cleanly?"',
+    whyItWorks:
+      'Shows engineering maturity over API memorization—proving you diagnose Retrieval vs Generation separately with automated evals.',
+  },
+];
+
+const trapDrills: TrapDrill[] = [
+  {
+    id: 'td-01',
+    prompt:
+      'Interviewer asks an obscure C++20 coroutine compiler state-machine flag you have NEVER heard of. First instinct?',
+    options: [
+      '"Sorry sir, C++20 coroutines syllabus mein nahi tha, I don’t know."',
+      'Bluff a plausible-sounding compiler flag name hoping they move on.',
+      'State what you DO know cleanly (stackless suspension transforms functions into state structs), avoid guessing flags, and ask which exact behavior they want checked.',
+    ],
+    correctIdx: 2,
+    explanation:
+      'Never open with flat "I don’t know" or fake flags. Anchoring the true first-principles concept first proves depth and invites a collaborative hint.',
+  },
+  {
+    id: 'td-02',
+    prompt:
+      'The interviewer gives you a 1-line hint ("Think about how concurrent threads invalidate CPU cache lines"), AND your mind still blanks on the exact MESI term. Now what?',
+    options: [
+      'Sit in silent panic for 25 seconds staring at the screen.',
+      'Use Escape-to-Select: acknowledge the cache-coherency bottleneck cleanly, state the engineering trade-off (padding / thread-local accumulation + perf verification), and offer to trace a 2-thread false-sharing benchmark.',
+      'Say "Hint samajh nahi aaya, next question please."',
+    ],
+    correctIdx: 1,
+    explanation:
+      'When even a hint doesn’t jog the trivia word, Escape-to-Select bridges cleanly from the true principle (`cache line invalidation / false sharing`) to how an engineer measures and fixes it in code.',
+  },
+  {
+    id: 'td-03',
+    prompt:
+      'Why do interviewers intentionally ask Ceiling Trap Questions they EXPECT you not to know cold?',
+    options: [
+      'To prove you know fewer frameworks than ChatGPT.',
+      'To test how you behave past your knowledge boundary—whether you bluff dangerously in production or reason transparently under uncertainty.',
+      'Just to pass time during a 45-minute slot.',
+    ],
+    correctIdx: 1,
+    explanation:
+      'In real jobs, you constantly hit undocumented bugs. Interviewers reject candidates who hallucinate confident lies OR freeze completely without a problem-solving path.',
+  },
+];
+---
+
+<section class="esc-shell" id="escape-sheet" aria-label="Ceiling Trap Escape-to-Select Script Sheet">
+  <!-- Header & 3-Step Protocol Strip -->
+  <div class="esc-head">
+    <div class="esc-head-meta">
+      <span class="pill pill-lime">LATEST REEL · INTERVIEW SURVIVAL PLAYBOOK</span>
+      <span class="esc-ver-pill">ESCAPE-TO-SELECT v1.0</span>
+    </div>
+
+    <div class="esc-anti-scatter">
+      <div class="esc-reject-card">
+        <span class="esc-badge-red">✕ INSTANT REJECT</span>
+        <s>"Sorry sir, I don't know." / Confident Bluffing</s>
+      </div>
+      <div class="esc-win-card">
+        <span class="esc-badge-lime">✓ ESCAPE-TO-SELECT FORMULA</span>
+        <strong>1. Partial Verified Truth → 2. Surgical Hint Ask → 3. Escape Script (Verification Path)</strong>
+      </div>
+    </div>
+
+    <h2>Ceiling Trap Questions: Never Go Blank or Say "I Don't Know" Again</h2>
+    <p class="esc-lead">
+      Interviewer jaan-boojh kar exact trivia ya deep ceiling question poochta hai dekhne ke liye ki jab answer na aaye tab tum <strong>bluff</strong> karte ho, <strong>freeze</strong> hote ho, ya ek senior engineer ki tarah problem narrow down karte ho. Neeche har topic ki exact <strong>Copy-Paste Escape Script</strong> hai.
+    </p>
+  </div>
+
+  <!-- Category Filter Bar -->
+  <div class="esc-filter-bar" role="tablist" aria-label="Filter Escape-to-Select scenarios">
+    <button type="button" class="esc-fbtn active" data-cat="all">All 6 Tracks</button>
+    <button type="button" class="esc-fbtn" data-cat="dsa">DSA</button>
+    <button type="button" class="esc-fbtn" data-cat="dbms">DBMS &amp; SQL</button>
+    <button type="button" class="esc-fbtn" data-cat="os">OS</button>
+    <button type="button" class="esc-fbtn" data-cat="cn">Networks</button>
+    <button type="button" class="esc-fbtn" data-cat="sys">System Design</button>
+    <button type="button" class="esc-fbtn" data-cat="ai">AI / LLM</button>
+  </div>
+
+  <!-- Scenario Cards -->
+  <div class="esc-grid" id="esc-grid">
+    {
+      scenarios.map((s) => (
+        <article class="esc-card" data-cat={s.cat}>
+          <div class="esc-card-top">
+            <span class="esc-cat-tag">{s.catLabel}</span>
+            <span class="esc-id-tag">{s.trapTitle}</span>
+          </div>
+
+          <blockquote class="esc-question">{s.interviewerQuestion}</blockquote>
+
+          <div class="esc-dont">
+            <span class="esc-lbl-red">✕ KYA NAHI BOLNA (REJECT SIGNAL)</span>
+            <p>{s.dontSay}</p>
+          </div>
+
+          <div class="esc-steps-stack">
+            <div class="esc-step-box">
+              <span class="esc-step-kicker">STEP 01 · INCOMPLETE PAR SAHI ANCHOR</span>
+              <p>{s.step1PartialTruth}</p>
+            </div>
+
+            <div class="esc-step-box">
+              <span class="esc-step-kicker">STEP 02 · SURGICAL HINT MAANGO</span>
+              <p>{s.step2HintAsk}</p>
+            </div>
+
+            <div class="esc-step-box esc-script-box">
+              <div class="esc-script-head">
+                <span class="esc-step-kicker esc-kicker-lime">STEP 03 · HINT KE BAAD BHI BLANK? USE ESCAPE SCRIPT</span>
+                <button type="button" class="esc-copy-btn" data-script={s.step3EscapeScript}>
+                  Copy Script
+                </button>
+              </div>
+              <p class="esc-script-text">{s.step3EscapeScript}</p>
+            </div>
+          </div>
+
+          <p class="esc-why">
+            <strong>Why Interviewers Respect This:</strong> {s.whyItWorks}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Interactive Ceiling Trap Self-Check -->
+  <div class="esc-drill-wrap" id="esc-drill">
+    <div class="esc-drill-head">
+      <div>
+        <span class="esc-step-kicker">QUICK REALITY CHECK // HIRE OR REJECT?</span>
+        <h3>Test Your Instinct Under a Ceiling Trap</h3>
+      </div>
+      <span class="esc-score-pill" id="esc-drill-score">0 / 3 HIRE SIGNALS</span>
+    </div>
+
+    <div class="esc-drill-grid">
+      {
+        trapDrills.map((d, dIdx) => (
+          <article class="esc-drill-card" data-drill-id={d.id} data-correct={d.correctIdx}>
+            <span class="esc-cat-tag">SCENARIO 0{dIdx + 1}</span>
+            <h4>{d.prompt}</h4>
+
+            <div class="esc-drill-opts">
+              {d.options.map((opt, oIdx) => (
+                <button type="button" class="esc-opt-btn" data-opt-idx={oIdx}>
+                  {opt}
+                </button>
+              ))}
+            </div>
+
+            <div class="esc-drill-fb" hidden>
+              <strong class="esc-fb-heading"></strong>
+              <p>{d.explanation}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.esc-fbtn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.esc-card'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat || 'all';
+      cards.forEach((c) => {
+        c.style.display = cat === 'all' || c.dataset.cat === cat ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Copy Exact Escape Script
+  document.querySelectorAll<HTMLButtonElement>('.esc-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const txt = btn.dataset.script || '';
+      try {
+        await navigator.clipboard.writeText(txt.replace(/^"|"$/g, ''));
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => (btn.textContent = 'Copy Script'), 1600);
+      } catch {
+        btn.textContent = 'Failed';
+      }
+    });
+  });
+
+  // 3-Scenario Drill
+  const passedDrills = new Set<string>();
+  const scoreEl = document.getElementById('esc-drill-score');
+
+  document.querySelectorAll<HTMLElement>('.esc-drill-card').forEach((card) => {
+    const correct = Number(card.dataset.correct ?? -1);
+    const id = card.dataset.drillId || '';
+    const fb = card.querySelector('.esc-drill-fb') as HTMLElement | null;
+    const fbHead = card.querySelector('.esc-fb-heading');
+    const opts = Array.from(card.querySelectorAll<HTMLButtonElement>('.esc-opt-btn'));
+
+    opts.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.optIdx ?? -1);
+        const isRight = picked === correct;
+
+        opts.forEach((o, idx) => {
+          o.classList.remove('is-right', 'is-wrong');
+          if (idx === correct) o.classList.add('is-right');
+          else if (idx === picked && !isRight) o.classList.add('is-wrong');
+        });
+
+        if (fb && fbHead) {
+          fb.hidden = false;
+          fbHead.textContent = isRight
+            ? '✓ Safe Escape — Turned a Blank Trap Into a Hire Signal'
+            : '✕ Trap Triggered — Why That Drops Interview Confidence:';
+          fb.classList.toggle('fb-pass', isRight);
+          fb.classList.toggle('fb-miss', !isRight);
+        }
+
+        if (isRight && id) {
+          passedDrills.add(id);
+          if (scoreEl) scoreEl.textContent = `${passedDrills.size} / 3 HIRE SIGNALS`;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .esc-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.45rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--tactile-shadow);
+  }
+
+  .esc-head-meta,
+  .esc-card-top,
+  .esc-script-head,
+  .esc-drill-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .esc-ver-pill,
+  .esc-score-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .esc-ver-pill,
+  :global(html[data-theme='light']) .esc-score-pill {
+    background: #0c0f0d;
+    color: var(--accent-lime);
+  }
+
+  /* Design-sheet Reject vs Win Formula Strip */
+  .esc-anti-scatter {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 0.7rem;
+    margin: 0.9rem 0 1.1rem;
+  }
+
+  .esc-reject-card,
+  .esc-win-card {
+    background: var(--bg-canvas);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .esc-reject-card {
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+
+  .esc-reject-card s {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2px;
+  }
+
+  .esc-win-card {
+    border: 1px solid var(--accent-lime);
+  }
+
+  .esc-win-card strong {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+
+  .esc-badge-red,
+  .esc-badge-lime {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .esc-badge-red {
+    color: #ef4444;
+  }
+
+  .esc-badge-lime {
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .esc-badge-lime {
+    color: #0c0f0d;
+  }
+
+  .esc-head h2,
+  .esc-drill-head h3 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0.35rem 0 0.35rem;
+    font-size: clamp(1.38rem, 2.8vw, 1.95rem);
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .esc-drill-head h3 {
+    font-size: 1.3rem;
+    margin-top: 0.2rem;
+  }
+
+  .esc-lead {
+    margin: 0 0 1.1rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+
+  .esc-filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.42rem;
+    padding-bottom: 0.35rem;
+    margin-bottom: 1.1rem;
+    scrollbar-width: none;
+  }
+
+  .esc-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .esc-fbtn {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.38rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .esc-fbtn.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
+  }
+
+  /* Scenarios Grid */
+  .esc-grid {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .esc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+  }
+
+  .esc-cat-tag,
+  .esc-id-tag,
+  .esc-lbl-red,
+  .esc-step-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .esc-cat-tag {
+    padding: 0.14rem 0.48rem;
+    border-radius: 5px;
+    background: var(--accent-lime);
+    color: #0c0f0d;
+  }
+
+  .esc-id-tag,
+  .esc-step-kicker {
+    color: var(--text-muted);
+  }
+
+  .esc-question {
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    background: var(--bg-surface);
+    border-left: 3px solid var(--accent-lime);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.48;
+  }
+
+  .esc-dont {
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-red-dim);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+
+  .esc-lbl-red {
+    display: block;
+    color: #ef4444;
+    margin-bottom: 0.18rem;
+  }
+
+  .esc-dont p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .esc-steps-stack {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .esc-step-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+  }
+
+  .esc-step-box p {
+    margin: 0.28rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.52;
+  }
+
+  .esc-script-box {
+    border-color: var(--accent-lime);
+    background: rgba(212, 242, 106, 0.06);
+  }
+
+  .esc-kicker-lime {
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .esc-kicker-lime {
+    color: #0c0f0d;
+  }
+
+  .esc-script-text {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+  }
+
+  .esc-copy-btn {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.24rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent-lime);
+    background: var(--accent-lime);
+    color: #0c0f0d;
+    cursor: pointer;
+  }
+
+  .esc-why {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .esc-why strong {
+    color: var(--text-primary);
+  }
+
+  /* Drill Quiz */
+  .esc-drill-wrap {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .esc-drill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+  }
+
+  .esc-drill-card {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+  }
+
+  .esc-drill-card h4 {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.42;
+    color: var(--text-primary);
+  }
+
+  .esc-drill-opts {
+    display: grid;
+    gap: 0.36rem;
+    margin-top: auto;
+  }
+
+  .esc-opt-btn {
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    line-height: 1.42;
+    padding: 0.5rem 0.66rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .esc-opt-btn:hover {
+    border-color: var(--accent-lime);
+  }
+
+  .esc-opt-btn.is-right {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
+    font-weight: 700;
+  }
+
+  .esc-opt-btn.is-wrong {
+    background: var(--accent-red-dim);
+    border-color: var(--accent-red);
+    color: #ef4444;
+  }
+
+  .esc-drill-fb[hidden] {
+    display: none;
+  }
+
+  .esc-drill-fb {
+    padding: 0.65rem;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+  }
+
+  .esc-drill-fb.fb-pass {
+    border-color: var(--accent-green);
+  }
+
+  .esc-drill-fb.fb-miss {
+    border-color: #f59e0b;
+  }
+
+  .esc-drill-fb p {
+    margin: 0.25rem 0 0;
+    color: var(--text-secondary);
+    line-height: 1.42;
+  }
+
+  @media (max-width: 860px) {
+    .esc-shell {
+      padding: 1rem;
+    }
+
+    .esc-anti-scatter,
+    .esc-drill-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
