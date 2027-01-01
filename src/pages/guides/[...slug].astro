@@ -18,6 +18,7 @@ import SiliconBridgeChecklist from '../../components/SiliconBridgeChecklist.astr
 import AiProductRoadmap from '../../components/AiProductRoadmap.astro';
 import Internship2027Tracker from '../../components/Internship2027Tracker.astro';
 import EscapeToSelectSheet from '../../components/EscapeToSelectSheet.astro';
+import BodyReset5Min from '../../components/BodyReset5Min.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -82,6 +83,11 @@ const hasPdf = guide.data.pdfPath
 
         {tocHeadings.length > 0 && (
           <nav class="habit-jumpbar" aria-label="Quick section jump">
+            {guide.id === '5-minute-body-language-reset' && (
+              <a href="#body-reset" class="jump-pill is-active">
+                🧘 5-Min Body Reset Timer
+              </a>
+            )}
             {guide.id === 'escape-to-select-ceiling-traps' && (
               <a href="#escape-sheet" class="jump-pill is-active">
                 🎯 Escape-to-Select Sheet
@@ -145,6 +151,7 @@ const hasPdf = guide.data.pdfPath
           </nav>
         )}
 
+        {guide.id === '5-minute-body-language-reset' && <BodyReset5Min />}
         {guide.id === 'escape-to-select-ceiling-traps' && <EscapeToSelectSheet />}
         {guide.id === '2027-ppo-internship-tracker' && <Internship2027Tracker />}
         {guide.id === 'ai-product-engineer-2027-roadmap' && <AiProductRoadmap />}

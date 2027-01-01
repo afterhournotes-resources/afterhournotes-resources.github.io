@@ -1,0 +1,649 @@
+---
+interface ResetMinute {
+  minute: number;
+  rangeLabel: string;
+  tag: string;
+  title: string;
+  why: string;
+  steps: string[];
+  targetFeel: string;
+}
+
+const resetMinutes: ResetMinute[] = [
+  {
+    minute: 1,
+    rangeLabel: 'MINUTE 01 · 05:00 → 04:00',
+    tag: 'NERVOUS SYSTEM BRAKE',
+    title: 'Physiological Sigh (Drop Heart Rate in 45s)',
+    why: 'High interview adrenaline spikes shallow breathing & CO2 buildup, making hands shake and words rush.',
+    steps: [
+      'Take one deep inhale through your nose until lungs feel 80% full.',
+      'Immediately add a sharp second "top-off" sip of air through your nose.',
+      'Exhale slowly through your mouth for twice as long as you inhaled.',
+      'Repeat 3–4 clean cycles cleanly without hunching your chest.',
+    ],
+    targetFeel: 'Pulse slows down · Brain stops racing',
+  },
+  {
+    minute: 2,
+    rangeLabel: 'MINUTE 02 · 04:00 → 03:00',
+    tag: 'ANTI-TURTLE RESET',
+    title: 'Spatial Posture Expansion (No Phone Looking Down)',
+    why: 'Recruiters reject collapsed posture instantly because rounded shoulders and head-tilt downward look defeated before you speak.',
+    steps: [
+      'Lock your phone away for the final 5 minutes—looking down collapses neck & spine.',
+      'Plant both feet flat on the floor hip-width apart (stand up if in a hallway/corner).',
+      'Roll shoulders up, back, and drop them down gently away from your ears.',
+      'Imagine a thin string lifting the crown of your head straight up cleanly.',
+    ],
+    targetFeel: 'Open ribcage · Grounded upright presence',
+  },
+  {
+    minute: 3,
+    rangeLabel: 'MINUTE 03 · 03:00 → 02:00',
+    tag: 'JAW & VOCAL ALIGNMENT',
+    title: 'Micro-Muscle De-Clench & Voice Pitch Reset',
+    why: 'Tight jaw & throat constrict vocal cords, making honest technical answers sound high-pitched and shaky.',
+    steps: [
+      'Unclench your back molars—open wide subtly or wiggle jaw left/right once.',
+      'Let hands hang loose and give 5 seconds of silent wrist/finger shakeout.',
+      'Hum a low, gentle tone softly for 10–15 seconds to warm vocal cords.',
+      'Speak one slow test sentence mentally: "Slow is smooth, smooth is fast."',
+    ],
+    targetFeel: 'Loose jaw/hands · Calm, deeper vocal baseline',
+  },
+  {
+    minute: 4,
+    rangeLabel: 'MINUTE 04 · 02:00 → 01:00',
+    tag: 'ZERO-HYPE CONGRUENCE',
+    title: 'Align Inner Intent With Calm Words',
+    why: 'Trying to act "hyper-excited" creates zero congruence—angry/anxious body + fake Gen-Z hype immediately triggers fake alerts.',
+    steps: [
+      'Drop the "I am begging for a job" threat mindset.',
+      'Switch to: "Two engineers checking how we solve real technical problems together."',
+      'Lock the 2 room rules: natural greeting smile + steady eye contact (with natural brief thinking breaks).',
+      'Mentally rehearse only the first 15 seconds of your greeting & chair sit.',
+    ],
+    targetFeel: 'Word, tone & face aligned cleanly',
+  },
+  {
+    minute: 5,
+    rangeLabel: 'MINUTE 05 · 01:00 → 00:00',
+    tag: 'THE FINAL SWITCH',
+    title: 'Micro-Smile Anchor & Deliberate Entry',
+    why: 'Your first 10 seconds walking into the cabin or turning on the webcam set the subconscious congruence baseline.',
+    steps: [
+      'Relax eyebrows and forehead completely—let a calm, natural micro-smile rest.',
+      'Keep hands visible (armrests / desk / webcam frame), never hidden or crossed.',
+      'Lock the 3-Second Rule: on tough questions, pause 2s & breathe before answering.',
+      'Enter or click Join calmly without rushing movements.',
+    ],
+    targetFeel: 'Ready · Composed · Zero nervous fidgeting',
+  },
+];
+---
+
+<section class="br-shell" id="body-reset" aria-label="5-Minute Pre-Interview Nervous Body Language Reset">
+  <!-- Congruence Rejection vs Win Header Strip -->
+  <div class="br-top-strip">
+    <div class="br-stat-red">
+      <span class="br-kicker-red">✕ 47% POOR-POSTURE REJECTIONS</span>
+      <s>Zero Congruence (Tense Face / Slouch + Hyped Words)</s>
+    </div>
+    <div class="br-stat-lime">
+      <span class="br-kicker-lime">✓ THE 5-MINUTE ROOM RULE</span>
+      <strong>Calm Spine + Open Hands + Natural Smile + Steady Eye Contact</strong>
+    </div>
+  </div>
+
+  <!-- Interactive 5:00 Guided Countdown Console -->
+  <div class="br-timer-card">
+    <div class="br-timer-left">
+      <span class="br-mono-label">LIVE LOBBY / PRE-JOIN PROTOCOL · CLICK TO RUN</span>
+      <h2>5-Minute Body Language &amp; Congruence Reset</h2>
+      <p class="br-timer-sub" id="br-active-label">
+        Currently viewing: <strong>Minute 01 — Physiological Sigh</strong> (Press Start 5 min before your interview)
+      </p>
+    </div>
+
+    <div class="br-timer-controls">
+      <div class="br-clock-readout" id="br-clock-display">05:00</div>
+      <div class="br-btn-row">
+        <button type="button" class="br-btn-start" id="br-start-btn">▶ Start 5:00 Reset</button>
+        <button type="button" class="br-btn-reset" id="br-reset-btn">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="br-progress-track" aria-hidden="true">
+    <div class="br-progress-fill" id="br-prog-fill" style="width: 0%"></div>
+  </div>
+
+  <!-- 5-Minute Step Selector Tabs -->
+  <div class="br-min-tabs" role="tablist" aria-label="5-Minute Reset Phases">
+    {
+      resetMinutes.map((m, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class={`br-min-tab ${idx === 0 ? 'active' : ''}`}
+          data-min={m.minute}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          <span class="br-tab-num">MIN 0{m.minute}</span>
+          <strong>{m.tag}</strong>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Active Minute Detail Card -->
+  <div class="br-panels-wrap">
+    {
+      resetMinutes.map((m, idx) => (
+        <article class="br-panel" data-min-panel={m.minute} hidden={idx !== 0}>
+          <div class="br-panel-head">
+            <span class="br-range-badge">{m.rangeLabel}</span>
+            <span class="br-feel-pill">{m.targetFeel}</span>
+          </div>
+
+          <h3>{m.title}</h3>
+          <p class="br-why">{m.why}</p>
+
+          <ol class="br-step-list">
+            {m.steps.map((st, sIdx) => (
+              <li>
+                <span class="br-step-idx">{String(sIdx + 1).padStart(2, '0')}</span>
+                <span>{st}</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Quick In-Room Congruence Self-Check -->
+  <div class="br-room-check">
+    <span class="br-mono-label">IN-ROOM CONGRUENCE ANCHOR (TICK BEFORE WALKING IN)</span>
+    <div class="br-chk-grid">
+      <label class="br-chk-item">
+        <input type="checkbox" class="br-cb" data-k="smile" />
+        <span><strong>Natural Greeting Smile:</strong> Matches warm tone—not forced permanently on failure questions.</span>
+      </label>
+      <label class="br-chk-item">
+        <input type="checkbox" class="br-cb" data-k="eyes" />
+        <span><strong>Steady Eye Contact:</strong> Hold gaze calmly; brief 1s look-away while recalling facts is normal.</span>
+      </label>
+      <label class="br-chk-item">
+        <input type="checkbox" class="br-cb" data-k="posture" />
+        <span><strong>Hips Back + Slight Lean:</strong> Spine tall, chest open, subtle forward lean when interviewer speaks.</span>
+      </label>
+      <label class="br-chk-item">
+        <input type="checkbox" class="br-cb" data-k="pause" />
+        <span><strong>Hands Visible + 3s Pause:</strong> Open palms on desk, zero pen-clicking, 2–3s breath before tough answers.</span>
+      </label>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.br-min-tab'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.br-panel'));
+  const clockEl = document.getElementById('br-clock-display');
+  const startBtn = document.getElementById('br-start-btn') as HTMLButtonElement | null;
+  const resetBtn = document.getElementById('br-reset-btn');
+  const activeLabel = document.getElementById('br-active-label');
+  const progFill = document.getElementById('br-prog-fill') as HTMLElement | null;
+
+  const titles: Record<number, string> = {
+    1: 'Minute 01 — Physiological Sigh (Nervous System Brake)',
+    2: 'Minute 02 — Spatial Posture Reset (Anti-Turtle)',
+    3: 'Minute 03 — Jaw De-Clench & Vocal Humming',
+    4: 'Minute 04 — Cognitive Congruence Reframe',
+    5: 'Minute 05 — Micro-Smile & Deliberate Entry',
+  };
+
+  let remainingSec = 300;
+  let running = false;
+  let timerId: number | null = null;
+
+  function selectMinute(minNum: number) {
+    tabs.forEach((t) => {
+      const active = Number(t.dataset.min) === minNum;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    panels.forEach((p) => {
+      p.hidden = Number(p.dataset.minPanel) !== minNum;
+    });
+    if (activeLabel) {
+      activeLabel.innerHTML = `Active Phase: <strong>${titles[minNum] || ''}</strong>`;
+    }
+  }
+
+  function renderClock() {
+    const mm = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+    const ss = String(remainingSec % 60).padStart(2, '0');
+    if (clockEl) clockEl.textContent = `${mm}:${ss}`;
+    const elapsed = 300 - remainingSec;
+    if (progFill) progFill.style.width = `${Math.min(100, Math.round((elapsed / 300) * 100))}%`;
+
+    // Sync minute phase automatically while running
+    if (running) {
+      const phase = Math.min(5, Math.floor(elapsed / 60) + 1);
+      selectMinute(phase);
+    }
+  }
+
+  function stopTimer() {
+    running = false;
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    if (startBtn) startBtn.textContent = remainingSec < 300 && remainingSec > 0 ? '▶ Resume' : '▶ Start 5:00 Reset';
+  }
+
+  startBtn?.addEventListener('click', () => {
+    if (running) {
+      stopTimer();
+      return;
+    }
+    if (remainingSec <= 0) remainingSec = 300;
+    running = true;
+    startBtn.textContent = '⏸ Pause';
+    renderClock();
+    timerId = window.setInterval(() => {
+      remainingSec--;
+      if (remainingSec <= 0) {
+        remainingSec = 0;
+        renderClock();
+        stopTimer();
+        if (activeLabel) {
+          activeLabel.innerHTML = '<strong>✓ 5-Minute Reset Complete. Walk in calm, smile naturally, hold steady eye contact.</strong>';
+        }
+        return;
+      }
+      renderClock();
+    }, 1000);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    stopTimer();
+    remainingSec = 300;
+    selectMinute(1);
+    renderClock();
+  });
+
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => {
+      const min = Number(t.dataset.min || 1);
+      selectMinute(min);
+    });
+  });
+
+  renderClock();
+</script>
+
+<style>
+  .br-shell {
+    margin: 1.4rem 0 2.4rem;
+    padding: 1.45rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--tactile-shadow);
+  }
+
+  .br-top-strip {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 0.7rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .br-stat-red,
+  .br-stat-lime {
+    background: var(--bg-canvas);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .br-stat-red {
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+
+  .br-stat-red s {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2px;
+  }
+
+  .br-stat-lime {
+    border: 1px solid var(--accent-lime);
+  }
+
+  .br-stat-lime strong {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+
+  .br-kicker-red,
+  .br-kicker-lime,
+  .br-mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .br-kicker-red {
+    color: #ef4444;
+  }
+
+  .br-kicker-lime {
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .br-kicker-lime {
+    color: #0c0f0d;
+  }
+
+  .br-mono-label {
+    color: var(--text-muted);
+  }
+
+  /* Timer Bar */
+  .br-timer-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .br-timer-left {
+    flex: 1 1 320px;
+  }
+
+  .br-timer-left h2 {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0.3rem 0 0.28rem;
+    font-size: clamp(1.38rem, 2.7vw, 1.9rem);
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .br-timer-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+  }
+
+  .br-timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.85rem;
+  }
+
+  .br-clock-readout {
+    font-family: var(--font-mono);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+    min-width: 72px;
+  }
+
+  :global(html[data-theme='light']) .br-clock-readout {
+    color: #0c0f0d;
+  }
+
+  .br-btn-row {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .br-btn-start {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.48rem 0.9rem;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent-lime);
+    color: #0c0f0d;
+    cursor: pointer;
+  }
+
+  .br-btn-reset {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.48rem 0.72rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .br-progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .br-progress-fill {
+    height: 100%;
+    background: var(--accent-lime);
+    transition: width 0.25s linear;
+  }
+
+  :global(html[data-theme='light']) .br-progress-fill {
+    background: #0c0f0d;
+  }
+
+  /* Minute Tabs */
+  .br-min-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .br-min-tab {
+    text-align: left;
+    padding: 0.65rem 0.72rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .br-min-tab.active {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
+  }
+
+  .br-tab-num {
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .br-min-tab.active .br-tab-num {
+    color: #2f3530;
+  }
+
+  .br-min-tab strong {
+    font-size: 0.74rem;
+    font-family: var(--font-mono);
+    line-height: 1.25;
+  }
+
+  /* Active Minute Panel */
+  .br-panel[hidden] {
+    display: none;
+  }
+
+  .br-panel {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .br-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .br-range-badge {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    background: var(--accent-lime);
+    color: #0c0f0d;
+    padding: 0.14rem 0.48rem;
+    border-radius: 5px;
+  }
+
+  .br-feel-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .br-panel h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+
+  .br-why {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .br-step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .br-step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.62rem 0.8rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: var(--text-primary);
+    line-height: 1.48;
+  }
+
+  .br-step-idx {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+    padding-top: 0.12rem;
+    flex-shrink: 0;
+  }
+
+  :global(html[data-theme='light']) .br-step-idx {
+    color: #0c0f0d;
+  }
+
+  /* Room Check */
+  .br-room-check {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .br-chk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+
+  .br-chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.72rem 0.85rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .br-cb {
+    margin-top: 0.2rem;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-green);
+    flex-shrink: 0;
+  }
+
+  .br-chk-item strong {
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .br-min-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .br-shell {
+      padding: 1rem;
+    }
+
+    .br-top-strip,
+    .br-chk-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .br-timer-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -55,34 +55,34 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         <aside class="lime-stage" aria-label="Primary Featured Drop">
           <div class="dark-focus-card">
             <div class="focus-card-meta">
-              <span>LATEST REEL · CEILING TRAPS</span>
-              <span class="focus-badge-new">FREE SHEET</span>
+              <span>LATEST REEL · INTERVIEW PRESENCE</span>
+              <span class="focus-badge-new">5:00 TIMER</span>
             </div>
 
             <div class="focus-shift-line">
-              <span class="strike-old">"I DON'T KNOW" / WRONG BLUFF</span>
+              <span class="strike-old">ZERO CONGRUENCE · POOR POSTURE</span>
               <span aria-hidden="true">→</span>
             </div>
 
-            <h2 class="focus-card-title">ESCAPE-TO-SELECT SCRIPT SHEET</h2>
+            <h2 class="focus-card-title">5-MIN BODY LANGUAGE RESET</h2>
             <p class="focus-card-desc">
-              Stuck on an interviewer’s <strong>Ceiling Trap Question</strong> even after a hint? Use these exact 6-domain copy-paste scripts to turn blank moments into Hire signals.
+              Stop losing interviews to nervous posture &amp; mismatch signals. Run the exact <strong>5-minute physiological reset timer</strong> + natural smile &amp; eye contact anchors.
             </p>
 
             <div class="focus-chips">
-              <span>1. PARTIAL TRUTH</span>
-              <span>2. HINT ASK</span>
-              <span>3. ESCAPE SCRIPT</span>
+              <span>PHYSIO SIGH</span>
+              <span>SPINE RESET</span>
+              <span>CONGRUENCE</span>
             </div>
 
-            <a href="/escape" class="focus-primary-cta">
-              Open Escape-to-Select Sheet →
+            <a href="/reset" class="focus-primary-cta">
+              Start 5-Min Body Reset →
             </a>
           </div>
 
-          <a href="/patterns" class="lime-secondary-bar">
-            <span>Also live: <strong>18 Interview Patterns</strong> &amp; <strong>2027 PPOs</strong></span>
-            <strong>Open Patterns →</strong>
+          <a href="/escape" class="lime-secondary-bar">
+            <span>Also live: <strong>Escape-to-Select Sheet</strong> &amp; <strong>18 Patterns</strong></span>
+            <strong>Open Escape →</strong>
           </a>
         </aside>
       </div>
@@ -141,6 +141,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
         {
           guides.map((guide, index) => {
             const isNewest = index === 0;
+            const isBodyReset = guide.id === '5-minute-body-language-reset';
             const isEscape = guide.id === 'escape-to-select-ceiling-traps';
             const isPpo = guide.id === '2027-ppo-internship-tracker';
             const isAiRoadmap = guide.id === 'ai-product-engineer-2027-roadmap';
@@ -153,7 +154,7 @@ const pillarCounts = guides.reduce<Record<string, { label: string; count: number
                 href={`/guides/${guide.id}`}
                 class={`index-card ${isNewest ? 'is-primary-drop' : ''}`}
                 data-pillar={guide.data.pillar}
-                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isEscape ? 'escape to select ceiling trap i dont know blank interview script' : ''} ${isPpo ? '2027 ppo internship amazon google microsoft flipkart grid hackwithinfy zoho freshworks off-campus' : ''} ${isAiRoadmap ? '2027 roadmap ai product engineer fde agentic aiops applied ai proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
+                data-search={`${guide.data.title} ${guide.data.subtitle} ${guide.data.pillarLabel} ${guide.data.tags.join(' ')} ${isBodyReset ? '5 minute body language posture congruence smile eye contact physiological sigh reset' : ''} ${isEscape ? 'escape to select ceiling trap i dont know blank interview script' : ''} ${isPpo ? '2027 ppo internship amazon google microsoft flipkart grid hackwithinfy zoho freshworks off-campus' : ''} ${isAiRoadmap ? '2027 roadmap ai product engineer fde agentic aiops applied ai proton security' : ''} ${isSilicon ? 'silicon bridge nvidia qualcomm marvell hardware c++' : ''} ${isYDig ? 'ydig japanese why-dig' : ''} ${isTypeKaro ? 'typekaro notepad' : ''} ${isMockKaro ? 'mockkaro' : ''}`.toLowerCase()}
               >
                 <div class="index-card-top">
                   <span class="index-kicker">
