@@ -8,7 +8,7 @@ readingTime: "5 min read"
 reelHook: "Latest Reel — 5-Min Body Reset"
 tags: ["body-language", "congruence", "interview-posture", "nervousness-reset", "eye-contact", "offline-interviews"]
 featured: true
-order: 1
+order: 2
 updatedAt: "2027-01-01"
 ---
 

@@ -8,7 +8,7 @@ readingTime: "6 min read"
 reelHook: "Latest Reel — Escape-to-Select Sheet"
 tags: ["escape-to-select", "ceiling-trap", "coding-interview", "communication", "dsa", "dbms", "os", "system-design"]
 featured: true
-order: 2
+order: 3
 updatedAt: "2026-12-31"
 ---
 

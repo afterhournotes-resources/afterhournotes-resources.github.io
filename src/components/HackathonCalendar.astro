@@ -1,11 +1,13 @@
 ---
-interface HackathonEvent {
+interface HiringChallenge {
+  id: string;
   name: string;
   company: string;
-  season: 'winter' | 'summer' | 'placement';
-  seasonLabel: string;
+  windowGroup: 'jan-mar' | 'apr-may' | 'jun-jul' | 'aug-dec';
+  monthBadge: string;
   regWindow: string;
   timeline: string;
+  oaTwist: string;
   target: string;
   outcome: string;
   platform: string;
@@ -14,274 +16,333 @@ interface HackathonEvent {
   urgent?: boolean;
 }
 
-const events: HackathonEvent[] = [
+const events: HiringChallenge[] = [
   {
+    id: 'hc-gs',
     name: 'Goldman Sachs Engineering Campus Hiring',
     company: 'Goldman Sachs',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
-    regWindow: 'Nov – Dec',
-    timeline: 'Dec (Aptitude/OA) → Dec–Jan (Coursework) → Feb–Mar (Interviews)',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Nov – Jan Open',
+    regWindow: 'Nov – Dec / Jan',
+    timeline: 'Aptitude + CS + Coding OA → Coursework → Feb–Mar Interviews',
+    oaTwist: 'Math/Probability Quant MCQs + tight edge-case DSA',
     target: 'Pre-final & final-year B.Tech / M.Tech',
     outcome: 'Summer Analyst Internships & Full-Time New Analyst Offers',
     platform: 'GS Careers / Campus Portal',
     urgent: true,
   },
   {
-    name: 'Microsoft Imagine Cup',
-    company: 'Microsoft',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
-    regWindow: 'Nov – Feb',
-    timeline: 'Nov–Feb (Rolling Submissions) → Mar–Apr (Finals) → May–Jun (World Cup)',
-    target: 'All college engineering students (team/startup build)',
-    outcome: 'Global mentorship, Azure credits, cash grants & resume spike',
-    platform: 'imaginecup.microsoft.com',
+    id: 'hc-google-girl',
+    name: 'Google Girl Hackathon',
+    company: 'Google India',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Jan – Feb',
+    regWindow: 'Jan – Feb',
+    timeline: 'Jan–Feb (Reg) → Feb–Mar (DSA OA) → Mar–May (Ideathon & Finale)',
+    oaTwist: 'Clean multi-constraint Google OA (Graphs/DP) + Solution Design doc',
+    target: 'Female CS/Allied engineering undergrads & postgrads in India',
+    outcome: 'Google SWE Internships, Mentorship & Direct Interview Shortlists',
+    platform: 'Unstop / Google Careers',
+    womenOnly: true,
     urgent: true,
   },
   {
+    id: 'hc-uber',
     name: 'Uber HackTag (India)',
     company: 'Uber',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Feb Open',
     regWindow: 'Jan – Feb',
-    timeline: 'Jan–Feb (Online MCQ + Coding) → Feb–Mar (Prototype & Finale)',
+    timeline: 'Feb (Online MCQ + DSA OA) → Mar–Apr (Prototype & Finale)',
+    oaTwist: 'Uber-grade Graph / Shortest-Path / Dispatch Simulation OA twists',
     target: 'B.Tech / M.Tech students across India',
     outcome: 'Direct Uber SDE Internship & Full-Time Interviews + Cash',
-    platform: 'Unstop',
+    platform: 'Unstop / Uber Careers',
+    urgent: true,
   },
   {
+    id: 'hc-morgan',
     name: 'Morgan Stanley Code to Give',
     company: 'Morgan Stanley',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Jan – Feb',
     regWindow: 'Jan – Feb',
     timeline: 'Jan–Feb (Aptitude/DSA OA) → Mar (8–10 Day Virtual Hackathon)',
+    oaTwist: 'OOP + Debugging + Clean REST/Data Modeling Prototype',
     target: 'Sophomore / Pre-final year engineering students',
     outcome: 'Technology Internships & Pre-Placement Offers (PPOs)',
     platform: 'Morgan Stanley Careers / HackerEarth',
   },
   {
-    name: 'Infosys HackWithInfy',
-    company: 'Infosys',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
-    regWindow: 'Feb – Mar',
-    timeline: 'Mar–Apr (R1 + R2 Coding) → May–Jul (Interviews) → Nov (Grand Finale)',
-    target: 'Final-year / pre-final B.E. / B.Tech / M.Tech',
-    outcome: 'Specialist Programmer (SP) & Digital Specialist Engineer (DSE) PPIs',
-    platform: 'InfyTQ / College Placement Cell',
-  },
-  {
+    id: 'hc-walmart-codehers',
     name: 'Walmart CodeHers',
     company: 'Walmart Global Tech',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
-    regWindow: 'Feb',
-    timeline: 'Late Feb–Early Mar (MCQ + DSA Coding) → Mar–Apr (Interviews)',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Feb – Mar',
+    regWindow: 'Feb – Early Mar',
+    timeline: 'Late Feb–Mar (CS MCQ + 2 DSA Coding) → Mar–Apr (Interviews)',
+    oaTwist: 'Time-pressured CS Core MCQs (OS/DBMS/OOP) + 2 Medium-Hard DSA',
     target: 'Female B.Tech / M.Tech students (penultimate & final year)',
     outcome: 'Summer/Winter Internships with high PPO conversion',
     platform: 'Unstop',
     womenOnly: true,
   },
   {
+    id: 'hc-hackwithinfy',
+    name: 'Infosys HackWithInfy',
+    company: 'Infosys',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Feb – Mar',
+    regWindow: 'Feb – Mar',
+    timeline: 'Mar–Apr (R1 + R2 Hard Coding) → May–Jul (Interviews)',
+    oaTwist: 'Hard DP/Greedy/Tree Competitive-style OA for Specialist Programmer role',
+    target: 'Final-year / pre-final B.E. / B.Tech / M.Tech',
+    outcome: 'Specialist Programmer (SP) & DSE PPIs / Offers',
+    platform: 'InfyTQ / College Placement Cell',
+  },
+  {
+    id: 'hc-imagine',
+    name: 'Microsoft Imagine Cup',
+    company: 'Microsoft',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Nov – Feb',
+    regWindow: 'Nov – Feb',
+    timeline: 'Rolling MVP Submissions → Mar–Apr (Finals) → May–Jun (World Cup)',
+    oaTwist: 'AI-native Product Architecture + Live Azure Deployment',
+    target: 'All college engineering students (team build)',
+    outcome: 'Global mentorship, Azure credits, cash grants & resume spike',
+    platform: 'imaginecup.microsoft.com',
+  },
+  {
+    id: 'hc-gsoc',
     name: 'Google Summer of Code (GSoC)',
     company: 'Google Open Source',
-    season: 'winter',
-    seasonLabel: 'Dec–Mar',
+    windowGroup: 'jan-mar',
+    monthBadge: 'Mid–Late Mar',
     regWindow: 'Mid – Late Mar',
-    timeline: 'Jan–Feb (Orgs) → Mar (Apply) → May–Aug (12-Week Coding)',
-    target: '18+ students & open-source beginners',
+    timeline: 'Jan–Feb (Orgs/PRs) → Mar (Proposal) → May–Aug (12-Wk Coding)',
+    oaTwist: 'Real open-source codebase PRs & architecture RFC (no OA)',
+    target: '18+ students & open-source contributors',
     outcome: 'Paid global stipend + elite engineering credibility',
     platform: 'summerofcode.withgoogle.com',
     openSource: true,
   },
   {
-    name: 'GirlScript Summer of Code (GSSoC)',
-    company: 'GirlScript',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
-    regWindow: 'Mar',
-    timeline: 'Mar (Reg) → Apr (Bonding) → May–Jun (Contributions) → Jul (Results)',
-    target: 'All college batches (beginner-friendly open source)',
-    outcome: 'Open-source PR portfolio, mentorship & top contributor swag',
-    platform: 'gssoc.girlscript.tech',
-    openSource: true,
+    id: 'hc-amazon-hackon',
+    name: 'HackOn With Amazon',
+    company: 'Amazon',
+    windowGroup: 'apr-may',
+    monthBadge: 'Apr – May',
+    regWindow: 'Apr – Late May',
+    timeline: 'Apr–May (Reg) → May (CS+Coding OA) → Jun–Jul (Hackathon Finale)',
+    oaTwist: 'Multi-constraint Amazon OA (Arrays/Trees + System Scenarios) -> AI/Tech Build',
+    target: 'B.Tech / M.Tech / MCA students across eligible batches',
+    outcome: 'Direct SDE Internship PPIs, mentorship & cash prizes',
+    platform: 'Unstop / Amazon',
   },
   {
+    id: 'hc-amex',
     name: 'American Express Makeathon',
     company: 'American Express',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
+    windowGroup: 'apr-may',
+    monthBadge: 'Apr – May',
     regWindow: 'Apr – May',
-    timeline: 'Apr–May (Idea) → May–Jun (Mentored Prototype) → Jun–Jul (Finale)',
+    timeline: 'Apr–May (Idea + Quiz) → May–Jun (Mentored Build) → Jun–Jul (Finale)',
+    oaTwist: 'Fintech Risk/Data Problem Framing + Backend API Prototype',
     target: 'Female engineering students in India',
-    outcome: 'AmEx Tech Internships & Full-Time Offers + Cash Awards',
+    outcome: 'AmEx Tech Internships & Full-Time Offers',
     platform: 'HackerEarth',
     womenOnly: true,
   },
   {
-    name: 'HackOn With Amazon',
-    company: 'Amazon',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
-    regWindow: 'Apr – Late May',
-    timeline: 'May–Jun (Online Coding) → Jun–Jul (Hackathon Finale)',
-    target: 'B.Tech / M.Tech / MCA students across eligible batches',
-    outcome: 'Direct SDE Internship PPIs, mentorship & cash prizes',
-    platform: 'Unstop',
-  },
-  {
+    id: 'hc-amazon-ml',
     name: 'Amazon ML Summer School',
     company: 'Amazon Science',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
+    windowGroup: 'apr-may',
+    monthBadge: 'May – Mid Jun',
     regWindow: 'May – Mid Jun',
-    timeline: 'Late Jun (Math + Coding Test) → Jul–Aug (Weekend ML Classes)',
+    timeline: 'Late Jun (ML Math + Coding Test) → Jul–Aug (Scientist Sessions)',
+    oaTwist: 'Probability / Linear Algebra + 2 DSA Coding under strict 60–75 min',
     target: 'B.Tech / Master’s / PhD students in India',
-    outcome: 'Amazon Scientist training + exclusive Applied Scientist / ML Intern pipeline',
+    outcome: 'Amazon Scientist training + Applied Scientist / ML Intern pipeline',
     platform: 'Unstop / Amazon Careers',
   },
   {
+    id: 'hc-flipkart-grid',
     name: 'Flipkart GRiD',
     company: 'Flipkart',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
+    windowGroup: 'jun-jul',
+    monthBadge: 'Jun – Mid Jul',
     regWindow: 'Jun – Mid Jul',
-    timeline: 'Jul–Aug (OA/Tracks) → Aug–Sep (Build) → Sep–Oct (Bengaluru Finale)',
-    target: 'B.Tech / M.Tech students across India (SDE, AI, Data)',
+    timeline: 'Jun–Jul (Reg) → Jul–Aug (CS/DSA OA) → Aug–Sep (Prototype Finale)',
+    oaTwist: 'Round 1 sets exact 2027 Flipkart SDE/AI OA difficulty & System MCQ style',
+    target: 'B.Tech / M.Tech across ALL Indian colleges (SDE, AI, InfoSec)',
     outcome: 'Flipkart SDE Internships & Full-Time PPOs',
-    platform: 'Unstop',
+    platform: 'Unstop / flipkartcareers.com',
   },
   {
+    id: 'hc-walmart-spark',
     name: 'Walmart Sparkathon',
     company: 'Walmart Global Tech',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
+    windowGroup: 'jun-jul',
+    monthBadge: 'Jun – Jul',
     regWindow: 'Jun – Jul',
     timeline: 'Jun–Jul (Idea + 2-min Demo) → Late Jul (Shortlist) → Aug (Finale)',
+    oaTwist: 'Retail Supply-Chain / AI Working Prototype + 90s Video Proof',
     target: 'Teams of 2–4 engineering students',
     outcome: 'Direct Walmart Global Tech Internship & FTE interview pipelines',
     platform: 'Walmart Converge / Unstop',
   },
   {
+    id: 'hc-myntra',
     name: 'Myntra HackerRamp (WeForShe)',
     company: 'Myntra',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
+    windowGroup: 'jun-jul',
+    monthBadge: 'Jun – Early Jul',
     regWindow: 'Jun – Early Jul',
-    timeline: 'Early Jul (OA) → Jul–Aug (Mentorship + Build) → Aug (Bengaluru Finale)',
+    timeline: 'Early Jul (OA) → Jul–Aug (Mentorship + Build) → Aug (Finale)',
+    oaTwist: 'E-commerce Personalization / Visual AI + Clean DSA Screening',
     target: 'Female engineering students in India',
     outcome: 'Myntra PPIs / Internships + Cash Prizes',
     platform: 'Unstop',
     womenOnly: true,
   },
   {
+    id: 'hc-juspay',
     name: 'Juspay Hiring Challenge',
     company: 'Juspay',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
-    regWindow: 'Jun – Jul (Periodic)',
-    timeline: 'Jul–Aug (MCQ + DSA) → Aug–Sep (Hackathon / Functional Prog Round)',
+    windowGroup: 'jun-jul',
+    monthBadge: 'Jul & Sep Windows',
+    regWindow: 'Jun – Jul / Sep',
+    timeline: 'Jul–Sep (DSA + Tree/Concurrency OA) → Hackathon / Functional Round',
+    oaTwist: 'Lock/Unlock Tree of Space, Thread-safety & high-throughput DSA',
     target: 'Pre-final & final-year B.Tech / B.E. students',
     outcome: '6–12 Month Paid Internship + High-Package FTE Conversion',
     platform: 'Unstop / HackerEarth',
   },
   {
-    name: 'JP Morgan Code for Good',
-    company: 'JP Morgan Chase',
-    season: 'summer',
-    seasonLabel: 'Apr–Jul',
+    id: 'hc-jpmc',
+    name: 'JPMorgan Code for Good',
+    company: 'JPMorgan Chase',
+    windowGroup: 'jun-jul',
+    monthBadge: 'Jun – Aug',
     regWindow: 'Jun – Aug',
-    timeline: 'Jul–Aug (OA) → Aug–Oct (24-hr Social Impact Hackathon)',
+    timeline: 'Jul–Aug (HackerRank OA) → Aug–Oct (24-hr Social Impact Hackathon)',
+    oaTwist: '2 Clean Coding Questions (Strings/Greedy/Arrays) -> Team Delivery Eval',
     target: 'Pre-final year engineering students',
     outcome: 'SWE Summer Internships & Full-Time PPOs',
-    platform: 'JPMC Careers',
+    platform: 'jpmorganchase.com/careers/students',
   },
   {
+    id: 'hc-adobe',
     name: 'Adobe GenSolve',
     company: 'Adobe',
-    season: 'placement',
-    seasonLabel: 'Aug–Nov',
+    windowGroup: 'jun-jul',
+    monthBadge: 'Jul Open',
     regWindow: 'Jul',
     timeline: 'Jul–Aug (CS/DSA OA + Prototype) → Sep–Oct (Noida Office Finale)',
+    oaTwist: 'Geometry/Vector/Image Logic DSA + Full-Stack Prototype',
     target: 'Full-time engineering students in India',
     outcome: 'Adobe PPIs / Internships + Prizes',
-    platform: 'GeeksforGeeks',
+    platform: 'GeeksforGeeks / Adobe',
   },
   {
-    name: 'Accenture Innovation Challenge',
-    company: 'Accenture',
-    season: 'placement',
-    seasonLabel: 'Aug–Nov',
-    regWindow: 'Aug',
-    timeline: 'Aug (Round 1 Idea) → Sep–Oct (Mentorship, Prototype & Finale)',
-    target: 'Undergraduate & postgraduate tech students',
-    outcome: 'Fast-track interviews, prizes & corporate showcase',
-    platform: 'Accenture India Portal',
+    id: 'hc-visa',
+    name: 'Visa Code Your Way',
+    company: 'Visa Inc.',
+    windowGroup: 'aug-dec',
+    monthBadge: 'Aug – Nov',
+    regWindow: 'Aug – Nov',
+    timeline: 'Sep–Nov (Online Coding Qualifier) → Interviews for Intern / FTE',
+    oaTwist: 'Payments-scale Hash/Graph/Greedy OA under tight memory/time limits',
+    target: 'Pre-final & final year B.Tech / M.Tech students',
+    outcome: 'Visa SWE Internships & Full-Time Offers',
+    platform: 'Visa Careers / Unstop / HackerRank',
   },
   {
+    id: 'hc-sih',
     name: 'Smart India Hackathon (SIH)',
     company: 'Govt of India (MIC / AICTE)',
-    season: 'placement',
-    seasonLabel: 'Aug–Nov',
+    windowGroup: 'aug-dec',
+    monthBadge: 'Aug – Oct',
     regWindow: 'Aug – Early Oct',
     timeline: 'Sep–Oct (College Internal) → Nov (Shortlist) → Dec (36-hr Finale)',
+    oaTwist: 'End-to-End Hardware/Software Ministry Deployment Prototype',
     target: 'All Indian college students (6-member teams)',
-    outcome: 'National win credential, ministry projects & ₹1L+ problem prizes',
+    outcome: 'National win credential & ₹1L+ problem prizes',
     platform: 'sih.gov.in (via College SPOC)',
   },
   {
+    id: 'hc-codevita',
     name: 'TCS CodeVita',
     company: 'Tata Consultancy Services',
-    season: 'placement',
-    seasonLabel: 'Aug–Nov',
+    windowGroup: 'aug-dec',
+    monthBadge: 'Aug – Nov',
     regWindow: 'Aug – Nov',
     timeline: 'Oct–Nov (MockVita) → Dec (Pre-Qualifier) → Jan–Apr (Finale)',
+    oaTwist: '6-hr Real-World Implementation + Simulation + Graph Optimization',
     target: 'Engineering & science undergrad/postgrad batches',
     outcome: 'Direct TCS Prime / Digital / Ninja Interview Calls',
     platform: 'TCS NextStep / CodeVita Portal',
   },
   {
+    id: 'hc-hacktober',
     name: 'Hacktoberfest',
     company: 'DigitalOcean / GitHub',
-    season: 'placement',
-    seasonLabel: 'Aug–Nov',
+    windowGroup: 'aug-dec',
+    monthBadge: 'Sep – Oct',
     regWindow: 'Sep – Oct',
     timeline: 'Sep (Signup) → Oct 1–31 (4+ Merged Open-Source PRs)',
+    oaTwist: 'Git workflow, issue triage & verified clean open-source PRs',
     target: 'Every developer & student worldwide',
-    outcome: 'Open-source GitHub green squares & real-world PR proof',
+    outcome: 'Verified GitHub PR portfolio before winter drives',
     platform: 'hacktoberfest.com',
     openSource: true,
   },
 ];
 ---
 
-<section class="cal-shell" id="hackathon-calendar">
-  <div class="cal-head">
-    <div>
-      <span class="eyebrow-label">FULL-YEAR INDIA TRACKER · {events.length} VERIFIED PROGRAMS</span>
-      <h2>Interactive Hiring Hackathon Calendar</h2>
-      <p class="cal-sub">
-        Exact months shift by 1–2 weeks every year—check Unstop, HackerEarth &amp; company career pages 2 weeks before each window opens.
-      </p>
+<section class="cal-shell" id="hackathon-calendar" aria-label="2027 Company Hiring Calendar & OA Pattern Sources">
+  <!-- 2027 Reality Check Header -->
+  <div class="cal-swap-strip">
+    <div class="cal-swap-bad">
+      <span class="cal-kicker-red">✕ WHY DAILY LEETCODE ALONE FAILS 2027 OAs</span>
+      <s>Chasing Last Year’s Recycled Questions &amp; Missing Silent Openings</s>
     </div>
-
-    <div class="cal-search-wrap">
-      <input
-        id="cal-search"
-        type="search"
-        placeholder="Search (Flipkart, Amazon, Women, PPO, GSoC)..."
-        aria-label="Search hackathons"
-      />
+    <div class="cal-swap-good">
+      <span class="cal-kicker-lime">✓ WHERE 2027 OA PATTERNS ACTUALLY COME FROM</span>
+      <strong>Track Silent Monthly Hiring Challenges + Use LeetCode for Concepts &amp; Timed Speed</strong>
     </div>
   </div>
 
-  <div class="cal-filters" role="tablist" aria-label="Filter hackathons by season or track">
+  <div class="cal-head">
+    <div>
+      <span class="cal-mono-label">2027 COMPANY HIRING CALENDAR · {events.length} SILENT CHALLENGE WINDOWS</span>
+      <h2>Track Silent Openings Before Registration Closes</h2>
+      <p class="cal-sub">
+        Har company apna hiring challenge alag month mein silently open karti hai—aur wahi <strong>2027 ke naye OA twists aur format</strong> test hote hain. Tick करके apne priority challenges bookmark karo (`localStorage` saved).
+      </p>
+    </div>
+
+    <div class="cal-controls-right">
+      <span class="cal-track-pill" id="cal-track-pill">0 / {events.length} TRACKED</span>
+      <div class="cal-search-wrap">
+        <input
+          id="cal-search"
+          type="search"
+          placeholder="Search company, month, twist (e.g. Amazon, GRiD, Juspay, Feb)..."
+          aria-label="Search 2027 hiring challenges"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-filters" role="tablist" aria-label="Filter challenges by opening window">
     <button class="cal-pill active" data-filter="all" type="button">All ({events.length})</button>
-    <button class="cal-pill" data-filter="winter" type="button">Dec–Mar (Next Up)</button>
-    <button class="cal-pill" data-filter="summer" type="button">Apr–Jul (Holidays)</button>
-    <button class="cal-pill" data-filter="placement" type="button">Aug–Nov (Placements)</button>
+    <button class="cal-pill" data-filter="jan-mar" type="button">Jan–Mar Open</button>
+    <button class="cal-pill" data-filter="apr-may" type="button">Apr–May (HackOn / ML)</button>
+    <button class="cal-pill" data-filter="jun-jul" type="button">Jun–Jul (GRiD / Juspay / JPMC)</button>
+    <button class="cal-pill" data-filter="aug-dec" type="button">Aug–Dec (Visa / CodeVita)</button>
     <button class="cal-pill" data-filter="women" type="button">Women in Tech</button>
     <button class="cal-pill" data-filter="opensource" type="button">Open Source</button>
   </div>
@@ -291,27 +352,32 @@ const events: HackathonEvent[] = [
       events.map((ev) => (
         <article
           class={`cal-card ${ev.urgent ? 'is-urgent' : ''}`}
-          data-season={ev.season}
+          data-id={ev.id}
+          data-window={ev.windowGroup}
           data-women={ev.womenOnly ? 'true' : 'false'}
           data-os={ev.openSource ? 'true' : 'false'}
-          data-search={`${ev.name} ${ev.company} ${ev.regWindow} ${ev.timeline} ${ev.outcome} ${ev.platform} ${ev.womenOnly ? 'women female' : ''} ${ev.openSource ? 'open source' : ''}`.toLowerCase()}
+          data-search={`${ev.name} ${ev.company} ${ev.monthBadge} ${ev.regWindow} ${ev.timeline} ${ev.oaTwist} ${ev.outcome} ${ev.platform} ${ev.womenOnly ? 'women female' : ''} ${ev.openSource ? 'open source' : ''}`.toLowerCase()}
         >
           <div class="cal-card-top">
             <div class="cal-badges">
-              {ev.urgent && (
-                <span class="pill pill-lime">
-                  <span class="pill-icon">!</span>
-                  Active Window
-                </span>
-              )}
-              <span class="pill pill-dark">{ev.seasonLabel}</span>
-              {ev.womenOnly && <span class="tag-women">Women Only</span>}
-              {ev.openSource && <span class="tag-os">Open Source</span>}
+              <label class="cal-track-box" title="Bookmark this challenge">
+                <input type="checkbox" class="cal-cb" data-id={ev.id} />
+                <span class="cal-cb-visual" aria-hidden="true">✓</span>
+              </label>
+              <span class="cal-month-badge">{ev.monthBadge}</span>
+              {ev.urgent && <span class="cal-early-badge">EARLY WINDOW</span>}
+              {ev.womenOnly && <span class="tag-women">WOMEN</span>}
+              {ev.openSource && <span class="tag-os">OSS</span>}
             </div>
             <span class="reg-badge">Reg: {ev.regWindow}</span>
           </div>
 
           <h3>{ev.name}</h3>
+
+          <div class="cal-twist-box">
+            <span class="cal-twist-label">2027 OA TWIST &amp; FORMAT</span>
+            <p>{ev.oaTwist}</p>
+          </div>
 
           <dl class="cal-meta">
             <div>
@@ -319,17 +385,17 @@ const events: HackathonEvent[] = [
               <dd>{ev.timeline}</dd>
             </div>
             <div>
-              <dt>Who</dt>
+              <dt>Batch</dt>
               <dd>{ev.target}</dd>
             </div>
             <div>
-              <dt>Outcome</dt>
+              <dt>Result</dt>
               <dd class="outcome-text">{ev.outcome}</dd>
             </div>
           </dl>
 
           <div class="cal-footer">
-            <span class="cal-platform">Track on: <strong>{ev.platform}</strong></span>
+            <span class="cal-platform">Check on: <strong>{ev.platform}</strong></span>
           </div>
         </article>
       ))
@@ -337,31 +403,74 @@ const events: HackathonEvent[] = [
   </div>
 
   <p id="cal-empty" class="cal-empty" hidden>
-    No hackathons match that filter. Tap "All" or clear search.
+    No hiring challenges match that filter. Tap "All" or clear search.
   </p>
 </section>
 
 <script>
-  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.cal-pill');
-  const calCards = document.querySelectorAll<HTMLElement>('.cal-card');
+  const CAL_KEY = 'ahn_2027_hiring_cal_v1';
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.cal-pill'));
+  const calCards = Array.from(document.querySelectorAll<HTMLElement>('.cal-card'));
   const calSearch = document.getElementById('cal-search') as HTMLInputElement | null;
   const calEmpty = document.getElementById('cal-empty');
+  const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.cal-cb'));
+  const trackPill = document.getElementById('cal-track-pill');
 
   let activeFilter = 'all';
+
+  function loadTracked(): Set<string> {
+    try {
+      const raw = localStorage.getItem(CAL_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveTracked(s: Set<string>) {
+    try {
+      localStorage.setItem(CAL_KEY, JSON.stringify(Array.from(s)));
+    } catch {}
+  }
+
+  const trackedSet = loadTracked();
+
+  function refreshTrackedUI() {
+    let count = 0;
+    checkboxes.forEach((cb) => {
+      const id = cb.dataset.id || '';
+      const on = trackedSet.has(id);
+      cb.checked = on;
+      cb.closest('.cal-card')?.classList.toggle('is-tracked', on);
+      if (on) count++;
+    });
+    if (trackPill) trackPill.textContent = `${count} / ${checkboxes.length} TRACKED`;
+  }
+
+  checkboxes.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.id || '';
+      if (cb.checked) trackedSet.add(id);
+      else trackedSet.delete(id);
+      saveTracked(trackedSet);
+      refreshTrackedUI();
+    });
+  });
 
   function filterCalendar() {
     const q = (calSearch?.value ?? '').trim().toLowerCase();
     let count = 0;
 
     calCards.forEach((card) => {
-      const season = card.dataset.season ?? '';
+      const win = card.dataset.window ?? '';
       const isWomen = card.dataset.women === 'true';
       const isOs = card.dataset.os === 'true';
       const text = card.dataset.search ?? '';
 
       let matchesFilter = true;
-      if (activeFilter === 'winter' || activeFilter === 'summer' || activeFilter === 'placement') {
-        matchesFilter = season === activeFilter;
+      if (['jan-mar', 'apr-may', 'jun-jul', 'aug-dec'].includes(activeFilter)) {
+        matchesFilter = win === activeFilter;
       } else if (activeFilter === 'women') {
         matchesFilter = isWomen;
       } else if (activeFilter === 'opensource') {
@@ -387,15 +496,79 @@ const events: HackathonEvent[] = [
   });
 
   calSearch?.addEventListener('input', filterCalendar);
+  refreshTrackedUI();
 </script>
 
 <style>
   .cal-shell {
-    margin: 1.5rem 0 2.5rem;
-    padding: 1.35rem;
+    margin: 1.4rem 0 2.5rem;
+    padding: 1.45rem;
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
+    box-shadow: var(--tactile-shadow);
+  }
+
+  .cal-swap-strip {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 0.7rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .cal-swap-bad,
+  .cal-swap-good {
+    background: var(--bg-canvas);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .cal-swap-bad {
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+
+  .cal-swap-bad s {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2px;
+  }
+
+  .cal-swap-good {
+    border: 1px solid var(--accent-lime);
+  }
+
+  .cal-swap-good strong {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+
+  .cal-kicker-red,
+  .cal-kicker-lime,
+  .cal-mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .cal-kicker-red {
+    color: #ef4444;
+  }
+
+  .cal-kicker-lime {
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .cal-kicker-lime {
+    color: #0c0f0d;
+  }
+
+  .cal-mono-label {
+    color: var(--text-muted);
   }
 
   .cal-head {
@@ -407,23 +580,56 @@ const events: HackathonEvent[] = [
     margin-bottom: 1rem;
   }
 
+  .cal-head > div:first-child {
+    flex: 1 1 360px;
+  }
+
   .cal-head h2 {
-    margin: 0.35rem 0 0.3rem;
-    font-size: 1.45rem;
+    font-family: var(--font-sans);
+    font-weight: 800;
     letter-spacing: -0.02em;
+    margin: 0.35rem 0 0.3rem;
+    font-size: clamp(1.38rem, 2.7vw, 1.92rem);
+    line-height: 1.15;
     border-bottom: none;
     padding-bottom: 0;
+    color: var(--text-primary);
   }
 
   .cal-sub {
     margin: 0;
-    font-size: 0.86rem;
-    color: var(--text-muted);
-    max-width: 58ch;
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    max-width: 62ch;
+  }
+
+  .cal-controls-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    flex: 0 1 330px;
+    width: 100%;
+  }
+
+  .cal-track-pill {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--accent-lime);
+  }
+
+  :global(html[data-theme='light']) .cal-track-pill {
+    background: #0c0f0d;
+    color: var(--accent-lime);
   }
 
   .cal-search-wrap {
-    width: min(320px, 100%);
+    width: 100%;
   }
 
   .cal-search-wrap input {
@@ -431,10 +637,10 @@ const events: HackathonEvent[] = [
     background: var(--bg-canvas);
     border: 1px solid var(--border-strong);
     color: var(--text-primary);
-    padding: 0.62rem 0.88rem;
-    border-radius: var(--radius-sm);
+    padding: 0.58rem 0.88rem;
+    border-radius: 10px;
     font-family: var(--font-sans);
-    font-size: 0.9rem;
+    font-size: 0.86rem;
   }
 
   .cal-search-wrap input:focus {
@@ -446,7 +652,7 @@ const events: HackathonEvent[] = [
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
-    gap: 0.45rem;
+    gap: 0.42rem;
     padding-bottom: 0.4rem;
     margin-bottom: 1.15rem;
     scrollbar-width: none;
@@ -459,32 +665,32 @@ const events: HackathonEvent[] = [
   .cal-pill {
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.71rem;
     font-weight: 700;
-    padding: 0.42rem 0.82rem;
+    padding: 0.38rem 0.78rem;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     background: var(--bg-canvas);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.14s ease;
   }
 
   .cal-pill:hover {
     color: var(--text-primary);
-    border-color: var(--text-muted);
+    border-color: var(--border-strong);
   }
 
   .cal-pill.active {
-    background: #141413;
-    border-color: #141413;
-    color: #ffffff;
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #0c0f0d;
   }
 
   .cal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-    gap: 0.95rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
   }
 
   .cal-card {
@@ -494,11 +700,13 @@ const events: HackathonEvent[] = [
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 1.05rem;
-    gap: 0.7rem;
+    gap: 0.68rem;
+    transition: border-color 0.14s ease;
   }
 
-  .cal-card.is-urgent {
-    border: 1px solid #141413;
+  .cal-card.is-tracked {
+    border-color: var(--accent-green);
+    background: rgba(34, 197, 94, 0.06);
   }
 
   .cal-card-top {
@@ -513,63 +721,147 @@ const events: HackathonEvent[] = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.38rem;
+    gap: 0.36rem;
   }
 
+  .cal-track-box {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+
+  .cal-cb {
+    position: absolute;
+    opacity: 0;
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+  }
+
+  .cal-cb-visual {
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: transparent;
+  }
+
+  .cal-cb:checked + .cal-cb-visual {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #0c0f0d;
+  }
+
+  .cal-month-badge,
+  .cal-early-badge,
   .tag-women,
   .tag-os {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.63rem;
     font-weight: 700;
-    padding: 0.18rem 0.48rem;
-    border-radius: 999px;
+    padding: 0.14rem 0.46rem;
+    border-radius: 5px;
     text-transform: uppercase;
   }
 
+  .cal-month-badge {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .cal-early-badge {
+    background: var(--accent-lime);
+    color: #0c0f0d;
+  }
+
   .tag-women {
-    background: #fdf2f8;
-    border: 1px solid #f9a8d4;
+    background: rgba(236, 72, 153, 0.14);
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    color: #f472b6;
+  }
+
+  :global(html[data-theme='light']) .tag-women {
     color: #9d174d;
   }
 
   .tag-os {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #60a5fa;
+  }
+
+  :global(html[data-theme='light']) .tag-os {
     color: #1e40af;
   }
 
   .reg-badge {
     font-family: var(--font-mono);
-    font-size: 0.71rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text-muted);
   }
 
   .cal-card h3 {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     line-height: 1.3;
     color: var(--text-primary);
+  }
+
+  .cal-twist-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-lime);
+    border-radius: 0 8px 8px 0;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .cal-twist-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--accent-lime);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.16rem;
+  }
+
+  :global(html[data-theme='light']) .cal-twist-label {
+    color: #0c0f0d;
+  }
+
+  .cal-twist-box p {
+    margin: 0;
+    font-size: 0.81rem;
+    color: var(--text-primary);
+    line-height: 1.4;
   }
 
   .cal-meta {
     margin: 0;
     display: grid;
-    gap: 0.42rem;
+    gap: 0.38rem;
     flex: 1;
   }
 
   .cal-meta > div {
     display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr);
     gap: 0.45rem;
-    font-size: 0.84rem;
-    line-height: 1.45;
+    font-size: 0.81rem;
+    line-height: 1.42;
   }
 
   .cal-meta dt {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
     text-transform: uppercase;
     padding-top: 0.1rem;
@@ -586,15 +878,15 @@ const events: HackathonEvent[] = [
   }
 
   .cal-footer {
-    padding-top: 0.65rem;
-    border-top: 1px dashed var(--border-subtle);
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.71rem;
     color: var(--text-muted);
   }
 
   .cal-footer strong {
-    color: var(--text-secondary);
+    color: var(--text-primary);
   }
 
   .cal-empty {
@@ -606,13 +898,19 @@ const events: HackathonEvent[] = [
     border-radius: var(--radius-md);
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 820px) {
     .cal-shell {
       padding: 1rem;
     }
 
-    .cal-search-wrap {
-      width: 100%;
+    .cal-swap-strip,
+    .cal-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cal-controls-right {
+      align-items: flex-start;
+      max-width: 100%;
     }
   }
 </style>
